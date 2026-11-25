@@ -1,0 +1,1118 @@
+{
+ "P01": {
+  "title": "Formal regression failed 18:00, later Debug passed 19:00",
+  "pass": true,
+  "checks": [
+   [
+    "latest_completed.launch_id=101 (got 101)",
+    true
+   ],
+   [
+    "latest_completed.status='failed' (got 'failed')",
+    true
+   ],
+   [
+    "health.state='Attention' (got 'Attention')",
+    true
+   ],
+   [
+    "change_percentage_points=-0.714 (got -0.714)",
+    true
+   ]
+  ],
+  "rows": [
+   {
+    "project_id": "posttrade-clearing",
+    "reporting_stream": "ncd-regression",
+    "environment": "sit",
+    "collected_at": "2026-11-24T20:00:00Z",
+    "provenance": {
+     "query_version": "v1",
+     "calculation_version": "v1-discovery",
+     "source": "reportportal-api",
+     "pass_rate_policy": "passed / RP executions.total (skipped included, matches native RP UI)",
+     "attempt_policy": "final attempt (RP launch-level statistics)"
+    },
+    "availability": "ok",
+    "running": {
+     "launch_id": null
+    },
+    "latest_completed": {
+     "launch_id": 101,
+     "launch_ids": [
+      101
+     ],
+     "launch_name": "NCD 2026-11-24",
+     "launch_url": "http://rp-2607.localhost:18080/ui/#posttrade-clearing/launches/all/101",
+     "business_date": null,
+     "cycle_id": null,
+     "status": "failed",
+     "finished_at": "2026-11-24T18:00:00Z",
+     "counts": {
+      "passed": 412,
+      "failed": 8,
+      "skipped": 0,
+      "other": 0,
+      "total": 420
+     },
+     "pass_rate": 0.9809523809523809,
+     "has_retries": false,
+     "rerun": false
+    },
+    "freshness": {
+     "state": "fresh",
+     "age_minutes": 120,
+     "expected_within_minutes": 1440,
+     "grace_minutes": 120
+    },
+    "previous_comparable": {
+     "launch_id": 100,
+     "pass_rate": 0.9880952380952381,
+     "total": 420,
+     "finished_at": "2026-11-23T18:00:00Z"
+    },
+    "change_percentage_points": -0.714,
+    "change_confidence": "normal",
+    "health": {
+     "state": "Attention",
+     "reasons": [
+      "Latest qualified run has 8 failed of 420"
+     ]
+    }
+   }
+  ]
+ },
+ "P02": {
+  "title": "Latest formal run in progress",
+  "pass": true,
+  "checks": [
+   [
+    "running.launch_id=201 (got 201)",
+    true
+   ],
+   [
+    "latest_completed.launch_id=200 (got 200)",
+    true
+   ],
+   [
+    "latest_completed.status='passed' (got 'passed')",
+    true
+   ],
+   [
+    "health.state='Healthy' (got 'Healthy')",
+    true
+   ]
+  ],
+  "rows": [
+   {
+    "project_id": "posttrade-clearing",
+    "reporting_stream": "ccd-regression",
+    "environment": "sit",
+    "collected_at": "2026-11-24T20:00:00Z",
+    "provenance": {
+     "query_version": "v1",
+     "calculation_version": "v1-discovery",
+     "source": "reportportal-api",
+     "pass_rate_policy": "passed / RP executions.total (skipped included, matches native RP UI)",
+     "attempt_policy": "final attempt (RP launch-level statistics)"
+    },
+    "availability": "ok",
+    "running": {
+     "launch_id": 201,
+     "started_at": "2026-11-24T19:30:00Z"
+    },
+    "latest_completed": {
+     "launch_id": 200,
+     "launch_ids": [
+      200
+     ],
+     "launch_name": "CCD",
+     "launch_url": "http://rp-2607.localhost:18080/ui/#posttrade-clearing/launches/all/200",
+     "business_date": null,
+     "cycle_id": null,
+     "status": "passed",
+     "finished_at": "2026-11-24T08:00:00Z",
+     "counts": {
+      "passed": 300,
+      "failed": 0,
+      "skipped": 0,
+      "other": 0,
+      "total": 300
+     },
+     "pass_rate": 1.0,
+     "has_retries": false,
+     "rerun": false
+    },
+    "freshness": {
+     "state": "fresh",
+     "age_minutes": 720,
+     "expected_within_minutes": 1440,
+     "grace_minutes": 120
+    },
+    "previous_comparable": null,
+    "change_percentage_points": null,
+    "health": {
+     "state": "Healthy",
+     "reasons": [
+      "Run in progress since 2026-11-24T19:30:00Z (not used as result)",
+      "No baseline: no previous comparable completed run"
+     ]
+    }
+   }
+  ]
+ },
+ "P03": {
+  "title": "No run within expected cadence",
+  "pass": true,
+  "checks": [
+   [
+    "freshness.state='stale' (got 'stale')",
+    true
+   ],
+   [
+    "health.state='Stale' (got 'Stale')",
+    true
+   ],
+   [
+    "latest_completed.finished_at='2026-11-22T10:00:00Z' (got '2026-11-22T10:00:00Z')",
+    true
+   ]
+  ],
+  "rows": [
+   {
+    "project_id": "risk-engine",
+    "reporting_stream": "daily-regression",
+    "environment": "sit",
+    "collected_at": "2026-11-24T20:00:00Z",
+    "provenance": {
+     "query_version": "v1",
+     "calculation_version": "v1-discovery",
+     "source": "reportportal-api",
+     "pass_rate_policy": "passed / RP executions.total (skipped included, matches native RP UI)",
+     "attempt_policy": "final attempt (RP launch-level statistics)"
+    },
+    "availability": "ok",
+    "running": {
+     "launch_id": null
+    },
+    "latest_completed": {
+     "launch_id": 300,
+     "launch_ids": [
+      300
+     ],
+     "launch_name": "Risk daily",
+     "launch_url": "http://rp-2607.localhost:18080/ui/#risk-engine/launches/all/300",
+     "business_date": null,
+     "cycle_id": null,
+     "status": "passed",
+     "finished_at": "2026-11-22T10:00:00Z",
+     "counts": {
+      "passed": 90,
+      "failed": 0,
+      "skipped": 0,
+      "other": 0,
+      "total": 90
+     },
+     "pass_rate": 1.0,
+     "has_retries": false,
+     "rerun": false
+    },
+    "freshness": {
+     "state": "stale",
+     "age_minutes": 3480,
+     "expected_within_minutes": 1440,
+     "grace_minutes": 120
+    },
+    "previous_comparable": null,
+    "change_percentage_points": null,
+    "health": {
+     "state": "Stale",
+     "reasons": [
+      "No qualified completion since 2026-11-22T10:00:00Z (cadence 1440 min + grace)",
+      "No baseline: no previous comparable completed run"
+     ]
+    }
+   }
+  ]
+ },
+ "P04": {
+  "title": "Manager lacks access to Project X",
+  "pass": true,
+  "checks": [
+   [
+    "absent",
+    true
+   ],
+   [
+    "latest_completed.launch_id=400 (got 400)",
+    true
+   ]
+  ],
+  "rows": [
+   {
+    "project_id": "posttrade-clearing",
+    "reporting_stream": "ccd-regression",
+    "environment": null,
+    "collected_at": "2026-11-24T20:00:00Z",
+    "provenance": {
+     "query_version": "v1",
+     "calculation_version": "v1-discovery",
+     "source": "reportportal-api",
+     "pass_rate_policy": "passed / RP executions.total (skipped included, matches native RP UI)",
+     "attempt_policy": "final attempt (RP launch-level statistics)"
+    },
+    "availability": "ok",
+    "running": {
+     "launch_id": null
+    },
+    "latest_completed": {
+     "launch_id": 400,
+     "launch_ids": [
+      400
+     ],
+     "launch_name": "CCD",
+     "launch_url": "http://rp-2607.localhost:18080/ui/#posttrade-clearing/launches/all/400",
+     "business_date": null,
+     "cycle_id": null,
+     "status": "passed",
+     "finished_at": "2026-11-24T11:00:00Z",
+     "counts": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "other": 0,
+      "total": 10
+     },
+     "pass_rate": 1.0,
+     "has_retries": false,
+     "rerun": false
+    },
+    "freshness": {
+     "state": "fresh",
+     "age_minutes": 540,
+     "expected_within_minutes": 1440,
+     "grace_minutes": 120
+    },
+    "previous_comparable": null,
+    "change_percentage_points": null,
+    "health": {
+     "state": "Healthy",
+     "reasons": [
+      "No baseline: no previous comparable completed run"
+     ]
+    }
+   }
+  ]
+ },
+ "P05": {
+  "title": "One project API returns 5xx",
+  "pass": true,
+  "checks": [
+   [
+    "availability='unavailable' (got 'unavailable')",
+    true
+   ],
+   [
+    "health.state='Unknown' (got 'Unknown')",
+    true
+   ],
+   [
+    "availability='ok' (got 'ok')",
+    true
+   ],
+   [
+    "health.state='Healthy' (got 'Healthy')",
+    true
+   ]
+  ],
+  "rows": [
+   {
+    "project_id": "posttrade-clearing",
+    "reporting_stream": "ccd-regression",
+    "environment": null,
+    "collected_at": "2026-11-24T20:00:00Z",
+    "provenance": {
+     "query_version": "v1",
+     "calculation_version": "v1-discovery",
+     "source": "reportportal-api",
+     "pass_rate_policy": "passed / RP executions.total (skipped included, matches native RP UI)",
+     "attempt_policy": "final attempt (RP launch-level statistics)"
+    },
+    "availability": "ok",
+    "running": {
+     "launch_id": null
+    },
+    "latest_completed": {
+     "launch_id": 500,
+     "launch_ids": [
+      500
+     ],
+     "launch_name": "CCD",
+     "launch_url": "http://rp-2607.localhost:18080/ui/#posttrade-clearing/launches/all/500",
+     "business_date": null,
+     "cycle_id": null,
+     "status": "passed",
+     "finished_at": "2026-11-24T11:00:00Z",
+     "counts": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "other": 0,
+      "total": 10
+     },
+     "pass_rate": 1.0,
+     "has_retries": false,
+     "rerun": false
+    },
+    "freshness": {
+     "state": "fresh",
+     "age_minutes": 540,
+     "expected_within_minutes": 1440,
+     "grace_minutes": 120
+    },
+    "previous_comparable": null,
+    "change_percentage_points": null,
+    "health": {
+     "state": "Healthy",
+     "reasons": [
+      "No baseline: no previous comparable completed run"
+     ]
+    }
+   },
+   {
+    "project_id": "risk-engine",
+    "reporting_stream": "daily-regression",
+    "environment": null,
+    "collected_at": "2026-11-24T20:00:00Z",
+    "provenance": {
+     "query_version": "v1",
+     "calculation_version": "v1-discovery",
+     "source": "reportportal-api",
+     "pass_rate_policy": "passed / RP executions.total (skipped included, matches native RP UI)",
+     "attempt_policy": "final attempt (RP launch-level statistics)"
+    },
+    "availability": "unavailable",
+    "health": {
+     "state": "Unknown",
+     "reasons": [
+      "Source API error for this project; last good snapshot shown if any"
+     ]
+    },
+    "last_good": {
+     "collected_at": "2026-11-24T19:00:00Z",
+     "latest_completed_launch_id": 300
+    }
+   }
+  ]
+ },
+ "P06": {
+  "title": "CI run spans multiple worker launches (no RP join)",
+  "pass": true,
+  "checks": [
+   [
+    "latest_completed.launch_ids=[601, 602, 603] (got [601, 602, 603])",
+    true
+   ],
+   [
+    "latest_completed.counts.total=300 (got 300)",
+    true
+   ],
+   [
+    "latest_completed.counts.failed=1 (got 1)",
+    true
+   ],
+   [
+    "latest_completed.status='failed' (got 'failed')",
+    true
+   ],
+   [
+    "latest_completed.finished_at='2026-11-24T10:55:00Z' (got '2026-11-24T10:55:00Z')",
+    true
+   ]
+  ],
+  "rows": [
+   {
+    "project_id": "posttrade-clearing",
+    "reporting_stream": "ccd-regression",
+    "environment": null,
+    "collected_at": "2026-11-24T20:00:00Z",
+    "provenance": {
+     "query_version": "v1",
+     "calculation_version": "v1-discovery",
+     "source": "reportportal-api",
+     "pass_rate_policy": "passed / RP executions.total (skipped included, matches native RP UI)",
+     "attempt_policy": "final attempt (RP launch-level statistics)"
+    },
+    "availability": "ok",
+    "running": {
+     "launch_id": null
+    },
+    "latest_completed": {
+     "launch_id": 602,
+     "launch_ids": [
+      601,
+      602,
+      603
+     ],
+     "launch_name": "CCD w2",
+     "launch_url": "http://rp-2607.localhost:18080/ui/#posttrade-clearing/launches/all/602",
+     "business_date": null,
+     "cycle_id": null,
+     "status": "failed",
+     "finished_at": "2026-11-24T10:55:00Z",
+     "counts": {
+      "passed": 299,
+      "failed": 1,
+      "skipped": 0,
+      "other": 0,
+      "total": 300
+     },
+     "pass_rate": 0.9966666666666667,
+     "has_retries": false,
+     "rerun": false
+    },
+    "freshness": {
+     "state": "fresh",
+     "age_minutes": 545,
+     "expected_within_minutes": 1440,
+     "grace_minutes": 120
+    },
+    "previous_comparable": {
+     "launch_id": 600,
+     "pass_rate": 1.0,
+     "total": 300,
+     "finished_at": "2026-11-23T11:00:00Z"
+    },
+    "change_percentage_points": -0.333,
+    "change_confidence": "normal",
+    "health": {
+     "state": "Attention",
+     "reasons": [
+      "Latest qualified run has 1 failed of 300"
+     ]
+    }
+   }
+  ]
+ },
+ "P07": {
+  "title": "Rerun/retry changes case result",
+  "pass": true,
+  "checks": [
+   [
+    "latest_completed.launch_id=701 (got 701)",
+    true
+   ],
+   [
+    "latest_completed.rerun=True (got True)",
+    true
+   ],
+   [
+    "latest_completed.has_retries=True (got True)",
+    true
+   ],
+   [
+    "latest_completed.counts.total=50 (got 50)",
+    true
+   ],
+   [
+    "provenance.attempt_policy='final attempt (RP launch-level statistics)' (got 'final attempt (RP launch-level statistics)')",
+    true
+   ]
+  ],
+  "rows": [
+   {
+    "project_id": "posttrade-clearing",
+    "reporting_stream": "api-smoke",
+    "environment": null,
+    "collected_at": "2026-11-24T20:00:00Z",
+    "provenance": {
+     "query_version": "v1",
+     "calculation_version": "v1-discovery",
+     "source": "reportportal-api",
+     "pass_rate_policy": "passed / RP executions.total (skipped included, matches native RP UI)",
+     "attempt_policy": "final attempt (RP launch-level statistics)"
+    },
+    "availability": "ok",
+    "running": {
+     "launch_id": null
+    },
+    "latest_completed": {
+     "launch_id": 701,
+     "launch_ids": [
+      701
+     ],
+     "launch_name": "Smoke",
+     "launch_url": "http://rp-2607.localhost:18080/ui/#posttrade-clearing/launches/all/701",
+     "business_date": null,
+     "cycle_id": null,
+     "status": "passed",
+     "finished_at": "2026-11-24T10:30:00Z",
+     "counts": {
+      "passed": 50,
+      "failed": 0,
+      "skipped": 0,
+      "other": 0,
+      "total": 50
+     },
+     "pass_rate": 1.0,
+     "has_retries": true,
+     "rerun": true
+    },
+    "freshness": {
+     "state": "fresh",
+     "age_minutes": 570,
+     "expected_within_minutes": 1440,
+     "grace_minutes": 120
+    },
+    "previous_comparable": {
+     "launch_id": 700,
+     "pass_rate": 0.96,
+     "total": 50,
+     "finished_at": "2026-11-23T10:10:00Z"
+    },
+    "change_percentage_points": 4.0,
+    "change_confidence": "normal",
+    "health": {
+     "state": "Healthy",
+     "reasons": [
+      "Latest qualified run passed"
+     ]
+    }
+   }
+  ]
+ },
+ "P08": {
+  "title": "Business date crosses midnight",
+  "pass": true,
+  "checks": [
+   [
+    "latest_completed.business_date='2026-11-23' (got '2026-11-23')",
+    true
+   ],
+   [
+    "latest_completed.finished_at='2026-11-24T16:40:00Z' (got '2026-11-24T16:40:00Z')",
+    true
+   ],
+   [
+    "latest_completed.cycle_id='NCD-EOD-2' (got 'NCD-EOD-2')",
+    true
+   ]
+  ],
+  "rows": [
+   {
+    "project_id": "posttrade-clearing",
+    "reporting_stream": "ncd-overnight",
+    "environment": null,
+    "collected_at": "2026-11-24T20:00:00Z",
+    "provenance": {
+     "query_version": "v1",
+     "calculation_version": "v1-discovery",
+     "source": "reportportal-api",
+     "pass_rate_policy": "passed / RP executions.total (skipped included, matches native RP UI)",
+     "attempt_policy": "final attempt (RP launch-level statistics)"
+    },
+    "availability": "ok",
+    "running": {
+     "launch_id": null
+    },
+    "latest_completed": {
+     "launch_id": 800,
+     "launch_ids": [
+      800
+     ],
+     "launch_name": "NCD overnight",
+     "launch_url": "http://rp-2607.localhost:18080/ui/#posttrade-clearing/launches/all/800",
+     "business_date": "2026-11-23",
+     "cycle_id": "NCD-EOD-2",
+     "status": "passed",
+     "finished_at": "2026-11-24T16:40:00Z",
+     "counts": {
+      "passed": 40,
+      "failed": 0,
+      "skipped": 0,
+      "other": 0,
+      "total": 40
+     },
+     "pass_rate": 1.0,
+     "has_retries": false,
+     "rerun": false
+    },
+    "freshness": {
+     "state": "fresh",
+     "age_minutes": 200,
+     "expected_within_minutes": 1440,
+     "grace_minutes": 120
+    },
+    "previous_comparable": null,
+    "change_percentage_points": null,
+    "health": {
+     "state": "Healthy",
+     "reasons": [
+      "No baseline: no previous comparable completed run"
+     ]
+    }
+   }
+  ]
+ },
+ "P09": {
+  "title": "Previous run belongs to different environment / scope",
+  "pass": true,
+  "checks": [
+   [
+    "latest_completed.launch_id=901 (got 901)",
+    true
+   ],
+   [
+    "previous_comparable=None (got None)",
+    true
+   ],
+   [
+    "change_percentage_points=None (got None)",
+    true
+   ]
+  ],
+  "rows": [
+   {
+    "project_id": "posttrade-clearing",
+    "reporting_stream": "ccd-regression",
+    "environment": "sit",
+    "collected_at": "2026-11-24T20:00:00Z",
+    "provenance": {
+     "query_version": "v1",
+     "calculation_version": "v1-discovery",
+     "source": "reportportal-api",
+     "pass_rate_policy": "passed / RP executions.total (skipped included, matches native RP UI)",
+     "attempt_policy": "final attempt (RP launch-level statistics)"
+    },
+    "availability": "ok",
+    "running": {
+     "launch_id": null
+    },
+    "latest_completed": {
+     "launch_id": 901,
+     "launch_ids": [
+      901
+     ],
+     "launch_name": "CCD SIT",
+     "launch_url": "http://rp-2607.localhost:18080/ui/#posttrade-clearing/launches/all/901",
+     "business_date": null,
+     "cycle_id": null,
+     "status": "failed",
+     "finished_at": "2026-11-24T11:00:00Z",
+     "counts": {
+      "passed": 297,
+      "failed": 3,
+      "skipped": 0,
+      "other": 0,
+      "total": 300
+     },
+     "pass_rate": 0.99,
+     "has_retries": false,
+     "rerun": false
+    },
+    "freshness": {
+     "state": "fresh",
+     "age_minutes": 540,
+     "expected_within_minutes": 1440,
+     "grace_minutes": 120
+    },
+    "previous_comparable": null,
+    "change_percentage_points": null,
+    "health": {
+     "state": "Attention",
+     "reasons": [
+      "Latest qualified run has 3 failed of 300",
+      "No baseline: no previous comparable completed run"
+     ]
+    }
+   }
+  ]
+ },
+ "P10": {
+  "title": "Authorization revoked for viewer",
+  "pass": true,
+  "checks": [
+   [
+    "absent",
+    true
+   ]
+  ],
+  "rows": []
+ },
+ "P11": {
+  "title": "Latest qualified fails, older passes (no rollback)",
+  "pass": true,
+  "checks": [
+   [
+    "latest_completed.launch_id=1101 (got 1101)",
+    true
+   ],
+   [
+    "health.state='Critical' (got 'Critical')",
+    true
+   ],
+   [
+    "change_percentage_points=-60.0 (got -60.0)",
+    true
+   ]
+  ],
+  "rows": [
+   {
+    "project_id": "risk-engine",
+    "reporting_stream": "daily-regression",
+    "environment": null,
+    "collected_at": "2026-11-24T20:00:00Z",
+    "provenance": {
+     "query_version": "v1",
+     "calculation_version": "v1-discovery",
+     "source": "reportportal-api",
+     "pass_rate_policy": "passed / RP executions.total (skipped included, matches native RP UI)",
+     "attempt_policy": "final attempt (RP launch-level statistics)"
+    },
+    "availability": "ok",
+    "running": {
+     "launch_id": null
+    },
+    "latest_completed": {
+     "launch_id": 1101,
+     "launch_ids": [
+      1101
+     ],
+     "launch_name": "Risk",
+     "launch_url": "http://rp-2607.localhost:18080/ui/#risk-engine/launches/all/1101",
+     "business_date": null,
+     "cycle_id": null,
+     "status": "failed",
+     "finished_at": "2026-11-24T11:00:00Z",
+     "counts": {
+      "passed": 20,
+      "failed": 30,
+      "skipped": 0,
+      "other": 0,
+      "total": 50
+     },
+     "pass_rate": 0.4,
+     "has_retries": false,
+     "rerun": false
+    },
+    "freshness": {
+     "state": "fresh",
+     "age_minutes": 540,
+     "expected_within_minutes": 1440,
+     "grace_minutes": 120
+    },
+    "previous_comparable": {
+     "launch_id": 1100,
+     "pass_rate": 1.0,
+     "total": 50,
+     "finished_at": "2026-11-23T11:00:00Z"
+    },
+    "change_percentage_points": -60.0,
+    "change_confidence": "normal",
+    "health": {
+     "state": "Critical",
+     "reasons": [
+      "Latest qualified run has 30 failed of 50",
+      "Pass rate -60.00 pp vs previous comparable"
+     ]
+    }
+   }
+  ]
+ },
+ "P12": {
+  "title": "No previous comparable run",
+  "pass": true,
+  "checks": [
+   [
+    "previous_comparable=None (got None)",
+    true
+   ],
+   [
+    "change_percentage_points=None (got None)",
+    true
+   ],
+   [
+    "health.state='Healthy' (got 'Healthy')",
+    true
+   ]
+  ],
+  "rows": [
+   {
+    "project_id": "risk-engine",
+    "reporting_stream": "new-stream",
+    "environment": null,
+    "collected_at": "2026-11-24T20:00:00Z",
+    "provenance": {
+     "query_version": "v1",
+     "calculation_version": "v1-discovery",
+     "source": "reportportal-api",
+     "pass_rate_policy": "passed / RP executions.total (skipped included, matches native RP UI)",
+     "attempt_policy": "final attempt (RP launch-level statistics)"
+    },
+    "availability": "ok",
+    "running": {
+     "launch_id": null
+    },
+    "latest_completed": {
+     "launch_id": 1200,
+     "launch_ids": [
+      1200
+     ],
+     "launch_name": "New",
+     "launch_url": "http://rp-2607.localhost:18080/ui/#risk-engine/launches/all/1200",
+     "business_date": null,
+     "cycle_id": null,
+     "status": "passed",
+     "finished_at": "2026-11-24T11:00:00Z",
+     "counts": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "other": 0,
+      "total": 10
+     },
+     "pass_rate": 1.0,
+     "has_retries": false,
+     "rerun": false
+    },
+    "freshness": {
+     "state": "fresh",
+     "age_minutes": 540,
+     "expected_within_minutes": 1440,
+     "grace_minutes": 120
+    },
+    "previous_comparable": null,
+    "change_percentage_points": null,
+    "health": {
+     "state": "Healthy",
+     "reasons": [
+      "No baseline: no previous comparable completed run"
+     ]
+    }
+   }
+  ]
+ },
+ "R1": {
+  "title": "Real rp-2607 rows with a real stream contract: none qualify (no pf.* metadata today)",
+  "pass": true,
+  "checks": [
+   [
+    "health.state='Unknown' (got 'Unknown')",
+    true
+   ],
+   [
+    "freshness.state='missing' (got 'missing')",
+    true
+   ],
+   [
+    "latest_completed=None (got None)",
+    true
+   ]
+  ],
+  "rows": [
+   {
+    "project_id": "superadmin_personal",
+    "reporting_stream": "ledger-regression",
+    "environment": "local",
+    "collected_at": "2026-11-24T20:00:00Z",
+    "provenance": {
+     "query_version": "v1",
+     "calculation_version": "v1-discovery",
+     "source": "reportportal-api",
+     "pass_rate_policy": "passed / RP executions.total (skipped included, matches native RP UI)",
+     "attempt_policy": "final attempt (RP launch-level statistics)"
+    },
+    "availability": "ok",
+    "running": {
+     "launch_id": null
+    },
+    "latest_completed": null,
+    "previous_comparable": null,
+    "change_percentage_points": null,
+    "freshness": {
+     "state": "missing",
+     "expected_within_minutes": 1440
+    },
+    "health": {
+     "state": "Unknown",
+     "reasons": [
+      "No qualified completed run for this stream"
+     ]
+    }
+   }
+  ]
+ },
+ "R2": {
+  "title": "Real rows, catch-all shape test: omitted counters, stale, low-confidence delta",
+  "pass": true,
+  "checks": [
+   [
+    "latest_completed.launch_id=4088 (got 4088)",
+    true
+   ],
+   [
+    "latest_completed.counts.failed=2 (got 2)",
+    true
+   ],
+   [
+    "latest_completed.counts.skipped=0 (got 0)",
+    true
+   ],
+   [
+    "freshness.state='stale' (got 'stale')",
+    true
+   ],
+   [
+    "health.state='Critical' (got 'Critical')",
+    true
+   ],
+   [
+    "change_confidence='low' (got 'low')",
+    true
+   ]
+  ],
+  "rows": [
+   {
+    "project_id": "superadmin_personal",
+    "reporting_stream": "shape-test",
+    "environment": null,
+    "collected_at": "2026-11-24T20:00:00Z",
+    "provenance": {
+     "query_version": "v1",
+     "calculation_version": "v1-discovery",
+     "source": "reportportal-api",
+     "pass_rate_policy": "passed / RP executions.total (skipped included, matches native RP UI)",
+     "attempt_policy": "final attempt (RP launch-level statistics)"
+    },
+    "availability": "ok",
+    "running": {
+     "launch_id": null
+    },
+    "latest_completed": {
+     "launch_id": 4088,
+     "launch_ids": [
+      4088
+     ],
+     "launch_name": "QA133-<hex>-c10.2.0-rich-<hex>",
+     "launch_url": "http://rp-2607.localhost:18080/ui/#superadmin_personal/launches/all/4088",
+     "business_date": null,
+     "cycle_id": null,
+     "status": "failed",
+     "finished_at": "2026-11-03T11:55:17.505000Z",
+     "counts": {
+      "passed": 3,
+      "failed": 2,
+      "skipped": 0,
+      "other": 0,
+      "total": 5
+     },
+     "pass_rate": 0.6,
+     "has_retries": false,
+     "rerun": false
+    },
+    "freshness": {
+     "state": "stale",
+     "age_minutes": 30724,
+     "expected_within_minutes": 1440,
+     "grace_minutes": 120
+    },
+    "previous_comparable": {
+     "launch_id": 3937,
+     "pass_rate": 1.0,
+     "total": 1,
+     "finished_at": "2026-11-02T11:57:35.261000Z"
+    },
+    "change_percentage_points": -40.0,
+    "change_confidence": "low",
+    "health": {
+     "state": "Critical",
+     "reasons": [
+      "No qualified completion since 2026-11-03T11:55:17.505000Z (cadence 1440 min + grace)",
+      "Latest qualified run has 2 failed of 5",
+      "Baseline scope differs: total 5 vs 1; delta low confidence",
+      "Pass rate -40.00 pp vs previous comparable"
+     ]
+    }
+   }
+  ]
+ },
+ "R3": {
+  "title": "Real rows: empty statistics and INTERRUPTED launches",
+  "pass": true,
+  "checks": [
+   [
+    "latest_completed.launch_id=114 (got 114)",
+    true
+   ],
+   [
+    "latest_completed.counts.total=0 (got 0)",
+    true
+   ],
+   [
+    "latest_completed.pass_rate=None (got None)",
+    true
+   ],
+   [
+    "health.state='Critical' (got 'Critical')",
+    true
+   ]
+  ],
+  "rows": [
+   {
+    "project_id": "superadmin_personal",
+    "reporting_stream": "shape-test-edge",
+    "environment": null,
+    "collected_at": "2026-11-24T20:00:00Z",
+    "provenance": {
+     "query_version": "v1",
+     "calculation_version": "v1-discovery",
+     "source": "reportportal-api",
+     "pass_rate_policy": "passed / RP executions.total (skipped included, matches native RP UI)",
+     "attempt_policy": "final attempt (RP launch-level statistics)"
+    },
+    "availability": "ok",
+    "running": {
+     "launch_id": null
+    },
+    "latest_completed": {
+     "launch_id": 114,
+     "launch_ids": [
+      114
+     ],
+     "launch_name": "ledger-developer-F11a-plain-<hex>",
+     "launch_url": "http://rp-2607.localhost:18080/ui/#superadmin_personal/launches/all/114",
+     "business_date": null,
+     "cycle_id": null,
+     "status": "failed",
+     "finished_at": "2026-10-31T06:37:18.962000Z",
+     "counts": {
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "other": 0,
+      "total": 0
+     },
+     "pass_rate": null,
+     "has_retries": false,
+     "rerun": false
+    },
+    "freshness": {
+     "state": "stale",
+     "age_minutes": 35362,
+     "expected_within_minutes": 1440,
+     "grace_minutes": 120
+    },
+    "previous_comparable": null,
+    "change_percentage_points": null,
+    "health": {
+     "state": "Critical",
+     "reasons": [
+      "No qualified completion since 2026-10-31T06:37:18.962000Z (cadence 1440 min + grace)",
+      "Latest qualified run reported zero test cases",
+      "No baseline: no previous comparable completed run"
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "_comment": "Synthetic fixtures for acceptance scenarios P01-P12, plus R1-R3 built from sanitized real rows of rp-2607 project superadmin_personal (names/SHAs masked). Launch objects use the field shape observed from RP 5.15.6 GET /api/v1/{project}/launch.",
+ "now": "2026-11-24T20:00:00Z",
+ "stream_defaults": {"ui_base": "http://rp-2607.localhost:18080/ui/", "cadence_minutes": 1440, "grace_minutes": 120,
+                     "critical_pass_rate": 0.9, "attention_drop_pp": 2.0, "scope_tolerance": 0.10, "scope_key": "pf.scope",
+                     "exclude_run_types": ["debug", "adhoc"]},
+ "cases": [
+  {"id": "P01", "title": "Formal regression failed 18:00, later Debug passed 19:00",
+   "streams": [{"id": "ncd-regression", "project": "posttrade-clearing", "match": {"pf.stream": "ncd-regression", "pf.env": "sit"}}],
+   "launches": [
+    {"id": 100, "name": "NCD 2026-11-23", "status": "PASSED", "mode": "DEFAULT", "startTime": "2026-11-23T17:00:00Z", "endTime": "2026-11-23T18:00:00Z",
+     "statistics": {"executions": {"passed": 415, "failed": 5, "total": 420}}, "attributes": [{"key": "pf.stream", "value": "ncd-regression"}, {"key": "pf.env", "value": "sit"}, {"key": "pf.run_type", "value": "regression"}]},
+    {"id": 101, "name": "NCD 2026-11-24", "status": "FAILED", "mode": "DEFAULT", "startTime": "2026-11-24T17:00:00Z", "endTime": "2026-11-24T18:00:00Z",
+     "statistics": {"executions": {"passed": 412, "failed": 8, "total": 420}}, "attributes": [{"key": "pf.stream", "value": "ncd-regression"}, {"key": "pf.env", "value": "sit"}, {"key": "pf.run_type", "value": "regression"}]},
+    {"id": 102, "name": "NCD dev check", "status": "PASSED", "mode": "DEFAULT", "startTime": "2026-11-24T18:50:00Z", "endTime": "2026-11-24T19:00:00Z",
+     "statistics": {"executions": {"passed": 3, "total": 3}}, "attributes": [{"key": "pf.stream", "value": "ncd-regression"}, {"key": "pf.env", "value": "sit"}, {"key": "pf.run_type", "value": "debug"}]},
+    {"id": 103, "name": "NCD debug-mode", "status": "PASSED", "mode": "DEBUG", "startTime": "2026-11-24T19:10:00Z", "endTime": "2026-11-24T19:20:00Z",
+     "statistics": {"executions": {"passed": 420, "total": 420}}, "attributes": [{"key": "pf.stream", "value": "ncd-regression"}, {"key": "pf.env", "value": "sit"}, {"key": "pf.run_type", "value": "regression"}]}
+   ],
+   "expect": [{"stream": "ncd-regression", "fields": {"latest_completed.launch_id": 101, "latest_completed.status": "failed", "health.state": "Attention", "change_percentage_points": -0.714}}]},
+
+  {"id": "P02", "title": "Latest formal run in progress",
+   "streams": [{"id": "ccd-regression", "project": "posttrade-clearing", "match": {"pf.stream": "ccd-regression", "pf.env": "sit"}}],
+   "launches": [
+    {"id": 200, "name": "CCD", "status": "PASSED", "mode": "DEFAULT", "startTime": "2026-11-24T07:00:00Z", "endTime": "2026-11-24T08:00:00Z",
+     "statistics": {"executions": {"passed": 300, "total": 300}}, "attributes": [{"key": "pf.stream", "value": "ccd-regression"}, {"key": "pf.env", "value": "sit"}]},
+    {"id": 201, "name": "CCD", "status": "IN_PROGRESS", "mode": "DEFAULT", "startTime": "2026-11-24T19:30:00Z", "endTime": null,
+     "statistics": {"executions": {"passed": 12, "failed": 1, "total": 13}}, "attributes": [{"key": "pf.stream", "value": "ccd-regression"}, {"key": "pf.env", "value": "sit"}]}
+   ],
+   "expect": [{"stream": "ccd-regression", "fields": {"running.launch_id": 201, "latest_completed.launch_id": 200, "latest_completed.status": "passed", "health.state": "Healthy"}}]},
+
+  {"id": "P03", "title": "No run within expected cadence",
+   "streams": [{"id": "daily-regression", "project": "risk-engine", "match": {"pf.stream": "daily-regression", "pf.env": "sit"}}],
+   "launches": [
+    {"id": 300, "name": "Risk daily", "status": "PASSED", "mode": "DEFAULT", "startTime": "2026-11-22T09:00:00Z", "endTime": "2026-11-22T10:00:00Z",
+     "statistics": {"executions": {"passed": 90, "total": 90}}, "attributes": [{"key": "pf.stream", "value": "daily-regression"}, {"key": "pf.env", "value": "sit"}]}
+   ],
+   "expect": [{"stream": "daily-regression", "fields": {"freshness.state": "stale", "health.state": "Stale", "latest_completed.finished_at": "2026-11-22T10:00:00Z"}}]},
+
+  {"id": "P04", "title": "Manager lacks access to Project X",
+   "viewer_projects": ["posttrade-clearing"],
+   "streams": [{"id": "ccd-regression", "project": "posttrade-clearing", "match": {"pf.stream": "ccd-regression"}},
+               {"id": "x-regression", "project": "project-x", "match": {"pf.stream": "x-regression"}}],
+   "launches": [
+    {"id": 400, "name": "CCD", "status": "PASSED", "mode": "DEFAULT", "startTime": "2026-11-24T10:00:00Z", "endTime": "2026-11-24T11:00:00Z", "statistics": {"executions": {"passed": 10, "total": 10}}, "attributes": [{"key": "pf.stream", "value": "ccd-regression"}]},
+    {"id": 401, "name": "X", "status": "FAILED", "mode": "DEFAULT", "startTime": "2026-11-24T10:00:00Z", "endTime": "2026-11-24T11:00:00Z", "statistics": {"executions": {"failed": 10, "total": 10}}, "attributes": [{"key": "pf.stream", "value": "x-regression"}]}
+   ],
+   "expect": [{"stream": "x-regression", "absent": true}, {"stream": "ccd-regression", "fields": {"latest_completed.launch_id": 400}}]},
+
+  {"id": "P05", "title": "One project API returns 5xx",
+   "failing_projects": ["risk-engine"],
+   "last_good": {"risk-engine": {"collected_at": "2026-11-24T19:00:00Z", "latest_completed_launch_id": 300}},
+   "streams": [{"id": "ccd-regression", "project": "posttrade-clearing", "match": {"pf.stream": "ccd-regression"}},
+               {"id": "daily-regression", "project": "risk-engine", "match": {"pf.stream": "daily-regression"}}],
+   "launches": [
+    {"id": 500, "name": "CCD", "status": "PASSED", "mode": "DEFAULT", "startTime": "2026-11-24T10:00:00Z", "endTime": "2026-11-24T11:00:00Z", "statistics": {"executions": {"passed": 10, "total": 10}}, "attributes": [{"key": "pf.stream", "value": "ccd-regression"}]}
+   ],
+   "expect": [{"stream": "daily-regression", "fields": {"availability": "unavailable", "health.state": "Unknown"}},
+              {"stream": "ccd-regression", "fields": {"availability": "ok", "health.state": "Healthy"}}]},
+
+  {"id": "P06", "title": "CI run spans multiple worker launches (no RP join)",
+   "streams": [{"id": "ccd-regression", "project": "posttrade-clearing", "match": {"pf.stream": "ccd-regression"}, "logical_key": "ci.run_id"}],
+   "launches": [
+    {"id": 600, "name": "CCD w0", "status": "PASSED", "mode": "DEFAULT", "startTime": "2026-11-23T10:00:00Z", "endTime": "2026-11-23T11:00:00Z", "statistics": {"executions": {"passed": 300, "total": 300}}, "attributes": [{"key": "pf.stream", "value": "ccd-regression"}, {"key": "ci.run_id", "value": "R8"}]},
+    {"id": 601, "name": "CCD w1", "status": "PASSED", "mode": "DEFAULT", "startTime": "2026-11-24T10:00:00Z", "endTime": "2026-11-24T10:40:00Z", "statistics": {"executions": {"passed": 100, "total": 100}}, "attributes": [{"key": "pf.stream", "value": "ccd-regression"}, {"key": "ci.run_id", "value": "R9"}]},
+    {"id": 602, "name": "CCD w2", "status": "FAILED", "mode": "DEFAULT", "startTime": "2026-11-24T10:00:00Z", "endTime": "2026-11-24T10:55:00Z", "statistics": {"executions": {"passed": 99, "failed": 1, "total": 100}}, "attributes": [{"key": "pf.stream", "value": "ccd-regression"}, {"key": "ci.run_id", "value": "R9"}]},
+    {"id": 603, "name": "CCD w3", "status": "PASSED", "mode": "DEFAULT", "startTime": "2026-11-24T10:00:00Z", "endTime": "2026-11-24T10:50:00Z", "statistics": {"executions": {"passed": 100, "total": 100}}, "attributes": [{"key": "pf.stream", "value": "ccd-regression"}, {"key": "ci.run_id", "value": "R9"}]}
+   ],
+   "expect": [{"stream": "ccd-regression", "fields": {"latest_completed.launch_ids": [601, 602, 603], "latest_completed.counts.total": 300, "latest_completed.counts.failed": 1, "latest_completed.status": "failed", "latest_completed.finished_at": "2026-11-24T10:55:00Z"}}]},
+
+  {"id": "P07", "title": "Rerun/retry changes case result",
+   "streams": [{"id": "api-smoke", "project": "posttrade-clearing", "match": {"pf.stream": "api-smoke"}}],
+   "launches": [
+    {"id": 700, "name": "Smoke", "status": "FAILED", "mode": "DEFAULT", "rerun": false, "hasRetries": false, "startTime": "2026-11-23T10:00:00Z", "endTime": "2026-11-23T10:10:00Z", "statistics": {"executions": {"passed": 48, "failed": 2, "total": 50}}, "attributes": [{"key": "pf.stream", "value": "api-smoke"}]},
+    {"id": 701, "name": "Smoke", "status": "PASSED", "mode": "DEFAULT", "rerun": true, "hasRetries": true, "startTime": "2026-11-24T10:00:00Z", "endTime": "2026-11-24T10:30:00Z", "statistics": {"executions": {"passed": 50, "total": 50}}, "attributes": [{"key": "pf.stream", "value": "api-smoke"}]}
+   ],
+   "expect": [{"stream": "api-smoke", "fields": {"latest_completed.launch_id": 701, "latest_completed.rerun": true, "latest_completed.has_retries": true, "latest_completed.counts.total": 50, "provenance.attempt_policy": "final attempt (RP launch-level statistics)"}}]},
+
+  {"id": "P08", "title": "Business date crosses midnight",
+   "streams": [{"id": "ncd-overnight", "project": "posttrade-clearing", "match": {"pf.stream": "ncd-overnight"}}],
+   "launches": [
+    {"id": 800, "name": "NCD overnight", "status": "PASSED", "mode": "DEFAULT", "startTime": "2026-11-24T15:30:00Z", "endTime": "2026-11-24T16:40:00Z", "statistics": {"executions": {"passed": 40, "total": 40}}, "attributes": [{"key": "pf.stream", "value": "ncd-overnight"}, {"key": "pf.business_date", "value": "2026-11-23"}, {"key": "pf.cycle", "value": "NCD-EOD-2"}]}
+   ],
+   "expect": [{"stream": "ncd-overnight", "fields": {"latest_completed.business_date": "2026-11-23", "latest_completed.finished_at": "2026-11-24T16:40:00Z", "latest_completed.cycle_id": "NCD-EOD-2"}}]},
+
+  {"id": "P09", "title": "Previous run belongs to different environment / scope",
+   "streams": [{"id": "ccd-regression", "project": "posttrade-clearing", "match": {"pf.stream": "ccd-regression", "pf.env": "sit"}}],
+   "launches": [
+    {"id": 899, "name": "CCD smoke", "status": "PASSED", "mode": "DEFAULT", "startTime": "2026-11-23T08:00:00Z", "endTime": "2026-11-23T08:10:00Z", "statistics": {"executions": {"passed": 20, "total": 20}}, "attributes": [{"key": "pf.stream", "value": "ccd-regression"}, {"key": "pf.env", "value": "sit"}, {"key": "pf.scope", "value": "smoke"}]},
+    {"id": 900, "name": "CCD UAT", "status": "PASSED", "mode": "DEFAULT", "startTime": "2026-11-24T08:00:00Z", "endTime": "2026-11-24T09:00:00Z", "statistics": {"executions": {"passed": 300, "total": 300}}, "attributes": [{"key": "pf.stream", "value": "ccd-regression"}, {"key": "pf.env", "value": "uat"}, {"key": "pf.scope", "value": "full"}]},
+    {"id": 901, "name": "CCD SIT", "status": "FAILED", "mode": "DEFAULT", "startTime": "2026-11-24T10:00:00Z", "endTime": "2026-11-24T11:00:00Z", "statistics": {"executions": {"passed": 297, "failed": 3, "total": 300}}, "attributes": [{"key": "pf.stream", "value": "ccd-regression"}, {"key": "pf.env", "value": "sit"}, {"key": "pf.scope", "value": "full"}]}
+   ],
+   "expect": [{"stream": "ccd-regression", "fields": {"latest_completed.launch_id": 901, "previous_comparable": null, "change_percentage_points": null}}]},
+
+  {"id": "P10", "title": "Authorization revoked for viewer",
+   "viewer_projects": [],
+   "streams": [{"id": "ccd-regression", "project": "posttrade-clearing", "match": {"pf.stream": "ccd-regression"}}],
+   "launches": [
+    {"id": 1000, "name": "CCD", "status": "PASSED", "mode": "DEFAULT", "startTime": "2026-11-24T10:00:00Z", "endTime": "2026-11-24T11:00:00Z", "statistics": {"executions": {"passed": 10, "total": 10}}, "attributes": [{"key": "pf.stream", "value": "ccd-regression"}]}
+   ],
+   "expect": [{"stream": "ccd-regression", "absent": true}]},
+
+  {"id": "P11", "title": "Latest qualified fails, older passes (no rollback)",
+   "streams": [{"id": "daily-regression", "project": "risk-engine", "match": {"pf.stream": "daily-regression"}}],
+   "launches": [
+    {"id": 1100, "name": "Risk", "status": "PASSED", "mode": "DEFAULT", "startTime": "2026-11-23T10:00:00Z", "endTime": "2026-11-23T11:00:00Z", "statistics": {"executions": {"passed": 50, "total": 50}}, "attributes": [{"key": "pf.stream", "value": "daily-regression"}]},
+    {"id": 1101, "name": "Risk", "status": "FAILED", "mode": "DEFAULT", "startTime": "2026-11-24T10:00:00Z", "endTime": "2026-11-24T11:00:00Z", "statistics": {"executions": {"passed": 20, "failed": 30, "total": 50}}, "attributes": [{"key": "pf.stream", "value": "daily-regression"}]}
+   ],
+   "expect": [{"stream": "daily-regression", "fields": {"latest_completed.launch_id": 1101, "health.state": "Critical", "change_percentage_points": -60.0}}]},
+
+  {"id": "P12", "title": "No previous comparable run",
+   "streams": [{"id": "new-stream", "project": "risk-engine", "match": {"pf.stream": "new-stream"}}],
+   "launches": [
+    {"id": 1200, "name": "New", "status": "PASSED", "mode": "DEFAULT", "startTime": "2026-11-24T10:00:00Z", "endTime": "2026-11-24T11:00:00Z", "statistics": {"executions": {"passed": 10, "total": 10}}, "attributes": [{"key": "pf.stream", "value": "new-stream"}]}
+   ],
+   "expect": [{"stream": "new-stream", "fields": {"previous_comparable": null, "change_percentage_points": null, "health.state": "Healthy"}}]},
+
+  {"id": "R1", "title": "Real rp-2607 rows with a real stream contract: none qualify (no pf.* metadata today)",
+   "streams": [{"id": "ledger-regression", "project": "superadmin_personal", "match": {"pf.stream": "ledger-regression", "pf.env": "local"}}],
+   "launches": "@real",
+   "expect": [{"stream": "ledger-regression", "fields": {"health.state": "Unknown", "freshness.state": "missing", "latest_completed": null}}]},
+
+  {"id": "R2", "title": "Real rows, catch-all shape test: omitted counters, stale, low-confidence delta",
+   "streams": [{"id": "shape-test", "project": "superadmin_personal", "match": {}}],
+   "launches": "@real",
+   "expect": [{"stream": "shape-test", "fields": {"latest_completed.launch_id": 4088, "latest_completed.counts.failed": 2, "latest_completed.counts.skipped": 0, "freshness.state": "stale", "health.state": "Critical", "change_confidence": "low"}}]},
+
+  {"id": "R3", "title": "Real rows: empty statistics and INTERRUPTED launches",
+   "streams": [{"id": "shape-test-edge", "project": "superadmin_personal", "match": {}}],
+   "launches": "@real-edge",
+   "expect": [{"stream": "shape-test-edge", "fields": {"latest_completed.launch_id": 114, "latest_completed.counts.total": 0, "latest_completed.pass_rate": null, "health.state": "Critical"}}]}
+ ],
+ "real_rows": [
+  {"id": 4088, "uuid": "<uuid>", "name": "QA133-<hex>-c10.2.0-rich-<hex>", "number": 1, "status": "FAILED", "mode": "DEFAULT", "rerun": false, "hasRetries": false, "startTime": "2026-11-03T11:55:16.034Z", "endTime": "2026-11-03T11:55:17.505Z", "statistics": {"executions": {"failed": 2, "passed": 3, "total": 5}}, "attributes": [{"key": "qa.mode", "value": "rich"}, {"key": "sdk", "value": "1.3.3"}, {"key": "cucumber", "value": "10.2.0"}, {"key": "git.sha", "value": "<hex>"}]},
+  {"id": 3937, "uuid": "<uuid>", "name": "ledger-developer-QA202-INDEPENDENT-candidate-rich-F19c", "number": 1, "status": "PASSED", "mode": "DEFAULT", "rerun": false, "hasRetries": false, "startTime": "2026-11-02T11:57:35.052Z", "endTime": "2026-11-02T11:57:35.261Z", "statistics": {"executions": {"passed": 1, "total": 1}}, "attributes": [{"key": "sdk", "value": "2.0.2"}, {"key": "workers", "value": "4"}, {"key": "git.branch", "value": "feature/ledger"}, {"key": "ci.build", "value": "42"}]},
+  {"id": 3478, "uuid": "<uuid>", "name": "ledger-developer-final-1.3.2-cucumber9.2.1-rich-native-hooks-F15-hooks-retry", "number": 3, "status": "PASSED", "mode": "DEFAULT", "rerun": false, "hasRetries": true, "startTime": "2026-11-01T04:15:29.108Z", "endTime": "2026-11-01T04:15:29.936Z", "statistics": {"executions": {"passed": 1, "total": 1}}, "attributes": []}
+ ],
+ "real_edge_rows": [
+  {"id": 114, "uuid": "<uuid>", "name": "ledger-developer-F11a-plain-<hex>", "number": 1, "status": "FAILED", "mode": "DEFAULT", "rerun": false, "hasRetries": false, "startTime": "2026-10-31T06:37:18.943Z", "endTime": "2026-10-31T06:37:18.962Z", "statistics": {"executions": {}}, "attributes": []},
+  {"id": 65, "uuid": "<uuid>", "name": "c12-independent-C-at-exit-<hex>", "number": 1, "status": "INTERRUPTED", "mode": "DEFAULT", "rerun": false, "hasRetries": false, "startTime": "2026-10-31T03:32:43.432Z", "endTime": "2026-10-31T03:32:43.565Z", "statistics": {"executions": {"failed": 1, "total": 1}}, "attributes": []}
+ ]
+}

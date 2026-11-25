@@ -1,0 +1,143 @@
+/*
+ * Design tokens — "quiet instrument".
+ * Chrome is monochrome (paper + ink). Colour is reserved for meaning:
+ * critical, attention, stale, running, healthy. Missing data is hatched, never filled.
+ * Text colours below were checked for >= 4.5:1 against --surface and --bg.
+ */
+:root {
+  color-scheme: light;
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --surface-2: #fbfaf7;
+  --sunken: #efeee9;
+  --line: #e6e4dd;
+  --line-2: #d8d5cc;
+  --ink: #1b1a17;
+  --ink-2: #47453f;
+  --ink-3: #6b6860;
+  --ink-4: #a19e94;
+  --on-ink: #ffffff;
+
+  --critical: #c13a1f;
+  --critical-bg: #fbece7;
+  --critical-line: #efc3b6;
+  --attention: #9e5c00;
+  --attention-glyph: #d18a12;
+  --attention-bg: #fbf2e1;
+  --attention-line: #ecd3a1;
+  --stale: #50608a;
+  --stale-bg: #edf0f6;
+  --stale-line: #c9d0e2;
+  --unknown: #827f77;
+  --running: #2a62d8;
+  --running-bg: #eaf0fc;
+  --healthy: #2d7850;
+  --healthy-bg: #e7f2eb;
+  --up: #2d7850;
+
+  --hatch-a: #e4e1d9;
+  --hatch-b: #f7f6f2;
+  --hatch: repeating-linear-gradient(135deg, var(--hatch-a) 0 3px, var(--hatch-b) 3px 7px);
+
+  --shadow-1: 0 1px 0 rgb(27 26 23 / 0.03), 0 1px 3px rgb(27 26 23 / 0.06);
+  --shadow-pop: 0 18px 40px -12px rgb(27 26 23 / 0.28), 0 3px 8px rgb(27 26 23 / 0.08);
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink);
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-xs: 5px;
+
+  --font: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --topbar-h: 56px;
+  --page-max: 1480px;
+  --gutter: 32px;
+}
+
+/* Chinese: Geist keeps Latin text and figures consistent; CJK glyphs come from regional system fonts
+   so Simplified and Hong Kong Traditional forms render correctly (html lang drives the choice). */
+:root:lang(zh-CN) {
+  --font: 'Geist Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', ui-sans-serif, system-ui, sans-serif;
+}
+:root:lang(zh-HK) {
+  --font: 'Geist Variable', 'PingFang HK', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans HK', 'Noto Sans TC', 'Source Han Sans HK', ui-sans-serif, system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #0f1011;
+    --surface: #17181a;
+    --surface-2: #1b1c1f;
+    --sunken: #131416;
+    --line: #26272b;
+    --line-2: #34363b;
+    --ink: #edece7;
+    --ink-2: #c3c1b9;
+    --ink-3: #94928a;
+    --ink-4: #66645e;
+    --on-ink: #111111;
+    --critical: #f26a50;
+    --critical-bg: rgb(242 106 80 / 0.12);
+    --critical-line: rgb(242 106 80 / 0.35);
+    --attention: #e6a53e;
+    --attention-glyph: #e6a53e;
+    --attention-bg: rgb(230 165 62 / 0.12);
+    --attention-line: rgb(230 165 62 / 0.35);
+    --stale: #9cabd2;
+    --stale-bg: rgb(156 171 210 / 0.12);
+    --stale-line: rgb(156 171 210 / 0.35);
+    --unknown: #94928a;
+    --running: #7aa3ff;
+    --running-bg: rgb(122 163 255 / 0.13);
+    --healthy: #5db887;
+    --healthy-bg: rgb(93 184 135 / 0.12);
+    --up: #5db887;
+    --hatch-a: #25262a;
+    --hatch-b: #18191b;
+    --shadow-1: 0 1px 0 rgb(0 0 0 / 0.3);
+    --shadow-pop: 0 18px 40px -12px rgb(0 0 0 / 0.7), 0 3px 8px rgb(0 0 0 / 0.4);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f1011;
+  --surface: #17181a;
+  --surface-2: #1b1c1f;
+  --sunken: #131416;
+  --line: #26272b;
+  --line-2: #34363b;
+  --ink: #edece7;
+  --ink-2: #c3c1b9;
+  --ink-3: #94928a;
+  --ink-4: #66645e;
+  --on-ink: #111111;
+  --critical: #f26a50;
+  --critical-bg: rgb(242 106 80 / 0.12);
+  --critical-line: rgb(242 106 80 / 0.35);
+  --attention: #e6a53e;
+  --attention-glyph: #e6a53e;
+  --attention-bg: rgb(230 165 62 / 0.12);
+  --attention-line: rgb(230 165 62 / 0.35);
+  --stale: #9cabd2;
+  --stale-bg: rgb(156 171 210 / 0.12);
+  --stale-line: rgb(156 171 210 / 0.35);
+  --unknown: #94928a;
+  --running: #7aa3ff;
+  --running-bg: rgb(122 163 255 / 0.13);
+  --healthy: #5db887;
+  --healthy-bg: rgb(93 184 135 / 0.12);
+  --up: #5db887;
+  --hatch-a: #25262a;
+  --hatch-b: #18191b;
+  --shadow-1: 0 1px 0 rgb(0 0 0 / 0.3);
+  --shadow-pop: 0 18px 40px -12px rgb(0 0 0 / 0.7), 0 3px 8px rgb(0 0 0 / 0.4);
+}
+
+@media (max-width: 900px) {
+  :root {
+    --gutter: 16px;
+  }
+}
