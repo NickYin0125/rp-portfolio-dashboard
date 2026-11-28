@@ -1,0 +1,212 @@
+# Executive multi-project QA portfolio configuration across clearing, risk, and trading.
+# Keep all credentials out of values files.
+image:
+  repository: rp-portfolio
+  tag: "0.2.0"
+  pullPolicy: IfNotPresent
+
+ingress:
+  enabled: true
+  className: traefik
+  host: rp-2607.localhost
+  path: /portfolio
+
+upstream:
+  url: http://reportportal-api.reportportal.svc.cluster.local:8585
+  apiBasePath: /api
+  publicUiUrl: http://rp-2607.localhost:18080/ui/
+  timeoutMs: 8000
+
+bff:
+  cacheTtlMs: 0
+  scanPageSize: 100
+  scanMaxPages: 10
+  scanMaxMs: 12000
+  adminSeeAllProjects: false
+
+portfolio:
+  department: Post-Trade & Risk Technology
+  streams:
+    # --- Clearing (3 streams) ---
+    - id: ccd-regression-sit
+      project: clearing
+      team: Clearing
+      name: CCD regression
+      environment: SIT
+      description: Continuous clearing cycle, full SIT regression
+      match:
+        pf.stream: ccd-regression
+        pf.env: sit
+      allowedRunTypes:
+        - regression
+      scopeKey: pf.scope
+      cadenceMinutes: 1440
+      graceMinutes: 120
+      criticalPassRate: 0.90
+      attentionDropPp: 2.0
+      scopeTolerance: 0.10
+
+    - id: ncd-settlement-uat
+      project: clearing
+      team: Clearing
+      name: NCD settlement
+      environment: UAT
+      description: Net clearing and DvP settlement UAT regression
+      match:
+        pf.stream: ncd-settlement
+        pf.env: uat
+      allowedRunTypes:
+        - regression
+      scopeKey: pf.scope
+      cadenceMinutes: 1440
+      graceMinutes: 120
+      criticalPassRate: 0.90
+      attentionDropPp: 2.0
+      scopeTolerance: 0.10
+
+    - id: clearing-eod-batch-preprod
+      project: clearing
+      team: Clearing
+      name: EOD clearing batch
+      environment: Pre-Prod
+      description: End-of-day clearing settlement batch pre-production regression
+      match:
+        pf.stream: clearing-eod-batch
+        pf.env: preprod
+      allowedRunTypes:
+        - regression
+      scopeKey: pf.scope
+      cadenceMinutes: 1440
+      graceMinutes: 120
+      criticalPassRate: 0.90
+      attentionDropPp: 2.0
+      scopeTolerance: 0.10
+
+    # --- Market Risk (3 streams) ---
+    - id: var-engine-regression-sit
+      project: risk
+      team: Market Risk
+      name: VaR engine regression
+      environment: SIT
+      description: Value-at-Risk Monte Carlo and historical simulation SIT regression
+      match:
+        pf.stream: var-engine
+        pf.env: sit
+      allowedRunTypes:
+        - regression
+      scopeKey: pf.scope
+      cadenceMinutes: 1440
+      graceMinutes: 120
+      criticalPassRate: 0.90
+      attentionDropPp: 2.0
+      scopeTolerance: 0.10
+
+    - id: frtb-stress-uat
+      project: risk
+      team: Market Risk
+      name: FRTB stress testing
+      environment: UAT
+      description: FRTB IMA/SBA capital and stress scenario UAT regression
+      match:
+        pf.stream: frtb-stress
+        pf.env: uat
+      allowedRunTypes:
+        - regression
+      scopeKey: pf.scope
+      cadenceMinutes: 1440
+      graceMinutes: 120
+      criticalPassRate: 0.90
+      attentionDropPp: 2.0
+      scopeTolerance: 0.10
+
+    - id: margin-calc-smoke-staging
+      project: risk
+      team: Market Risk
+      name: Margin calc smoke
+      environment: Staging
+      description: Initial and variation margin calculator staging smoke and regression
+      match:
+        pf.stream: margin-calc
+        pf.env: staging
+      allowedRunTypes:
+        - smoke
+        - regression
+      scopeKey: pf.scope
+      cadenceMinutes: 1440
+      graceMinutes: 120
+      criticalPassRate: 0.90
+      attentionDropPp: 2.0
+      scopeTolerance: 0.10
+
+    # --- Equities Trading (4 streams) ---
+    - id: oms-core-regression-sit
+      project: trading
+      team: Equities Trading
+      name: OMS core regression
+      environment: SIT
+      description: Order management system routing and execution SIT regression
+      match:
+        pf.stream: oms-core
+        pf.env: sit
+      allowedRunTypes:
+        - regression
+      scopeKey: pf.scope
+      cadenceMinutes: 1440
+      graceMinutes: 120
+      criticalPassRate: 0.90
+      attentionDropPp: 2.0
+      scopeTolerance: 0.10
+
+    - id: fix-gateway-conformance-uat
+      project: trading
+      team: Equities Trading
+      name: FIX gateway conformance
+      environment: UAT
+      description: FIX 4.4 and 5.0 session and dropcopy conformance UAT regression
+      match:
+        pf.stream: fix-gateway
+        pf.env: uat
+      allowedRunTypes:
+        - regression
+      scopeKey: pf.scope
+      cadenceMinutes: 1440
+      graceMinutes: 120
+      criticalPassRate: 0.90
+      attentionDropPp: 2.0
+      scopeTolerance: 0.10
+
+    - id: algo-pricing-preprod
+      project: trading
+      team: Equities Trading
+      name: Algo pricing engine
+      environment: Pre-Prod
+      description: VWAP/TWAP execution and smart order router pre-production regression
+      match:
+        pf.stream: algo-pricing
+        pf.env: preprod
+      allowedRunTypes:
+        - regression
+      scopeKey: pf.scope
+      cadenceMinutes: 1440
+      graceMinutes: 120
+      criticalPassRate: 0.90
+      attentionDropPp: 2.0
+      scopeTolerance: 0.10
+
+    - id: dropcopy-recon-sit
+      project: trading
+      team: Equities Trading
+      name: Dropcopy reconciliation
+      environment: SIT
+      description: Intraday trade dropcopy and T+0 position reconciliation SIT regression
+      match:
+        pf.stream: dropcopy-recon
+        pf.env: sit
+      allowedRunTypes:
+        - regression
+      scopeKey: pf.scope
+      cadenceMinutes: 1440
+      graceMinutes: 120
+      criticalPassRate: 0.90
+      attentionDropPp: 2.0
+      scopeTolerance: 0.10

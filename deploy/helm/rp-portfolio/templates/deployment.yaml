@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "rp-portfolio.fullname" . }}
+  labels:
+    {{- include "rp-portfolio.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "rp-portfolio.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "rp-portfolio.selectorLabels" . | nindent 8 }}
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: portfolio
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - name: http
+              containerPort: {{ .Values.service.targetPort }}
+              protocol: TCP
+          env:
+            - name: PORT
+              value: {{ .Values.service.targetPort | quote }}
+            - name: PORTFOLIO_CONFIG
+              value: /etc/portfolio/streams.yaml
+            - name: PORTFOLIO_BASE_PATH
+              value: {{ .Values.ingress.path | quote }}
+            - name: RP_UPSTREAM_URL
+              value: {{ .Values.upstream.url | quote }}
+            - name: RP_API_BASE_PATH
+              value: {{ .Values.upstream.apiBasePath | quote }}
+            - name: RP_PUBLIC_UI_URL
+              value: {{ .Values.upstream.publicUiUrl | quote }}
+            - name: RP_TIMEOUT_MS
+              value: {{ .Values.upstream.timeoutMs | quote }}
+            - name: CACHE_TTL_MS
+              value: {{ .Values.bff.cacheTtlMs | quote }}
+            - name: SCAN_PAGE_SIZE
+              value: {{ .Values.bff.scanPageSize | quote }}
+            - name: SCAN_MAX_PAGES
+              value: {{ .Values.bff.scanMaxPages | quote }}
+            - name: SCAN_MAX_MS
+              value: {{ .Values.bff.scanMaxMs | quote }}
+            - name: ADMIN_SEE_ALL_PROJECTS
+              value: {{ .Values.bff.adminSeeAllProjects | quote }}
+          volumeMounts:
+            - name: config
+              mountPath: /etc/portfolio
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: {{ printf "%s/healthz" (trimSuffix "/" .Values.ingress.path) | quote }}
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: {{ printf "%s/healthz" (trimSuffix "/" .Values.ingress.path) | quote }}
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 15
+            timeoutSeconds: 2
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+      volumes:
+        - name: config
+          configMap:
+            name: {{ include "rp-portfolio.fullname" . }}-config

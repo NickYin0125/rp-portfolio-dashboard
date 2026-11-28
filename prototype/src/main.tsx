@@ -6,6 +6,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/overview.css';
 import './styles/detail.css';
+import './styles/project.css';
 import { App } from './App';
 import { I18nProvider } from './i18n/provider';
 

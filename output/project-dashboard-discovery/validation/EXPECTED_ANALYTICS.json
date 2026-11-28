@@ -1,0 +1,702 @@
+{
+  "schemaVersion": "1.0",
+  "seedRunId": "eng-val-20261128-v1",
+  "targetProject": "nick_personal",
+  "generatedAt": "2026-11-28T06:00:00.000Z",
+  "components": [
+    "order-routing",
+    "risk-margin",
+    "settlement",
+    "market-data",
+    "fix-gateway",
+    "collateral",
+    "regulatory-reporting"
+  ],
+  "customDefectSubtypes": {
+    "dataFeed": {
+      "typeRef": "PRODUCT_BUG",
+      "longName": "Data Feed Defect",
+      "shortName": "DF",
+      "color": "#9c27b0",
+      "locator": "pb_1iupyg844155u"
+    },
+    "envInstability": {
+      "typeRef": "SYSTEM_ISSUE",
+      "longName": "Env Instability",
+      "shortName": "EI",
+      "color": "#00acc1",
+      "locator": "si_qe3uv7i7qsmd"
+    }
+  },
+  "launches": [
+    {
+      "code": "L01",
+      "name": "core-platform-sit-build-20261120-r1",
+      "role": "historical_qualified",
+      "stream": "core-platform",
+      "env": "sit",
+      "runType": "regression",
+      "scope": "core-full",
+      "businessDate": "2026-11-21",
+      "cycle": "EOD-R1",
+      "status": "FAILED",
+      "startTime": "2026-11-19T06:00:00.000Z",
+      "endTime": "2026-11-19T06:25:00.000Z",
+      "expectedExecutions": {
+        "total": 500,
+        "passed": 478,
+        "failed": 22,
+        "skipped": 0,
+        "interrupted": 0
+      },
+      "expectedDefects": {
+        "pb001": 3,
+        "pb_1iupyg844155u": 4,
+        "ab001": 6,
+        "si_qe3uv7i7qsmd": 2,
+        "ti001": 3,
+        "si001": 2,
+        "nd001": 2
+      },
+      "hasRetries": false,
+      "extraLaunchAttributes": [
+        {
+          "key": "tier",
+          "value": "gold"
+        },
+        {
+          "key": "release",
+          "value": "2026.11.1"
+        }
+      ]
+    },
+    {
+      "code": "L02",
+      "name": "core-platform-sit-build-20261121-r2",
+      "role": "historical_qualified",
+      "stream": "core-platform",
+      "env": "sit",
+      "runType": "regression",
+      "scope": "core-full",
+      "businessDate": "2026-11-22",
+      "cycle": "EOD-R2",
+      "status": "FAILED",
+      "startTime": "2026-11-20T06:00:00.000Z",
+      "endTime": "2026-11-20T06:25:00.000Z",
+      "expectedExecutions": {
+        "total": 500,
+        "passed": 476,
+        "failed": 24,
+        "skipped": 0,
+        "interrupted": 0
+      },
+      "expectedDefects": {
+        "pb001": 3,
+        "pb_1iupyg844155u": 4,
+        "ab001": 8,
+        "si_qe3uv7i7qsmd": 2,
+        "ti001": 3,
+        "si001": 2,
+        "nd001": 2
+      },
+      "hasRetries": false,
+      "extraLaunchAttributes": [
+        {
+          "key": "tier",
+          "value": "gold"
+        },
+        {
+          "key": "release",
+          "value": "2026.11.1"
+        }
+      ]
+    },
+    {
+      "code": "L03",
+      "name": "core-platform-sit-build-20261122-r3",
+      "role": "historical_qualified",
+      "stream": "core-platform",
+      "env": "sit",
+      "runType": "regression",
+      "scope": "core-full",
+      "businessDate": "2026-11-23",
+      "cycle": "EOD-R3",
+      "status": "FAILED",
+      "startTime": "2026-11-21T06:00:00.000Z",
+      "endTime": "2026-11-21T06:25:00.000Z",
+      "expectedExecutions": {
+        "total": 500,
+        "passed": 482,
+        "failed": 18,
+        "skipped": 0,
+        "interrupted": 0
+      },
+      "expectedDefects": {
+        "pb001": 3,
+        "pb_1iupyg844155u": 2,
+        "ab001": 6,
+        "si_qe3uv7i7qsmd": 2,
+        "si001": 2,
+        "nd001": 2,
+        "ti001": 1
+      },
+      "hasRetries": false,
+      "extraLaunchAttributes": [
+        {
+          "key": "tier",
+          "value": "gold"
+        },
+        {
+          "key": "release",
+          "value": "2026.11.1"
+        }
+      ]
+    },
+    {
+      "code": "L04",
+      "name": "core-platform-sit-build-20261123-r4",
+      "role": "historical_qualified",
+      "stream": "core-platform",
+      "env": "sit",
+      "runType": "regression",
+      "scope": "core-full",
+      "businessDate": "2026-11-24",
+      "cycle": "EOD-R4",
+      "status": "FAILED",
+      "startTime": "2026-11-22T06:00:00.000Z",
+      "endTime": "2026-11-22T06:25:00.000Z",
+      "expectedExecutions": {
+        "total": 500,
+        "passed": 480,
+        "failed": 20,
+        "skipped": 0,
+        "interrupted": 0
+      },
+      "expectedDefects": {
+        "pb001": 3,
+        "pb_1iupyg844155u": 2,
+        "ab001": 8,
+        "si_qe3uv7i7qsmd": 2,
+        "si001": 2,
+        "nd001": 2,
+        "ti001": 1
+      },
+      "hasRetries": false,
+      "extraLaunchAttributes": [
+        {
+          "key": "tier",
+          "value": "gold"
+        },
+        {
+          "key": "release",
+          "value": "2026.11.1"
+        }
+      ]
+    },
+    {
+      "code": "L05",
+      "name": "core-platform-sit-build-20261124-r5",
+      "role": "historical_qualified",
+      "stream": "core-platform",
+      "env": "sit",
+      "runType": "regression",
+      "scope": "core-full",
+      "businessDate": "2026-11-25",
+      "cycle": "EOD-R5",
+      "status": "FAILED",
+      "startTime": "2026-11-23T06:00:00.000Z",
+      "endTime": "2026-11-23T06:25:00.000Z",
+      "expectedExecutions": {
+        "total": 500,
+        "passed": 482,
+        "failed": 18,
+        "skipped": 0,
+        "interrupted": 0
+      },
+      "expectedDefects": {
+        "pb001": 3,
+        "pb_1iupyg844155u": 2,
+        "ab001": 6,
+        "si_qe3uv7i7qsmd": 2,
+        "si001": 2,
+        "nd001": 2,
+        "ti001": 1
+      },
+      "hasRetries": false,
+      "extraLaunchAttributes": [
+        {
+          "key": "tier",
+          "value": "gold"
+        },
+        {
+          "key": "release",
+          "value": "2026.11.1"
+        }
+      ]
+    },
+    {
+      "code": "L06",
+      "name": "core-platform-sit-build-20261125-r6",
+      "role": "historical_qualified",
+      "stream": "core-platform",
+      "env": "sit",
+      "runType": "regression",
+      "scope": "core-full",
+      "businessDate": "2026-11-26",
+      "cycle": "EOD-R6",
+      "status": "FAILED",
+      "startTime": "2026-11-24T06:00:00.000Z",
+      "endTime": "2026-11-24T06:25:00.000Z",
+      "expectedExecutions": {
+        "total": 500,
+        "passed": 474,
+        "failed": 26,
+        "skipped": 0,
+        "interrupted": 0
+      },
+      "expectedDefects": {
+        "pb001": 6,
+        "pb_1iupyg844155u": 2,
+        "ab001": 11,
+        "si_qe3uv7i7qsmd": 2,
+        "si001": 2,
+        "nd001": 2,
+        "ti001": 1
+      },
+      "hasRetries": false,
+      "extraLaunchAttributes": [
+        {
+          "key": "tier",
+          "value": "gold"
+        },
+        {
+          "key": "release",
+          "value": "2026.11.1"
+        }
+      ]
+    },
+    {
+      "code": "L07",
+      "name": "core-platform-sit-build-20261126-r7",
+      "role": "previous_comparable_baseline",
+      "stream": "core-platform",
+      "env": "sit",
+      "runType": "regression",
+      "scope": "core-full",
+      "businessDate": "2026-11-27",
+      "cycle": "EOD-R7",
+      "status": "FAILED",
+      "startTime": "2026-11-26T06:00:00.000Z",
+      "endTime": "2026-11-26T06:25:00.000Z",
+      "expectedExecutions": {
+        "total": 500,
+        "passed": 474,
+        "failed": 22,
+        "skipped": 4,
+        "interrupted": 0
+      },
+      "expectedDefects": {
+        "pb001": 6,
+        "pb_1iupyg844155u": 2,
+        "ab001": 7,
+        "si_qe3uv7i7qsmd": 2,
+        "si001": 2,
+        "nd001": 2,
+        "ti001": 1
+      },
+      "hasRetries": true,
+      "extraLaunchAttributes": [
+        {
+          "key": "tier",
+          "value": "gold"
+        },
+        {
+          "key": "release",
+          "value": "2026.11.2"
+        }
+      ]
+    },
+    {
+      "code": "L08",
+      "name": "core-platform-sit-build-20261127-r8",
+      "role": "current_qualified_latest",
+      "stream": "core-platform",
+      "env": "sit",
+      "runType": "regression",
+      "scope": "core-full",
+      "businessDate": "2026-11-28",
+      "cycle": "EOD-R8",
+      "status": "FAILED",
+      "startTime": "2026-11-28T04:30:00.000Z",
+      "endTime": "2026-11-28T04:55:00.000Z",
+      "expectedExecutions": {
+        "total": 500,
+        "passed": 468,
+        "failed": 28,
+        "skipped": 4,
+        "interrupted": 0
+      },
+      "expectedDefects": {
+        "pb001": 5,
+        "pb_1iupyg844155u": 4,
+        "ab001": 2,
+        "si_qe3uv7i7qsmd": 2,
+        "ti001": 11,
+        "si001": 2,
+        "nd001": 2
+      },
+      "hasRetries": true,
+      "extraLaunchAttributes": [
+        {
+          "key": "tier",
+          "value": "gold"
+        },
+        {
+          "key": "release",
+          "value": "2026.11.2"
+        }
+      ]
+    },
+    {
+      "code": "L09",
+      "name": "core-platform-sit-build-20261128-interrupted",
+      "role": "interrupted_incomplete",
+      "stream": "core-platform",
+      "env": "sit",
+      "runType": "regression",
+      "scope": "core-full",
+      "businessDate": "2026-11-28",
+      "cycle": "EOD-ABORT",
+      "status": "INTERRUPTED",
+      "startTime": "2026-11-28T05:15:00.000Z",
+      "endTime": "2026-11-28T05:22:00.000Z",
+      "expectedExecutions": {
+        "total": 120,
+        "passed": 110,
+        "failed": 6,
+        "skipped": 0,
+        "interrupted": 4
+      },
+      "expectedNativeRpFailedCounter": 10,
+      "expectedDefects": {},
+      "hasRetries": false,
+      "extraLaunchAttributes": [
+        {
+          "key": "tier",
+          "value": "gold"
+        },
+        {
+          "key": "release",
+          "value": "2026.11.2"
+        }
+      ]
+    },
+    {
+      "code": "L10",
+      "name": "core-platform-sit-adhoc-dev-check",
+      "role": "diagnostic_adhoc",
+      "stream": "core-platform",
+      "env": "sit",
+      "runType": "adhoc",
+      "scope": "core-full",
+      "businessDate": "2026-11-28",
+      "cycle": "ADHOC",
+      "status": "PASSED",
+      "startTime": "2026-11-28T05:35:00.000Z",
+      "endTime": "2026-11-28T05:40:00.000Z",
+      "expectedExecutions": {
+        "total": 40,
+        "passed": 40,
+        "failed": 0,
+        "skipped": 0,
+        "interrupted": 0
+      },
+      "expectedDefects": {},
+      "hasRetries": false,
+      "extraLaunchAttributes": [
+        {
+          "key": "tier",
+          "value": "gold"
+        }
+      ]
+    },
+    {
+      "code": "L11",
+      "name": "core-platform-sit-debug-triage",
+      "role": "diagnostic_debug",
+      "stream": "core-platform",
+      "env": "sit",
+      "runType": "debug",
+      "scope": "smoke-fast",
+      "businessDate": "2026-11-28",
+      "cycle": "DEBUG",
+      "status": "PASSED",
+      "startTime": "2026-11-28T05:42:00.000Z",
+      "endTime": "2026-11-28T05:45:00.000Z",
+      "expectedExecutions": {
+        "total": 30,
+        "passed": 30,
+        "failed": 0,
+        "skipped": 0,
+        "interrupted": 0
+      },
+      "expectedDefects": {},
+      "hasRetries": false,
+      "extraLaunchAttributes": []
+    },
+    {
+      "code": "L12",
+      "name": "core-platform-sit-smoke-20261125",
+      "role": "secondary_scope_baseline",
+      "stream": "core-platform",
+      "env": "sit",
+      "runType": "regression",
+      "scope": "smoke-fast",
+      "businessDate": "2026-11-25",
+      "cycle": "SMOKE-1",
+      "status": "PASSED",
+      "startTime": "2026-11-25T06:00:00.000Z",
+      "endTime": "2026-11-25T06:06:00.000Z",
+      "expectedExecutions": {
+        "total": 80,
+        "passed": 80,
+        "failed": 0,
+        "skipped": 0,
+        "interrupted": 0
+      },
+      "expectedDefects": {},
+      "hasRetries": false,
+      "extraLaunchAttributes": [
+        {
+          "key": "release",
+          "value": "2026.11.1"
+        }
+      ]
+    },
+    {
+      "code": "L13",
+      "name": "core-platform-sit-smoke-20261128",
+      "role": "secondary_scope_latest",
+      "stream": "core-platform",
+      "env": "sit",
+      "runType": "regression",
+      "scope": "smoke-fast",
+      "businessDate": "2026-11-28",
+      "cycle": "SMOKE-2",
+      "status": "FAILED",
+      "startTime": "2026-11-28T04:00:00.000Z",
+      "endTime": "2026-11-28T04:06:00.000Z",
+      "expectedExecutions": {
+        "total": 80,
+        "passed": 76,
+        "failed": 4,
+        "skipped": 0,
+        "interrupted": 0
+      },
+      "expectedDefects": {
+        "ti001": 4
+      },
+      "hasRetries": false,
+      "extraLaunchAttributes": [
+        {
+          "key": "release",
+          "value": "2026.11.2"
+        }
+      ]
+    },
+    {
+      "code": "L14",
+      "name": "scale-benchmark-perf-2000-cases",
+      "role": "bounded_pagination_2000",
+      "stream": "scale-benchmark",
+      "env": "perf",
+      "runType": "regression",
+      "scope": "scale-2000",
+      "businessDate": "2026-11-28",
+      "cycle": "SCALE-2000",
+      "status": "FAILED",
+      "startTime": "2026-11-28T03:00:00.000Z",
+      "endTime": "2026-11-28T03:30:00.000Z",
+      "expectedExecutions": {
+        "total": 2000,
+        "passed": 1880,
+        "failed": 100,
+        "skipped": 20,
+        "interrupted": 0
+      },
+      "expectedDefects": {
+        "pb001": 40,
+        "ab001": 20,
+        "ti001": 40
+      },
+      "hasRetries": false,
+      "extraLaunchAttributes": [
+        {
+          "key": "release",
+          "value": "2026.11.2"
+        }
+      ]
+    }
+  ],
+  "contracts": {
+    "dc01_statistical_selection": {
+      "launchL08StatisticalLeafCount": 500,
+      "launchL08ExecutionCounts": {
+        "total": 500,
+        "passed": 468,
+        "failed": 28,
+        "skipped": 4,
+        "interrupted": 0
+      },
+      "launchL08PassRatePct": 93.6,
+      "launchL07PassRatePct": 94.8,
+      "likeForLikeDeltaPp": -1.2,
+      "launchL08StructuralElements": {
+        "statisticalStepItemsWithNestedNonStatChildren": 10,
+        "nestedNonStatChildItemsPerParent": 2,
+        "threeLevelSuiteTestStepLeafItems": 10,
+        "nonStatHookItems": 4,
+        "emptySuitesWithZeroChildren": 1,
+        "parameterizedLeafItems": 22,
+        "retriedLeafItems": 12,
+        "priorRetryAttemptRows": 16
+      },
+      "launchL09InterruptedReconciliation": {
+        "actualLeafItems": 120,
+        "actualPassedItems": 110,
+        "actualFailedItems": 6,
+        "actualInterruptedItems": 4,
+        "expectedNativeLaunchFailedStat": 10
+      }
+    },
+    "dc02_identity_reconciliation": {
+      "explicitUniqueItemsInL08": 472,
+      "duplicateExplicitTestCaseIds": [
+        {
+          "testCaseId": "eng-val-dup-param-id",
+          "cardinalityInL08": 2,
+          "statusesInL08": [
+            "PASSED",
+            "FAILED"
+          ],
+          "distinctParameters": true
+        },
+        {
+          "testCaseId": "eng-val-dup-plain-id",
+          "cardinalityInL08": 2,
+          "statusesInL08": [
+            "PASSED",
+            "PASSED"
+          ],
+          "distinctParameters": false
+        }
+      ],
+      "hashCollisionPair": {
+        "idA": "eng-val-hashcoll-Aa",
+        "statusA": "PASSED",
+        "idB": "eng-val-hashcoll-BB",
+        "statusB": "FAILED",
+        "sharedJava32BitHash": -1021552040
+      },
+      "missingTestCaseIdWithCodeRefParameterized": 10,
+      "missingTestCaseIdWithStableCodeRef": 4,
+      "missingTestCaseIdWithShiftedCodeRefInL08": 2,
+      "missingBothTestCaseIdAndCodeRefStable": 4,
+      "missingBothTestCaseIdAndCodeRefSuiteRenamedInL08": 2,
+      "exactBreakdownByIdentityKind": {
+        "explicit_unique": 462,
+        "explicit_parameterized": 10,
+        "coderef_parameterized": 10,
+        "duplicate_explicit_param": 2,
+        "duplicate_explicit_plain": 2,
+        "explicit_hash_collision": 2,
+        "coderef_only_stable": 4,
+        "coderef_line_shifted": 2,
+        "autohash_only_stable": 4,
+        "autohash_suite_renamed": 2
+      }
+    },
+    "dc03_failure_lifecycle_L07_to_L08": {
+      "totalFailedInL08": 28,
+      "passedToFailedConfirmedRegression": 6,
+      "persistentFailureStableId": 12,
+      "persistentFailureHashCollisionDistinctId": 1,
+      "recoveredFailedToPassed": 6,
+      "reintroducedFailedPassedFailed": 4,
+      "candidateOnlyFailureNotRegression": 2,
+      "unknownHistoryIdentityBrokenFailure": 2,
+      "ambiguousDuplicateFailure": 1,
+      "absentFromL08Total": 4,
+      "addedPassingInL08": 2,
+      "flakyHistoricalInL01toL06": 6,
+      "durationRegressionCasesInL08": 5
+    },
+    "dc04_cohort_completeness": {
+      "qualifiedCoreFullLaunchesCount": 8,
+      "excludedInterruptedLaunchesCount": 1,
+      "excludedDiagnosticLaunchesCount": 2,
+      "secondaryScopeLaunchesCount": 2,
+      "scaleBenchmarkLaunchesCount": 1,
+      "adhocPollutionTestCaseId": "eng-val-persist-01",
+      "requestedDepthExceedingServerCap": 31
+    },
+    "dc05_attribute_analysis_L08": {
+      "totalStatisticalItems": 500,
+      "componentAttributedDistinct": 470,
+      "componentUnattributed": 30,
+      "componentCoveragePct": 94,
+      "componentOverlappingItems": 20,
+      "componentBuckets": {
+        "order-routing": 85,
+        "risk-margin": 85,
+        "settlement": 64,
+        "market-data": 64,
+        "fix-gateway": 64,
+        "collateral": 64,
+        "regulatory-reporting": 64
+      },
+      "sumOfComponentBuckets": 490,
+      "layerAttributedDistinct": 485,
+      "layerUnattributed": 15,
+      "priorityAttributedDistinct": 500,
+      "sharedKeyCollisionTest": {
+        "key": "tier",
+        "launchValue": "gold",
+        "itemValue": "core",
+        "itemsWithItemTierCore": 100
+      }
+    },
+    "dc06_native_retries_L08": {
+      "launchHasRetries": true,
+      "retriedStatisticalItemsTotal": 12,
+      "retryRescuedPasses": 8,
+      "retryExhaustedFailures": 4,
+      "expectedAttemptDurationsRescuedSec": [
+        12,
+        4
+      ],
+      "expectedAttemptDurationsExhaustedSec": [
+        10,
+        11,
+        9
+      ]
+    },
+    "dc07_pagination_scale_L14": {
+      "totalStatisticalLeafItems": 2000,
+      "pageSize": 300,
+      "expectedPageCount": 7,
+      "expectedFailedOnlyCount": 100,
+      "expectedFailedOnlyPages": 1,
+      "expectedSkippedCount": 20
+    },
+    "dc08_defect_distribution_L08": {
+      "pb001": 5,
+      "pb_1iupyg844155u": 4,
+      "ab001": 2,
+      "si_qe3uv7i7qsmd": 2,
+      "ti001": 11,
+      "si001": 2,
+      "nd001": 2
+    }
+  }
+}

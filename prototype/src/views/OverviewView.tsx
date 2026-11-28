@@ -1,9 +1,9 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import type { FreshnessState, PortfolioSnapshot, StreamSnapshot } from '../domain/types';
 import {
   DISPLAY_STATES,
   applyFilters,
-  coverageShort,
+  coverageLabel,
   stateDescription,
   stateLabel,
   summarize,
@@ -20,60 +20,73 @@ import {
   type ProjectSort,
   type ProjectStatus,
 } from '../domain/projects';
-import { formatWhen } from '../domain/format';
 import { t } from '../i18n/t';
-import { activeFilterCount, EMPTY_FILTERS, filtersToHash, navigate, useMediaQuery, type Filters } from '../state/route';
+import { filtersToHash, navigate, useMediaQuery, type Filters, type GroupBy } from '../state/route';
 import { PortfolioMatrix } from '../components/overview';
 import { ExecutiveSummary, ManagementAttention, ProjectTable, isCrossFilterActive, type CrossFilter } from '../components/portfolio';
 import { ProjectPanel } from '../components/ProjectPanel';
-import { FilterMenu, Icon, Segmented, StateGlyph, type Option } from '../components/primitives';
+import { FilterMenu, Icon, type Option } from '../components/primitives';
 
-const CHIP_PREFIX = { team: 'filter.team', project: 'filter.project', env: 'filter.env', stream: 'filter.stream', freshness: 'filter.freshness' } as const;
 const freshnessLabel = (f: string) => t(`filter.freshness.${f as FreshnessState}`);
 const PROJECT_SORTS: ProjectSort[] = ['priority', 'name', 'passrate', 'change', 'coverage'];
 const STREAM_SORTS: Filters['sort'][] = ['priority', 'change', 'passrate', 'age', 'name'];
 const PROJECT_STATUSES: ProjectStatus[] = ['attention', 'gaps', 'ontrack'];
-/** Filters that narrow only the table; the summary and attention list always show the whole scope (D6). */
+const GROUP_OPTIONS: GroupBy[] = ['project', 'team', 'none'];
+/** Filters that narrow only the comparison table; summary and attention always reflect global scope (D6 / DI-06). */
 const TABLE_ONLY: (keyof Filters)[] = ['health', 'coverage', 'sig', 'pstatus'];
+const GLOBAL_KEYS = ['project', 'team', 'env', 'stream', 'freshness'] as const;
 
-function optionsFor(all: StreamSnapshot[], scoped: StreamSnapshot[], key: (s: StreamSnapshot) => string, label?: (v: string) => string): Option[] {
-  const values = [...new Set(all.map(key))].sort();
+function optionsFor(
+  all: StreamSnapshot[],
+  scoped: StreamSnapshot[],
+  key: (s: StreamSnapshot) => string,
+  label?: (v: string) => string,
+): Option[] {
+  const values = [...new Set(all.map(key))].sort((a, b) => a.localeCompare(b));
   return values.map((v) => ({ value: v, label: label ? label(v) : v, count: scoped.filter((s) => key(s) === v).length }));
 }
 
 export function OverviewView({ snapshot, filters, now }: { snapshot: PortfolioSnapshot; filters: Filters; now: Date }) {
   const all = snapshot.streams;
-  const compact = useMediaQuery('(max-width: 900px)');
-  const toolbarRef = useRef<HTMLDivElement>(null);
-  const tableRef = useRef<HTMLElement>(null);
-  const [sheetOpen, setSheetOpen] = useState(false);
+  const totalPortfolioProjects = useMemo(() => new Set(all.map((s) => s.config.project)).size, [all]);
+  const comparisonRef = useRef<HTMLElement>(null);
+  const comparisonTitleRef = useRef<HTMLHeadingElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const expanded = useMemo(() => new Set(filters.open), [filters.open]);
 
-  useLayoutEffect(() => {
-    const el = toolbarRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--toolbar-h', `${el.offsetHeight}px`));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [compact, filters.view]);
-
   const set = (patch: Partial<Filters>) => navigate(filtersToHash({ ...filters, ...patch }), true);
-  const clearAll = () =>
-    navigate(
-      filtersToHash({ ...EMPTY_FILTERS, group: filters.group, sort: filters.sort, view: filters.view, psort: filters.psort, open: filters.open, panel: filters.panel }),
-      true,
-    );
+  const clearScope = () =>
+    set({
+      project: [],
+      team: [],
+      env: [],
+      stream: [],
+      freshness: [],
+      q: '',
+      panel: '',
+    });
+  const clearTable = () =>
+    set({
+      health: [],
+      coverage: [],
+      sig: [],
+      pstatus: [],
+    });
+
   const scrollToTable = () =>
     window.setTimeout(() => {
-      tableRef.current?.scrollIntoView({ block: 'start' });
-      tableRef.current?.focus({ preventScroll: true });
+      comparisonTitleRef.current?.focus({ preventScroll: true });
+      comparisonRef.current?.scrollIntoView({ block: 'start' });
     }, 30);
 
+  // Global scope (excludes table-only filters per D6 / DI-06)
   const scope = useMemo(() => applyFilters(all, filters, TABLE_ONLY), [all, filters]);
   const summary = useMemo(() => summarize(scope), [scope]);
   const projects = useMemo(() => summarizeProjects(scope, now), [scope, now]);
   const counts = useMemo(() => countProjects(projects), [projects]);
   const signals = useMemo(() => signalCounts(scope), [scope]);
+
+  // Comparison table rows (scope + table-only filters)
   const visibleStreams = useMemo(() => applyFilters(all, filters), [all, filters]);
   const visibleProjects = useMemo(() => {
     const list = filters.pstatus.length ? projects.filter((p) => filters.pstatus.includes(p.status)) : projects;
@@ -88,36 +101,34 @@ export function OverviewView({ snapshot, filters, now }: { snapshot: PortfolioSn
     set({ health: filters.health.includes(s) ? filters.health.filter((x) => x !== s) : [...filters.health, s] });
   const togglePstatus = (s: ProjectStatus) =>
     set({ pstatus: filters.pstatus.includes(s) ? filters.pstatus.filter((x) => x !== s) : [...filters.pstatus, s] });
-  const showExclusion = (b: CoverageBucket) => {
-    const on = filters.coverage.includes(b);
-    set({ coverage: on ? filters.coverage.filter((x) => x !== b) : [...filters.coverage, b], view: 'streams', pstatus: [] });
-    if (!on) scrollToTable();
-  };
+  const removeCoverage = (b: CoverageBucket) =>
+    set({ coverage: filters.coverage.filter((x) => x !== b) });
   const toggleProject = (project: string) =>
     set({ open: filters.open.includes(project) ? filters.open.filter((x) => x !== project) : [...filters.open, project] });
 
-  /** Summary metrics filter the list that holds what they count: projects for project counts, streams for stream counts. */
+  /** Summary metrics cross-filter the comparison table (never altering global scope). */
   const crossFilter = (c: CrossFilter) => {
     const on = isCrossFilterActive(filters, c);
-    const cleared = { health: [], coverage: [], sig: [], pstatus: [] };
+    const cleared = { health: [] as DisplayState[], coverage: [] as CoverageBucket[], sig: [] as Filters['sig'], pstatus: [] as ProjectStatus[] };
     if (c.kind === 'pstatus') set({ ...cleared, view: 'projects', pstatus: on ? [] : c.values });
     else if (c.kind === 'sig') set({ ...cleared, view: 'streams', sig: on ? [] : c.values });
     else set({ ...cleared, view: 'streams', coverage: on ? [] : c.values });
     if (!on) scrollToTable();
   };
 
-  // ---- contextual detail panel (URL `panel`): pushed beside the portfolio at >=1400px, non-modal overlay 1100–1399px, modal sheet <1100px
+  // ---- contextual detail panel (URL `panel`): push >=1400px, overlay 1100–1399px, modal <1100px
   const wide = useMediaQuery('(min-width: 1100px)');
   const push = useMediaQuery('(min-width: 1400px)');
   const panelProject = filters.panel ? projects.find((p) => p.project === filters.panel) ?? null : null;
   const returnFocus = useRef<HTMLElement | null>(null);
+
   const openPanel = (project: string) => {
-    // Remember the control that opened (or switched) the panel, so closing returns focus there.
     const active = document.activeElement;
     if (active instanceof HTMLElement && !active.closest('.cx')) returnFocus.current = active;
     if (filters.panel === project) closePanel();
     else set({ panel: project });
   };
+
   const closePanel = () => {
     const project = filters.panel;
     set({ panel: '' });
@@ -131,6 +142,7 @@ export function OverviewView({ snapshot, filters, now }: { snapshot: PortfolioSn
   };
   const closePanelRef = useRef(closePanel);
   closePanelRef.current = closePanel;
+
   useEffect(() => {
     const html = document.documentElement;
     html.classList.toggle('cx-open', !!panelProject);
@@ -138,12 +150,12 @@ export function OverviewView({ snapshot, filters, now }: { snapshot: PortfolioSn
     html.classList.toggle('cx-modal', !!panelProject && !wide);
     return () => html.classList.remove('cx-open', 'cx-push', 'cx-modal');
   }, [panelProject, push, wide]);
+
   useEffect(() => {
     if (!panelProject) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       const el = e.target instanceof Element ? e.target : null;
-      // Escape first closes an open filter menu, and is left to text fields outside the panel.
       if (el?.closest('.fmenu') || (el && !el.closest('.cx') && /input|textarea|select/i.test(el.tagName))) return;
       e.preventDefault();
       closePanelRef.current();
@@ -154,316 +166,344 @@ export function OverviewView({ snapshot, filters, now }: { snapshot: PortfolioSn
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const t = e.target instanceof HTMLElement ? e.target : null;
-      if (e.key === '/' && !/input|textarea|select/i.test(t?.tagName ?? '')) {
+      const el = e.target instanceof HTMLElement ? e.target : null;
+      if (e.key === '/' && !panelProject && !/input|textarea|select/i.test(el?.tagName ?? '')) {
         e.preventDefault();
-        if (compact) setSheetOpen(true);
-        window.setTimeout(() => (document.querySelector('.search input') as HTMLInputElement | null)?.focus(), 0);
+        searchInputRef.current?.focus();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [compact]);
+  }, [panelProject]);
 
-  const sep = t('list.sep');
-  const scopeParts = [
-    filters.team.length ? t('team.name', { team: filters.team.join(sep) }) : null,
-    filters.project.length ? (filters.project.length === 1 ? filters.project[0] : t('count.projects', { n: filters.project.length })) : null,
-    filters.env.length ? filters.env.join(sep) : null,
-    filters.stream.length ? filters.stream.join(sep) : null,
-    filters.freshness.length ? filters.freshness.map(freshnessLabel).join(sep) : null,
-    filters.q ? t('filter.query', { q: filters.q }) : null,
-  ].filter(Boolean) as string[];
-  const scopeLabel = scopeParts.length ? t('scope.filtered', { parts: scopeParts.join(' · ') }) : t('scope.portfolio');
-  const tableOnlyActive = filters.health.length + filters.coverage.length + filters.sig.length + filters.pstatus.length > 0;
-  const nActive = activeFilterCount(filters);
+  const hasGlobalFilters = Boolean(filters.q.trim()) || GLOBAL_KEYS.some((k) => filters[k].length > 0);
+  const hasTableFilters = filters.health.length + filters.coverage.length + filters.sig.length + filters.pstatus.length > 0;
   const department = snapshot.viewer.department;
 
-  const menus = (
-    <>
-      <FilterMenu label={t('filter.team')} options={optionsFor(all, applyFilters(all, filters, ['team', ...TABLE_ONLY]), (s) => s.config.team)} selected={filters.team} onChange={(v) => set({ team: v })} />
-      <FilterMenu label={t('filter.project')} options={optionsFor(all, applyFilters(all, filters, ['project', ...TABLE_ONLY]), (s) => s.config.project)} selected={filters.project} onChange={(v) => set({ project: v })} />
-      <FilterMenu label={t('filter.env')} options={optionsFor(all, applyFilters(all, filters, ['env', ...TABLE_ONLY]), (s) => s.config.environment)} selected={filters.env} onChange={(v) => set({ env: v })} />
-      <FilterMenu label={t('filter.stream')} options={optionsFor(all, applyFilters(all, filters, ['stream', ...TABLE_ONLY]), (s) => s.config.name)} selected={filters.stream} onChange={(v) => set({ stream: v })} />
-      <FilterMenu
-        label={t('filter.freshness')}
-        options={optionsFor(all, applyFilters(all, filters, ['freshness', ...TABLE_ONLY]), (s) => (s.availability === 'unavailable' ? 'missing' : s.freshness.state), freshnessLabel)}
-        selected={filters.freshness}
-        onChange={(v) => set({ freshness: v as FreshnessState[] })}
-      />
-    </>
-  );
+  const scopeSummaryText = t(hasGlobalFilters ? 'scope.filteredSummary' : 'scope.allAuthorized', {
+    projects: t('count.projects', { n: counts.total }),
+    streams: t('count.streams', { n: summary.total }),
+  });
 
-  const search = (
-    <label className="search">
-      <Icon name="search" size={15} />
-      <span className="visually-hidden">{t('search.label')}</span>
-      <input type="search" placeholder={t('search.placeholder')} value={filters.q} onChange={(e) => set({ q: e.target.value })} />
-      {!filters.q && !compact && <kbd aria-hidden="true">/</kbd>}
-    </label>
-  );
-
-  const stateChips = (
-    <div className="state-chips" role="group" aria-label={t('chips.stateAria')}>
-      <span className="state-chips__label">{t('col.state')}</span>
-      {DISPLAY_STATES.map((s) => (
-        <button
-          key={s}
-          type="button"
-          className={`hchip hchip--${s.toLowerCase()}${filters.health.includes(s) ? ' is-on' : ''}`}
-          aria-pressed={filters.health.includes(s)}
-          disabled={summary.byState[s] === 0 && !filters.health.includes(s)}
-          onClick={() => toggleHealth(s)}
-          title={t(stateDescription(s))}
-        >
-          <StateGlyph state={s} />
-          <span>{t(stateLabel(s))}</span>
-          <span className="hchip__n num">{summary.byState[s]}</span>
-        </button>
-      ))}
-    </div>
-  );
-
-  const statusChips = (
-    <div className="state-chips" role="group" aria-label={t('chips.statusAria')}>
-      <span className="state-chips__label">{t('ptable.col.status')}</span>
-      {PROJECT_STATUSES.map((s) => (
-        <button
-          key={s}
-          type="button"
-          className={`hchip pchip pchip--${s}${filters.pstatus.includes(s) ? ' is-on' : ''}`}
-          aria-pressed={filters.pstatus.includes(s)}
-          disabled={counts.byStatus[s] === 0 && !filters.pstatus.includes(s)}
-          onClick={() => togglePstatus(s)}
-          title={t(projectStatusDescription(s))}
-        >
-          <i className={`pdot pdot--${s}`} aria-hidden="true" />
-          <span>{t(projectStatusLabel(s))}</span>
-          <span className="hchip__n num">{counts.byStatus[s]}</span>
-        </button>
-      ))}
-    </div>
-  );
-
-  const activeChips = nActive > 0 && (
-    <div className="toolbar__active">
-      {filters.pstatus.map((h) => (
-        <button key={h} type="button" className="chip" onClick={() => togglePstatus(h)}>
-          {t('chip.status', { value: t(projectStatusLabel(h)) })} <Icon name="close" size={12} />
-        </button>
-      ))}
-      {filters.health.map((h) => (
-        <button key={h} type="button" className="chip" onClick={() => toggleHealth(h)}>
-          {t('chip.state', { value: t(stateLabel(h)) })} <Icon name="close" size={12} />
-        </button>
-      ))}
-      {filters.sig.map((v) => (
-        <button key={`sig:${v}`} type="button" className="chip" onClick={() => set({ sig: filters.sig.filter((x) => x !== v) })}>
-          {t('chip.signal', { value: t(`sigfilter.${v}`) })} <Icon name="close" size={12} />
-        </button>
-      ))}
-      {filters.coverage.map((c) => (
-        <button key={c} type="button" className="chip" onClick={() => showExclusion(c)}>
-          {t('chip.notCounted', { value: t(coverageShort(c)) })} <Icon name="close" size={12} />
-        </button>
-      ))}
-      {(['team', 'project', 'env', 'stream', 'freshness'] as const).flatMap((k) =>
-        filters[k].map((v) => (
-          <button key={`${k}:${v}`} type="button" className="chip" onClick={() => set({ [k]: filters[k].filter((x) => x !== v) } as Partial<Filters>)}>
-            {t('chip.generic', { prefix: t(CHIP_PREFIX[k]), value: k === 'freshness' ? freshnessLabel(v) : v })} <Icon name="close" size={12} />
-          </button>
-        )),
-      )}
-      {filters.q && (
-        <button type="button" className="chip" onClick={() => set({ q: '' })}>
-          {t('filter.query', { q: filters.q })} <Icon name="close" size={12} />
-        </button>
-      )}
-      <button type="button" className="link-btn" onClick={clearAll}>
-        {t('filter.clearAll')}
-      </button>
-    </div>
-  );
-
-  const viewSwitch = (
-    <Segmented
-      label={t('view.aria')}
-      value={filters.view}
-      // Each view has its own table-only filters; switching clears the other view's so none stay hidden.
-      onChange={(v) => set(v === 'streams' ? { view: v, pstatus: [] } : { view: v, health: [], coverage: [], sig: [] })}
-      options={[
-        { value: 'projects', label: t('view.projects', { n: projects.length }) },
-        { value: 'streams', label: t('view.streams', { n: scope.length }) },
-      ]}
-    />
-  );
-
-  const resultLine =
-    filters.view === 'projects'
-      ? visibleProjects.length === projects.length
-        ? t('count.projects', { n: projects.length })
-        : t('result.projectsOf', { shown: visibleProjects.length, total: projects.length })
-      : visibleStreams.length === scope.length
-        ? t('count.streams', { n: scope.length })
-        : t('result.streamsOf', { shown: visibleStreams.length, total: scope.length });
+  const isProjects = filters.view === 'projects';
+  const shownCount = isProjects ? visibleProjects.length : visibleStreams.length;
+  const totalCount = isProjects ? projects.length : scope.length;
 
   return (
     <main className="page page--overview" id="main" tabIndex={-1}>
-      <header className="ovhead">
-        <div className="ovhead__text">
-          <p className="ovhead__dept">
+      <header className="masthead">
+        <div>
+          <p className="department">
             {department ?? t('ovhead.portfolio')}
-            {department && <span className="ovhead__demo">{t('ovhead.demoScope')}</span>}
-            {!!snapshot.scaleTestProjects && <span className="ovhead__demo">{t('ovhead.scaleTest', { n: snapshot.scaleTestProjects })}</span>}
+            {department && snapshot.dataSource === 'demo' && <span className="ovhead__demo">{t('ovhead.demoScope')}</span>}
+            {!!snapshot.scaleTestProjects && (
+              <span className="ovhead__demo">{t('ovhead.scaleTest', { n: snapshot.scaleTestProjects })}</span>
+            )}
           </p>
           <h1>{t('ovhead.title')}</h1>
-          <p>
-            <strong>{t('count.projects', { n: counts.total })}</strong> · {t('count.teams', { n: counts.teams })} ·{' '}
-            {t('count.reportingStreams', { n: summary.total })}
-            {scopeParts.length ? ` · ${t('ovhead.in', { parts: scopeParts.join(' · ') })}` : ''} · {t('ovhead.snapshot', { when: formatWhen(snapshot.collectedAt, now) })}
-          </p>
         </div>
-        {compact && (
-          <button
-            type="button"
-            className={`btn ovhead__filters${nActive ? ' is-active' : ''}`}
-            aria-expanded={sheetOpen}
-            aria-controls="filter-sheet"
-            onClick={() => setSheetOpen((v) => !v)}
-          >
-            <Icon name="filter" size={15} /> {t('filter.filters')}
-            {nActive ? ` · ${nActive}` : ''}
-          </button>
-        )}
       </header>
 
-      {compact && sheetOpen && (
-        <section className="sheet" id="filter-sheet" aria-label={t('filter.filters')}>
-          {search}
-          <div className="sheet__menus">{menus}</div>
-          {filters.view === 'projects' ? statusChips : stateChips}
-          {activeChips}
-          <div className="sheet__foot">
-            <button type="button" className="link-btn" onClick={clearAll} disabled={!nActive}>
-              {t('filter.clearAll')}
-            </button>
-            <button
-              type="button"
-              className="btn btn--primary"
-              onClick={() => {
-                setSheetOpen(false);
-                scrollToTable();
-              }}
-            >
-              {filters.view === 'projects' ? t('sheet.showProjects', { n: visibleProjects.length }) : t('sheet.showStreams', { n: visibleStreams.length })}
+      {/* Global Portfolio Scope bar (updates Executive Summary, Management Attention, and Portfolio Comparison) */}
+      <section className="scope" aria-label={t('scope.title')}>
+        <div className="scope-caption">
+          <Icon name="scope" size={14} />
+          <b>{t('scope.title')}</b>
+        </div>
+        <span className="scope-summary num" aria-live="polite">
+          {scopeSummaryText}
+        </span>
+        <div className="scope-tools">
+          <FilterMenu
+            variant="scope"
+            align="right"
+            label={t('filter.project')}
+            options={optionsFor(all, applyFilters(all, filters, ['project', ...TABLE_ONLY]), (s) => s.config.project)}
+            selected={filters.project}
+            onChange={(v) => set({ project: v })}
+          />
+          <FilterMenu
+            variant="scope"
+            align="right"
+            label={t('filter.team')}
+            options={optionsFor(all, applyFilters(all, filters, ['team', ...TABLE_ONLY]), (s) => s.config.team)}
+            selected={filters.team}
+            onChange={(v) => set({ team: v })}
+          />
+          <FilterMenu
+            variant="scope"
+            align="right"
+            label={t('filter.env')}
+            options={optionsFor(all, applyFilters(all, filters, ['env', ...TABLE_ONLY]), (s) => s.config.environment)}
+            selected={filters.env}
+            onChange={(v) => set({ env: v })}
+          />
+          <FilterMenu
+            variant="scope"
+            align="right"
+            label={t('filter.stream')}
+            options={optionsFor(all, applyFilters(all, filters, ['stream', ...TABLE_ONLY]), (s) => s.config.name)}
+            selected={filters.stream}
+            onChange={(v) => set({ stream: v })}
+          />
+          <FilterMenu
+            variant="scope"
+            align="right"
+            label={t('filter.freshness')}
+            options={optionsFor(
+              all,
+              applyFilters(all, filters, ['freshness', ...TABLE_ONLY]),
+              (s) => (s.availability === 'unavailable' ? 'missing' : s.freshness.state),
+              freshnessLabel,
+            )}
+            selected={filters.freshness}
+            onChange={(v) => set({ freshness: v as FreshnessState[] })}
+          />
+          <label className="scope-search">
+            <Icon name="search" size={13} />
+            <input
+              ref={searchInputRef}
+              id="scope-query"
+              type="search"
+              placeholder={t('scope.searchPlaceholder')}
+              aria-label={t('scope.searchAria')}
+              value={filters.q}
+              onChange={(e) => set({ q: e.target.value })}
+            />
+            {!filters.q && <kbd aria-hidden="true">/</kbd>}
+          </label>
+        </div>
+
+        {hasGlobalFilters && (
+          <div className="scope-selected">
+            {filters.q && (
+              <button
+                type="button"
+                className="scope-chip"
+                aria-label={t('scope.removeChip', { label: filters.q })}
+                onClick={() => set({ q: '' })}
+              >
+                <span>{t('filter.query', { q: filters.q })}</span>
+                <Icon name="close" size={11} />
+              </button>
+            )}
+            {GLOBAL_KEYS.flatMap((k) =>
+              filters[k].map((v) => {
+                const label = k === 'freshness' ? freshnessLabel(v) : v;
+                return (
+                  <button
+                    key={`${k}:${v}`}
+                    type="button"
+                    className="scope-chip"
+                    aria-label={t('scope.removeChip', { label })}
+                    onClick={() => set({ [k]: filters[k].filter((x) => x !== v) } as Partial<Filters>)}
+                  >
+                    <span>{label}</span>
+                    <Icon name="close" size={11} />
+                  </button>
+                );
+              }),
+            )}
+            <button type="button" className="text-button scope-clear" onClick={clearScope}>
+              {t('scope.clear')}
             </button>
           </div>
-        </section>
-      )}
+        )}
+      </section>
 
-      <ExecutiveSummary summary={summary} counts={counts} signals={signals} projects={projects} filters={filters} onFilter={crossFilter} />
+      <ExecutiveSummary
+        summary={summary}
+        counts={counts}
+        signals={signals}
+        projects={projects}
+        filters={filters}
+        onFilter={crossFilter}
+      />
 
       <ManagementAttention
         projects={projects}
+        totalInPortfolio={totalPortfolioProjects}
         snapshot={snapshot}
-        scopeLabel={scopeLabel}
-        tableFiltered={tableOnlyActive}
         inTable={inTable}
         selected={filters.panel}
         onOpen={openPanel}
+        onClearScope={clearScope}
       />
 
-      <section className="streams" aria-labelledby="portfolio-title" ref={tableRef} tabIndex={-1} id="portfolio">
-        <div className="toolbar" ref={toolbarRef}>
-          <div className="toolbar__titlebar">
-            <h2 id="portfolio-title">{t('toolbar.title')}</h2>
-            {viewSwitch}
-            <span className="toolbar__result num" aria-live="polite">
-              {resultLine}
+      {/* Portfolio Comparison (table-only filters affect ONLY this section per D6 / DI-06) */}
+      <section className="comparison" aria-labelledby="comparison-title" ref={comparisonRef} id="portfolio">
+        <div className="section-heading comparison-header">
+          <div>
+            <h2 id="comparison-title" ref={comparisonTitleRef} tabIndex={-1}>
+              {t('comparison.title')}
+            </h2>
+          </div>
+          <div className="view-controls">
+            <span className="result-count num" role="status">
+              {isProjects
+                ? t('comparison.projectsShown', { shown: shownCount, total: totalCount })
+                : t('comparison.streamsShown', { shown: shownCount, total: totalCount })}
             </span>
-            {compact && (
+            <div className="view-switch" role="group" aria-label={t('view.aria')}>
               <button
                 type="button"
-                className="btn btn--ghost"
-                onClick={() => {
-                  setSheetOpen(true);
-                  window.scrollTo({ top: 0 });
-                }}
+                aria-pressed={isProjects}
+                onClick={() => !isProjects && set({ view: 'projects', health: [], coverage: [], sig: [] })}
               >
-                <Icon name="filter" size={15} /> {t('filter.filters')}
-                {nActive ? ` · ${nActive}` : ''}
+                {t('view.projects', { n: projects.length })}
               </button>
-            )}
+              <button
+                type="button"
+                aria-pressed={!isProjects}
+                onClick={() => isProjects && set({ view: 'streams', pstatus: [] })}
+              >
+                {t('view.streams', { n: scope.length })}
+              </button>
+            </div>
           </div>
-          {!compact && (
-            <>
-              <div className="toolbar__row">
-                {search}
-                <div className="toolbar__menus">{menus}</div>
-              </div>
-              {filters.view === 'projects' ? statusChips : stateChips}
-              {activeChips}
-            </>
+        </div>
+
+        <div className="table-filters">
+          <span className="label">{t('comparison.tableOnly')}</span>
+          {isProjects ? (
+            <div className="filter-pills" role="group" aria-label={t('chips.statusAria')}>
+              {PROJECT_STATUSES.map((s) => {
+                const active = filters.pstatus.includes(s);
+                const count = counts.byStatus[s];
+                return (
+                  <button
+                    key={s}
+                    type="button"
+                    className="filter-pill"
+                    aria-pressed={active}
+                    disabled={count === 0 && !active}
+                    title={t(projectStatusDescription(s))}
+                    onClick={() => togglePstatus(s)}
+                  >
+                    <span>{t(projectStatusLabel(s))}</span>
+                    <span className="filter-pill__n num">{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="filter-pills" role="group" aria-label={t('chips.stateAria')}>
+              {DISPLAY_STATES.map((s) => {
+                const active = filters.health.includes(s);
+                const count = summary.byState[s];
+                return (
+                  <button
+                    key={s}
+                    type="button"
+                    className="filter-pill"
+                    aria-pressed={active}
+                    disabled={count === 0 && !active}
+                    title={t(stateDescription(s))}
+                    onClick={() => toggleHealth(s)}
+                  >
+                    <span>{t(stateLabel(s))}</span>
+                    <span className="filter-pill__n num">{count}</span>
+                  </button>
+                );
+              })}
+              {filters.sig.map((v) => (
+                <button
+                  key={`sig:${v}`}
+                  type="button"
+                  className="scope-chip"
+                  aria-label={t('scope.removeChip', { label: t(`sigfilter.${v}`) })}
+                  onClick={() => set({ sig: filters.sig.filter((x) => x !== v) })}
+                >
+                  <span>{t(`sigfilter.${v}`)}</span>
+                  <Icon name="close" size={11} />
+                </button>
+              ))}
+              {filters.coverage.map((c) => (
+                <button
+                  key={`cov:${c}`}
+                  type="button"
+                  className="scope-chip"
+                  aria-label={t('scope.removeChip', { label: t(coverageLabel(c)) })}
+                  onClick={() => removeCoverage(c)}
+                >
+                  <span>{t(coverageLabel(c))}</span>
+                  <Icon name="close" size={11} />
+                </button>
+              ))}
+            </div>
           )}
-          {filters.view === 'streams' ? (
-            <div className="toolbar__viewbar">
-              <Segmented
-                label={t('group.aria')}
-                value={filters.group}
-                onChange={(g) => set({ group: g })}
-                options={[
-                  { value: 'project', label: t('group.project') },
-                  { value: 'team', label: t('group.team') },
-                  { value: 'none', label: t('group.none') },
-                ]}
-              />
-              <label className="select">
-                <span className="visually-hidden">{t('sort.label')}</span>
-                <select value={filters.sort} onChange={(e) => set({ sort: e.target.value as Filters['sort'] })}>
-                  {STREAM_SORTS.map((v) => (
-                    <option key={v} value={v}>
-                      {t('sort.option', { label: t(`sort.stream.${v}`) })}
+
+          {hasTableFilters && (
+            <button type="button" className="text-button clear-table-btn" onClick={clearTable}>
+              {t('comparison.clearTable')}
+            </button>
+          )}
+
+          <div className="table-sort">
+            {!isProjects && (
+              <label className="compact-select">
+                <span className="visually-hidden">{t('group.aria')}</span>
+                <select value={filters.group} onChange={(e) => set({ group: e.target.value as GroupBy })} aria-label={t('group.aria')}>
+                  {GROUP_OPTIONS.map((g) => (
+                    <option key={g} value={g}>
+                      {t('comparison.groupOption', { label: t(`group.${g}`) })}
                     </option>
                   ))}
                 </select>
-                <Icon name="chevron" size={14} />
+                <Icon name="chevron" size={12} />
               </label>
-            </div>
-          ) : (
-            <div className="toolbar__viewbar">
-              <label className="select">
-                <span className="visually-hidden">{t('sort.label')}</span>
-                <select value={filters.psort} onChange={(e) => set({ psort: e.target.value as ProjectSort })}>
+            )}
+            <label className="compact-select">
+              <span className="visually-hidden">{t('sort.label')}</span>
+              {isProjects ? (
+                <select value={filters.psort} onChange={(e) => set({ psort: e.target.value as ProjectSort })} aria-label={t('sort.label')}>
                   {PROJECT_SORTS.map((v) => (
                     <option key={v} value={v}>
                       {t('sort.option', { label: t(`sort.project.${v}`) })}
                     </option>
                   ))}
                 </select>
-                <Icon name="chevron" size={14} />
-              </label>
-            </div>
-          )}
+              ) : (
+                <select value={filters.sort} onChange={(e) => set({ sort: e.target.value as Filters['sort'] })} aria-label={t('sort.label')}>
+                  {STREAM_SORTS.map((v) => (
+                    <option key={v} value={v}>
+                      {t('sort.option', { label: t(`sort.stream.${v}`) })}
+                    </option>
+                  ))}
+                </select>
+              )}
+              <Icon name="chevron" size={12} />
+            </label>
+          </div>
         </div>
-        {filters.view === 'projects' ? (
-          <ProjectTable projects={visibleProjects} snapshot={snapshot} now={now} expanded={expanded} selected={filters.panel} onToggle={toggleProject} onOpen={openPanel} />
+
+        {isProjects ? (
+          <ProjectTable
+            projects={visibleProjects}
+            snapshot={snapshot}
+            now={now}
+            expanded={expanded}
+            selected={filters.panel}
+            onToggle={toggleProject}
+            onOpen={openPanel}
+            onClearTable={hasTableFilters ? clearTable : undefined}
+            onClearScope={hasGlobalFilters ? clearScope : undefined}
+          />
         ) : (
-          <PortfolioMatrix streams={visibleStreams} group={filters.group} sort={filters.sort} now={now} snapshot={snapshot} compact={compact} onClearFilters={clearAll} />
+          <PortfolioMatrix
+            streams={visibleStreams}
+            group={filters.group}
+            sort={filters.sort}
+            now={now}
+            snapshot={snapshot}
+            onClearFilters={hasTableFilters ? clearTable : undefined}
+            onClearScope={hasGlobalFilters ? clearScope : undefined}
+          />
         )}
-        <p className="legend-note">
-          {filters.view === 'projects' ? (
-            <>
-              <strong>{t('signal.quality.title')}</strong> {t('legend.projects.quality')} <strong>{t('signal.execution.title')}</strong>{' '}
-              {t('legend.projects.execution')} <strong>{t('signal.reporting.title')}</strong> {t('legend.projects.reporting')} {t('legend.projects.rollup')}
-            </>
-          ) : (
-            <>
-              <strong>{t('col.freshness')}</strong> {t('legend.streams.freshness')} <strong>{t('col.change')}</strong> {t('legend.streams.change')}{' '}
-              <span className="delta delta--low">≈</span> {t('legend.streams.approx')} {t('legend.streams.hatched')}
-            </>
-          )}
-        </p>
+
+        <p className="table-foot">{t('comparison.foot')}</p>
       </section>
+
       {panelProject && <ProjectPanel p={panelProject} snapshot={snapshot} now={now} modal={!wide} onClose={closePanel} />}
     </main>
   );

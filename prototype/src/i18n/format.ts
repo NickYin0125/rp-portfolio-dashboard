@@ -41,12 +41,12 @@ export function formatDurationMinutes(min: number): string {
   return tm('duration.days', { n: Math.round(min / MIN_PER_DAY) });
 }
 
-/** Compact age, e.g. "35m", "2h", "9d". */
+/** Compact age, e.g. "35m", "38h", "9d" (matches formatDurationMinutes/formatAgo 48h threshold). */
 export function formatAgeShort(min: number | null): string {
   if (min === null) return '—';
   if (min < 1) return tm('age.now');
   if (min < MIN_PER_HOUR) return tm('age.minutes', { n: Math.round(min) });
-  if (min < MIN_PER_DAY) return tm('age.hours', { n: Math.round(min / MIN_PER_HOUR) });
+  if (min < 2 * MIN_PER_DAY) return tm('age.hours', { n: Math.round(min / MIN_PER_HOUR) });
   return tm('age.days', { n: Math.round(min / MIN_PER_DAY) });
 }
 

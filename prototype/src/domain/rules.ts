@@ -38,6 +38,18 @@ export function attrs(launch: RpLaunch): Record<string, string> {
   return out;
 }
 
+/** True when a launch carries two or more distinct values for the same attribute key. */
+export function hasConflictingAttr(launch: RpLaunch, key: string): boolean {
+  const seen = new Set<string>();
+  for (const a of launch.attributes ?? []) {
+    if (a.key === key) {
+      seen.add(a.value);
+      if (seen.size > 1) return true;
+    }
+  }
+  return false;
+}
+
 /** RP omits zero counters (observed: `passed,total` with no `failed`). */
 export function counts(e: Partial<Record<string, number>> | undefined): Counts {
   const passed = Number(e?.passed ?? 0);
@@ -58,17 +70,24 @@ function defects(l: RpLaunch): DefectCounts {
   };
 }
 
-/** Does the launch belong to the stream at all (selectors only)? */
+/** Does the launch belong to the stream at all (selectors only, no conflicting selector keys)? */
 export function matchesStream(launch: RpLaunch, stream: StreamConfig): boolean {
   const a = attrs(launch);
-  return Object.entries(stream.match).every(([k, v]) => a[k] === v);
+  return Object.entries(stream.match).every(([k, v]) => a[k] === v && !hasConflictingAttr(launch, k));
 }
 
 /** Why a stream-matching launch is not qualified, or null when it qualifies. */
 export function exclusionReason(launch: RpLaunch, stream: StreamConfig): Msg | null {
   if (launch.mode !== 'DEFAULT') return msg('excluded.debugMode');
+  if (hasConflictingAttr(launch, 'pf.run_type')) return msg('excluded.conflictingRunType');
   const rt = attrs(launch)['pf.run_type'];
-  // The run type value is source data and is shown verbatim in every language.
+  // Positive allowlist qualification (live mode): missing or unrecognized run types never qualify.
+  if (stream.allowedRunTypes && stream.allowedRunTypes.length > 0) {
+    if (!rt) return msg('excluded.missingRunType');
+    if (!stream.allowedRunTypes.includes(rt)) return msg('excluded.runType', { type: rt });
+    return null;
+  }
+  // Denylist fallback (used by offline fixture parity and demo dataset).
   if (rt && stream.excludeRunTypes.includes(rt)) return msg('excluded.runType', { type: rt });
   return null;
 }
@@ -138,10 +157,19 @@ function byCompletionDesc(a: Execution, b: Execution): number {
   );
 }
 
+export interface ScanCompleteness {
+  latestProven: boolean;
+  baselineProven: boolean;
+  pagesFetched: number;
+  totalPages: number;
+}
+
 export interface EvaluateOptions {
   rpVersion: string;
   source: string;
   unavailable?: Unavailability | null;
+  /** When provided by a bounded multi-page scanner, suppresses unproven latest/baseline KPIs. */
+  scanIncomplete?: ScanCompleteness | null;
 }
 
 export function evaluateStream(
@@ -214,21 +242,48 @@ export function evaluateStream(
       rpVersion: opts.rpVersion,
       passRatePolicy: 'policy.passRate',
       attemptPolicy: 'policy.attempt',
+      ...(opts.scanIncomplete ? { scanComplete: false } : {}),
     },
   };
-
-  const cur = done[0] ?? null;
-  const prev = cur
-    ? done.slice(1).find((e) => COMPLETE.has(e.status) && e.counts.total > 0 && e.scope === cur.scope) ?? null
-    : null;
 
   let runningInfo: RunningInfo | null = null;
   if (running[0]) {
     const r = running[0];
-    const expected = (cur && cur.counts.total) || null;
+    const expected = (done[0] && done[0].counts.total) || null;
     runningInfo = { launchId: r.launchId, startedAt: r.startedAt, executed: r.counts.total, failed: r.counts.failed, expected };
     reasons.push({ severity: 'info', msg: msg('reason.running', { time: time(r.startedAt) }) });
   }
+
+  // If a bounded scan stopped before proving the latest qualified result, never report unproven KPIs or "no result".
+  if (opts.scanIncomplete && !opts.scanIncomplete.latestProven) {
+    return {
+      ...base,
+      latest: null,
+      previous: null,
+      running: runningInfo,
+      history: [],
+      changePp: null,
+      changeConfidence: null,
+      freshness: { state: 'missing', ageMinutes: null, expectedWithinMinutes: stream.cadenceMinutes, graceMinutes: stream.graceMinutes },
+      health: {
+        state: 'Unknown',
+        reasons: [
+          ...reasons,
+          {
+            severity: 'Unknown',
+            msg: msg('reason.scanIncomplete', { pages: opts.scanIncomplete.pagesFetched, totalPages: opts.scanIncomplete.totalPages }),
+          },
+        ],
+      },
+    };
+  }
+
+  const cur = done[0] ?? null;
+  const baselineUnproven = Boolean(opts.scanIncomplete && !opts.scanIncomplete.baselineProven);
+  const prev =
+    cur && !baselineUnproven
+      ? done.slice(1).find((e) => COMPLETE.has(e.status) && e.counts.total > 0 && e.scope === cur.scope) ?? null
+      : null;
 
   if (!cur) {
     const ex = excluded.length;
@@ -283,7 +338,12 @@ export function evaluateStream(
 
   let changePp: number | null = null;
   let changeConfidence: 'normal' | 'low' | null = null;
-  if (!prev || cur.passRate === null || INCOMPLETE.has(cur.status)) {
+  if (baselineUnproven) {
+    reasons.push({
+      severity: 'info',
+      msg: msg('reason.baselineScanIncomplete', { pages: opts.scanIncomplete!.pagesFetched, totalPages: opts.scanIncomplete!.totalPages }),
+    });
+  } else if (!prev || cur.passRate === null || INCOMPLETE.has(cur.status)) {
     reasons.push({ severity: 'info', msg: msg(!prev ? 'reason.noBaseline' : 'reason.noTrend') });
   } else {
     changePp = Math.round((cur.passRate - prev.passRate!) * 100 * 1000) / 1000;

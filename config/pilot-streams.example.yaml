@@ -1,0 +1,21 @@
+# Example one-project, one-stream Option B live pilot configuration.
+# Replace REPLACE_WITH_AUTHORIZED_TEST_PROJECT with the owner-authorized ReportPortal project key.
+department: Post-Trade & Risk Technology
+streams:
+  - id: ccd-regression-sit
+    project: REPLACE_WITH_AUTHORIZED_TEST_PROJECT
+    team: Clearing
+    name: CCD regression
+    environment: SIT
+    description: Continuous clearing cycle, full regression (Option B live pilot)
+    match:
+      pf.stream: ccd-regression
+      pf.env: sit
+    allowedRunTypes:
+      - regression
+    scopeKey: pf.scope
+    cadenceMinutes: 1440
+    graceMinutes: 120
+    criticalPassRate: 0.90
+    attentionDropPp: 2.0
+    scopeTolerance: 0.10

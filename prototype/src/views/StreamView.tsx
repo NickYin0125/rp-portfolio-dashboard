@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as RKeyboardEvent } from 'react';
 import type { DefectGroup, Execution, PortfolioSnapshot, Reason, StreamSnapshot } from '../domain/types';
 import { compareStreams, displayState, headlineReason, stateDescription, stateLabel, type DisplayState } from '../domain/portfolio';
-import { evidenceFor } from '../components/triage';
+import { evidenceFor, isCompletedQualified, isIncompleteExecution } from '../components/triage';
 import {
+  formatAgeShort,
   formatAgo,
   formatBusinessDate,
   formatDay,
@@ -17,7 +18,7 @@ import {
 } from '../domain/format';
 import { dur } from '../domain/messages';
 import { launchUrl, projectLaunchesUrl } from '../data/rpLinks';
-import { navigate, streamHref } from '../state/route';
+import { navigate, projectHref, streamHref } from '../state/route';
 import { t } from '../i18n/t';
 import { statusWord } from '../components/overview';
 import { Delta, ExternalLink, Icon, RunningDot, StateGlyph, deltaTone } from '../components/primitives';
@@ -100,11 +101,12 @@ export function StreamView({
 
   const rp = (id: number) => launchUrl(snapshot.rpBaseUrl, snapshot.rpVersion, s.config.project, id);
   const unavailable = s.availability === 'unavailable';
+  const overdue = s.availability === 'ok' && s.freshness.state === 'stale';
   const st = displayState(s);
   const ev = evidenceFor(s, snapshot);
 
   return (
-    <main className={`page page--detail${unavailable ? ' is-unavailable' : ''}`} id="main" tabIndex={-1}>
+    <main className={`page page--detail${unavailable ? ' is-unavailable' : ''}${overdue ? ' is-overdue' : ''}`} id="main" tabIndex={-1}>
       <nav className="crumbs" aria-label={t('nav.breadcrumb')}>
         <a href={backHref} className="crumbs__back">
           <Icon name="back" size={14} /> {t('toolbar.title')}
@@ -136,6 +138,9 @@ export function StreamView({
             <ExternalLink className={`btn btn--primary${ev.historical ? ' btn--historical' : ''}`} href={ev.href}>
               {t(ev.buttonLabel)}
             </ExternalLink>
+            <a className="btn" href={projectHref(s.config.project, 'overview', { scope: `stream:${s.config.id}` })}>
+              {t('pj.nav.openProjectIntelligence')}
+            </a>
             {ev.runId !== null && (
               <ExternalLink className="btn" href={projectLaunchesUrl(snapshot.rpBaseUrl, snapshot.rpVersion, s.config.project)}>
                 {t('detail.allLaunches')}
@@ -213,7 +218,7 @@ export function StreamView({
           </dl>
         </section>
 
-        {s.running && <RunningPanel s={s} now={now} href={rp(s.running.launchId)} />}
+        {s.running && <RunningPanel s={s} now={now} collectedAt={snapshot.collectedAt} href={rp(s.running.launchId)} />}
 
         {s.latest ? (
           <Comparison s={s} now={now} rp={rp} />
@@ -234,7 +239,15 @@ export function StreamView({
         )}
 
         {(s.history.length > 1 || s.excluded.length > 0) && (
-          <HistorySection s={s} now={now} selectedId={selectedId} onSelect={select} showExcluded={showExcluded} onToggleExcluded={() => setParam('excluded', showExcluded ? (s.latest ? null : '0') : '1')} />
+          <HistorySection
+            s={s}
+            now={now}
+            collectedAt={snapshot.collectedAt}
+            selectedId={selectedId}
+            onSelect={select}
+            showExcluded={showExcluded}
+            onToggleExcluded={() => setParam('excluded', showExcluded ? (s.latest ? null : '0') : '1')}
+          />
         )}
 
         {s.latest && s.latest.counts.failed > 0 && <FailureComposition s={s} rp={rp} />}
@@ -249,10 +262,15 @@ export function StreamView({
   );
 }
 
-/** Labels a panel whose figures come from the last good snapshot (source outage). */
+/** Labels a panel whose figures come from the last good snapshot (outage) or an overdue run (DI-04). */
 function HistoricalTag({ s }: { s: StreamSnapshot }) {
-  if (s.availability !== 'unavailable' || !s.unavailable?.lastGoodAt) return null;
-  return <span className="hist-tag">{t('detail.snapshotFrom', { time: formatTime(s.unavailable.lastGoodAt) })}</span>;
+  if (s.availability === 'unavailable' && s.unavailable?.lastGoodAt) {
+    return <span className="hist-tag">{t('detail.snapshotFrom', { time: formatTime(s.unavailable.lastGoodAt) })}</span>;
+  }
+  if (s.availability === 'ok' && s.freshness.state === 'stale') {
+    return <span className="hist-tag hist-tag--overdue">{t('detail.overdueTag', { age: formatAgeShort(s.freshness.ageMinutes) })}</span>;
+  }
+  return null;
 }
 
 function ReasonItem({ r, gap }: { r: Reason; gap: DisplayState }) {
@@ -273,14 +291,16 @@ function ReasonItem({ r, gap }: { r: Reason; gap: DisplayState }) {
   );
 }
 
-function RunningPanel({ s, now, href }: { s: StreamSnapshot; now: Date; href: string }) {
+/** DI-05: explicitly names snapshot observation time and manual Refresh so it never implies live auto-polling. */
+function RunningPanel({ s, now, collectedAt, href }: { s: StreamSnapshot; now: Date; collectedAt: Date; href: string }) {
   const r = s.running!;
   const pct = r.expected ? Math.min(r.executed / r.expected, 1) : null;
+  const snapTime = formatTime(collectedAt);
   return (
     <section className="panel running" aria-label={t('running.inProgress')}>
       <div className="running__head">
         <RunningDot />
-        <strong>{t('running.title', { id: r.launchId })}</strong>
+        <strong>{t('running.titleSnapshot', { id: r.launchId, time: snapTime })}</strong>
         <span className="muted">{t('running.started', { ago: formatAgo(r.startedAt, now) })}</span>
         <ExternalLink className="link" href={href}>
           {t('running.watch')}
@@ -290,11 +310,14 @@ function RunningPanel({ s, now, href }: { s: StreamSnapshot; now: Date; href: st
         <span style={{ width: `${(pct ?? 0.5) * 100}%` }} className={pct === null ? 'is-indeterminate' : undefined} />
       </div>
       <p className="running__meta num">
+        {t('running.observedAt', { time: snapTime })}
+        {' · '}
         {r.expected
           ? t('running.progressOf', { executed: r.executed, expected: r.expected, pct: Math.round((pct ?? 0) * 100) })
           : t('running.progress', { executed: r.executed })}
         {' · '}
-        {r.failed ? t('running.failedSoFar', { n: r.failed }) : t('running.noFailures')} {t('running.notCounted')}
+        {r.failed ? t('running.failedSoFar', { n: r.failed }) : t('running.noFailures')} {t('running.notCounted')}{' '}
+        {t('running.refreshHint')}
       </p>
     </section>
   );
@@ -302,16 +325,46 @@ function RunningPanel({ s, now, href }: { s: StreamSnapshot; now: Date; href: st
 
 // ------------------------------------------------------------------ comparison
 
-function RunCard({ e, label, now, rp, muted }: { e: Execution; label: string; now: Date; rp: (id: number) => string; muted?: boolean }) {
+function RunCard({
+  e,
+  label,
+  now,
+  rp,
+  muted,
+  badge,
+  overdueNote,
+}: {
+  e: Execution;
+  label: string;
+  now: Date;
+  rp: (id: number) => string;
+  muted?: boolean;
+  badge?: string;
+  overdueNote?: string;
+}) {
   const c = e.counts;
   const tone = statusTone(e);
+  const incomplete = isIncompleteExecution(e);
   return (
     <div className={`runcard${muted ? ' runcard--muted' : ''}`}>
-      <div className="runcard__label">{label}</div>
+      <div className="runcard__label-row">
+        <span className="runcard__label">{label}</span>
+        {badge && <span className="hist-tag hist-tag--overdue">{badge}</span>}
+      </div>
       <div className="runcard__hero">
-        <span className="runcard__rate num">{formatRate(e.passRate, 2)}</span>
+        {incomplete ? (
+          <span
+            className="runcard__rate runcard__rate--partial"
+            title={t('rate.partialTitle', { rate: formatRate(e.passRate), n: c.total })}
+          >
+            {t('rate.partial')}
+          </span>
+        ) : (
+          <span className="runcard__rate num">{formatRate(e.passRate, 2)}</span>
+        )}
         <span className={`status-word status-word--${tone}`}>{statusWord(e.status)}</span>
       </div>
+      {overdueNote && <p className="runcard__overdue-note">{overdueNote}</p>}
       <dl className="counts">
         <div>
           <dt>{t('counts.passed')}</dt>
@@ -373,14 +426,38 @@ function Comparison({ s, now, rp }: { s: StreamSnapshot; now: Date; rp: (id: num
   const cur = s.latest!;
   const prev = s.previous;
   const unavailable = s.availability === 'unavailable';
+  const overdue = s.availability === 'ok' && s.freshness.state === 'stale';
+  const incomplete = isIncompleteExecution(cur);
   const failedDelta = prev ? cur.counts.failed - prev.counts.failed : null;
   const scopeDelta = prev ? cur.counts.total - prev.counts.total : null;
+  const latestLabel = unavailable
+    ? t('compare.lastKnown', { time: formatTime(s.unavailable!.lastGoodAt) })
+    : overdue
+      ? t('compare.overdueLatest')
+      : incomplete
+        ? t('compare.partialLatest')
+        : t('compare.latest');
+  const overdueAge = overdue ? formatAgeShort(s.freshness.ageMinutes) : '';
+
   return (
     <section className="panel compare" aria-label={t('compare.aria')}>
-      <RunCard e={cur} label={unavailable ? t('compare.lastKnown', { time: formatTime(s.unavailable!.lastGoodAt) }) : t('compare.latest')} now={now} rp={rp} />
-      <div className={`compare__delta compare__delta--${deltaTone(s.changePp, s.config.attentionDropPp)}`}>
+      <RunCard
+        e={cur}
+        label={latestLabel}
+        now={now}
+        rp={rp}
+        muted={overdue || unavailable}
+        badge={overdue ? t('detail.overdueTag', { age: overdueAge }) : undefined}
+        overdueNote={overdue ? t('compare.overdueNote', { age: overdueAge }) : undefined}
+      />
+      <div className={`compare__delta compare__delta--${overdue || incomplete ? 'none' : deltaTone(s.changePp, s.config.attentionDropPp)}`}>
         <span className="compare__delta-label">{t('col.change')}</span>
-        {s.changePp !== null ? (
+        {overdue ? (
+          <>
+            <span className="compare__none">{t('delta.noTrend')}</span>
+            <span className="compare__note">{t('cx.trendNoneOverdue')}</span>
+          </>
+        ) : s.changePp !== null && !incomplete ? (
           <>
             <Delta s={s} size="lg" showLastGood />
             <span className="compare__note">
@@ -449,6 +526,7 @@ interface Pt {
 function HistorySection({
   s,
   now,
+  collectedAt,
   selectedId,
   onSelect,
   showExcluded,
@@ -456,6 +534,7 @@ function HistorySection({
 }: {
   s: StreamSnapshot;
   now: Date;
+  collectedAt: Date;
   selectedId: number | null;
   onSelect: (id: number | null) => void;
   showExcluded: boolean;
@@ -466,18 +545,20 @@ function HistorySection({
   const height = 232;
   const m = { t: 18, r: 18, b: 30, l: 46 };
   const runs = [...s.history].reverse();
+  // DI-03: only completed qualified runs (PASSED/FAILED with total > 0) connect into the pass-rate trend polyline.
+  const completedRuns = runs.filter(isCompletedQualified);
   const ex = showExcluded ? s.excluded.filter((e) => e.finishedAt && e.passRate !== null) : [];
   const times = [...runs, ...ex].map((e) => e.finishedAt!.getTime());
-  if (s.running) times.push(now.getTime());
+  if (s.running) times.push(collectedAt.getTime());
   const nothingToPlot = runs.length === 0 && ex.length === 0;
-  if (nothingToPlot) times.push(now.getTime() - 86_400_000, now.getTime());
+  if (nothingToPlot) times.push(collectedAt.getTime() - 86_400_000, collectedAt.getTime());
   const t0 = Math.min(...times);
   const t1 = Math.max(...times);
   const span = Math.max(t1 - t0, 3600_000);
   const xs = (t: number) => m.l + ((t - t0) / span) * (width - m.l - m.r);
-  const rates = [...runs, ...ex].map((e) => e.passRate ?? 0);
+  const scaleRates = [...runs.filter((e) => e.counts.total > 0 && e.passRate !== null), ...ex].map((e) => e.passRate!);
   const thr = s.config.criticalPassRate;
-  const rawLo = Math.min(...rates, thr) - 0.02;
+  const rawLo = Math.min(...(scaleRates.length ? scaleRates : [thr]), thr) - 0.02;
   // Round ticks (85/90/95/100 %, 60/70/…) with at most five gridlines.
   const step = [0.01, 0.02, 0.05, 0.1, 0.2, 0.25].find((st) => (1 - Math.floor(rawLo / st) * st) / st <= 5) ?? 0.25;
   const lo = Math.max(0, Math.round(Math.floor(rawLo / step) * step * 100) / 100);
@@ -485,10 +566,24 @@ function HistorySection({
   const yTicks = Array.from({ length: Math.round((1 - lo) / step) + 1 }, (_, i) => Math.round((lo + step * i) * 100) / 100);
 
   const pts: Pt[] = [
-    ...runs.map((e) => ({ e, x: xs(e.finishedAt!.getTime()), y: ys(e.passRate ?? 0), kind: (statusTone(e) === 'passed' ? 'pass' : statusTone(e) === 'failed' ? 'fail' : statusTone(e) === 'warn' ? 'warn' : 'interrupted') as Pt['kind'] })),
-    ...ex.map((e) => ({ e, x: xs(e.finishedAt!.getTime()), y: ys(e.passRate ?? 0), kind: 'excluded' as const })),
+    ...runs.map((e) => {
+      const incomplete = isIncompleteExecution(e);
+      const kind: Pt['kind'] = incomplete
+        ? 'interrupted'
+        : statusTone(e) === 'passed'
+          ? 'pass'
+          : statusTone(e) === 'failed'
+            ? 'fail'
+            : 'warn';
+      const yPos = incomplete && (e.passRate === null || e.counts.total === 0) ? height - m.b - 6 : ys(e.passRate ?? lo);
+      return { e, x: xs(e.finishedAt!.getTime()), y: yPos, kind };
+    }),
+    ...ex.map((e) => ({ e, x: xs(e.finishedAt!.getTime()), y: ys(e.passRate ?? lo), kind: 'excluded' as const })),
   ];
-  const line = runs.map((e, i) => `${i ? 'L' : 'M'}${xs(e.finishedAt!.getTime()).toFixed(1)},${ys(e.passRate ?? 0).toFixed(1)}`).join(' ');
+  // DI-03: trend polyline strictly connects completed qualified runs only; interrupted/0-case runs remain unlinked.
+  const line = completedRuns
+    .map((e, i) => `${i ? 'L' : 'M'}${xs(e.finishedAt!.getTime()).toFixed(1)},${ys(e.passRate!).toFixed(1)}`)
+    .join(' ');
   // Ticks on calendar boundaries: local midnights for multi-day spans, whole hours otherwise.
   const maxTicks = Math.max(2, Math.min(7, Math.floor((width - m.l - m.r) / 110)));
   const DAY = 86_400_000;
@@ -501,7 +596,7 @@ function HistorySection({
   const xTicks: number[] = [];
   for (let v = first.getTime(); v <= t1; v += stepUnits * unit) xTicks.push(v);
   const tickLabel = (v: number) => (byDay ? formatDay(new Date(v)) : formatTime(new Date(v)));
-  const runningX = s.running ? xs(now.getTime()) : null;
+  const runningX = s.running ? xs(collectedAt.getTime()) : null;
   const runningRate = s.running && s.running.executed ? (s.running.executed - s.running.failed) / s.running.executed : null;
 
   const onMove = (ev: React.MouseEvent<SVGSVGElement>) => {
@@ -549,7 +644,7 @@ function HistorySection({
           <div className="chart-legend" aria-hidden="true">
             <span><i className="lg lg--pass" /> {t('status.PASSED')}</span>
             <span><i className="lg lg--fail" /> {t('status.FAILED')}</span>
-            <span><i className="lg lg--interrupted" /> {t('status.INTERRUPTED')}</span>
+            <span><i className="lg lg--interrupted" /> {t('history.interruptedUnlinked')}</span>
             {showExcluded && <span><i className="lg lg--excluded" /> {t('history.excluded')}</span>}
             <span><i className="lg lg--thr" /> {t('history.threshold', { rate: formatRate(thr, 0) })}</span>
           </div>
@@ -593,26 +688,44 @@ function HistorySection({
             </text>
           ))}
           {thr > lo && <line x1={m.l} x2={width - m.r} y1={ys(thr)} y2={ys(thr)} className="threshold" />}
-          <path d={line} className="hline" />
+          {line && <path d={line} className="hline" />}
           {runningX !== null && (
             <g className="running-mark">
               <line x1={runningX} x2={runningX} y1={m.t} y2={height - m.b} />
               {runningRate !== null && <circle cx={runningX} cy={ys(Math.max(lo, runningRate))} r={5} />}
-              <text x={runningX - 6} y={m.t + 4} textAnchor="end">
-                {t('history.running')}
+              <text x={runningX - 10} y={runningRate !== null && runningRate > 0.9 ? m.t + 18 : m.t + 4} textAnchor="end">
+                {t('history.runningAtSnapshot')}
               </text>
             </g>
           )}
           {tip && <line x1={tip.x} x2={tip.x} y1={m.t} y2={height - m.b} className="guide" />}
-          {pts.map((p) => (
-            <circle
-              key={`${p.kind}-${p.e.launchId}`}
-              cx={p.x}
-              cy={p.y}
-              r={p.e.launchId === selectedId ? 6.5 : p.e.launchId === s.latest?.launchId ? 5.5 : p.kind === 'pass' ? 3 : 4}
-              className={`pt pt--${p.kind}${p.e.launchId === selectedId ? ' is-selected' : ''}${p.e.launchId === s.latest?.launchId ? ' is-latest' : ''}`}
-            />
-          ))}
+          {pts.map((p) => {
+            const isSel = p.e.launchId === selectedId;
+            const isLat = p.e.launchId === s.latest?.launchId;
+            if (p.kind === 'interrupted') {
+              const r = isSel ? 6.5 : isLat ? 5.5 : 4.5;
+              return (
+                <g key={`${p.kind}-${p.e.launchId}`} className="pt-unlinked">
+                  <line x1={p.x} x2={p.x} y1={p.y + r} y2={height - m.b} className="pt-unlinked__stem" />
+                  <circle
+                    cx={p.x}
+                    cy={p.y}
+                    r={r}
+                    className={`pt pt--interrupted${isSel ? ' is-selected' : ''}${isLat ? ' is-latest' : ''}`}
+                  />
+                </g>
+              );
+            }
+            return (
+              <circle
+                key={`${p.kind}-${p.e.launchId}`}
+                cx={p.x}
+                cy={p.y}
+                r={isSel ? 6.5 : isLat ? 5.5 : p.kind === 'pass' ? 3 : 4}
+                className={`pt pt--${p.kind}${isSel ? ' is-selected' : ''}${isLat ? ' is-latest' : ''}`}
+              />
+            );
+          })}
         </svg>
         {tip && (
           <div
@@ -628,7 +741,15 @@ function HistorySection({
                 <span className={`status-word status-word--${statusTone(tip.e)}`}>{statusWord(tip.e.status)}</span>
               )}
             </div>
-            <div className="num">{t('history.tipCounts', { rate: formatRate(tip.e.passRate, 2), failed: tip.e.counts.failed, total: tip.e.counts.total })}</div>
+            <div className="num">
+              {tip.kind === 'interrupted'
+                ? t('history.tipIncomplete', {
+                    passed: tip.e.counts.passed,
+                    failed: tip.e.counts.failed,
+                    total: tip.e.counts.total,
+                  })
+                : t('history.tipCounts', { rate: formatRate(tip.e.passRate, 2), failed: tip.e.counts.failed, total: tip.e.counts.total })}
+            </div>
             <div className="muted">
               {formatWhen(tip.e.finishedAt, now)}
               {tip.e.businessDate && ` · ${t('latest.bd', { date: formatBusinessDate(tip.e.businessDate) })}`}
@@ -737,9 +858,9 @@ function Ledger({
 
   const deltaFor = (e: Execution): number | null => {
     const i = s.history.indexOf(e);
-    if (i < 0 || e.passRate === null || e.status === 'INTERRUPTED') return null;
-    const prev = s.history.slice(i + 1).find((x) => (x.status === 'PASSED' || x.status === 'FAILED') && x.counts.total > 0 && x.scope === e.scope);
-    return prev ? (e.passRate - prev.passRate!) * 100 : null;
+    if (i < 0 || !isCompletedQualified(e)) return null;
+    const prev = s.history.slice(i + 1).find((x) => isCompletedQualified(x) && x.scope === e.scope);
+    return prev ? (e.passRate! - prev.passRate!) * 100 : null;
   };
 
   return (
@@ -809,7 +930,15 @@ function Ledger({
                   <td className="ta-r num">{formatInt(e.counts.passed)}</td>
                   <td className={`ta-r num${e.counts.failed && !excluded ? ' is-bad' : ''}`}>{formatInt(e.counts.failed)}</td>
                   <td className="ta-r num">{formatInt(e.counts.skipped)}</td>
-                  <td className="ta-r num">{formatRate(e.passRate, 2)}</td>
+                  <td className="ta-r num">
+                    {isIncompleteExecution(e) ? (
+                      <span className="rate--partial" title={t('rate.partialTitle', { rate: formatRate(e.passRate), n: e.counts.total })}>
+                        {t('rate.partial')}
+                      </span>
+                    ) : (
+                      formatRate(e.passRate, 2)
+                    )}
+                  </td>
                   <td className="ta-r num">
                     {d === null ? (
                       <span className="muted">—</span>

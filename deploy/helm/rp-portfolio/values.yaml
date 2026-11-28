@@ -1,0 +1,64 @@
+replicaCount: 1
+
+image:
+  repository: rp-portfolio
+  tag: "0.2.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8090
+  targetPort: 8090
+
+ingress:
+  enabled: true
+  className: traefik
+  host: rp-2607.localhost
+  path: /portfolio
+  annotations: {}
+
+upstream:
+  # Verified internal service on kind cluster rp2607 (SERVER_SERVLET_CONTEXT_PATH=/api).
+  url: http://reportportal-api.reportportal.svc.cluster.local:8585
+  apiBasePath: /api
+  # Externally usable same-origin ReportPortal UI base URL for native Launch links.
+  publicUiUrl: http://rp-2607.localhost:18080/ui/
+  timeoutMs: 5000
+
+bff:
+  # Empty-cache / cache-disabled first pass for the single-stream pilot.
+  cacheTtlMs: 0
+  scanPageSize: 50
+  scanMaxPages: 10
+  scanMaxMs: 12000
+  adminSeeAllProjects: false
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 96Mi
+  limits:
+    cpu: 250m
+    memory: 256Mi
+
+# No credentials in values. Replace project key with the authorized pilot project.
+portfolio:
+  department: Post-Trade & Risk Technology
+  streams:
+    - id: ccd-regression-sit
+      project: REPLACE_WITH_AUTHORIZED_TEST_PROJECT
+      team: Clearing
+      name: CCD regression
+      environment: SIT
+      description: Continuous clearing cycle, full regression (Option B live pilot)
+      match:
+        pf.stream: ccd-regression
+        pf.env: sit
+      allowedRunTypes:
+        - regression
+      scopeKey: pf.scope
+      cadenceMinutes: 1440
+      graceMinutes: 120
+      criticalPassRate: 0.90
+      attentionDropPp: 2.0
+      scopeTolerance: 0.10

@@ -1,0 +1,22 @@
+{
+  "name": "rp-portfolio-bff",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ReportPortal Portfolio Overview — read-only same-origin Option B BFF",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && esbuild src/index.ts --bundle --platform=node --target=node22 --format=esm --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\" --outfile=dist/index.mjs",
+    "start": "node dist/index.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  }
+}

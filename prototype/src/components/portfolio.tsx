@@ -1,4 +1,4 @@
-import { Fragment, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import type { PortfolioSnapshot } from '../domain/types';
 import {
   EXCLUSIONS,
@@ -23,16 +23,14 @@ import {
   type ProjectSummary,
   type Signal,
   type SignalCounts,
-  type StreamIssue,
 } from '../domain/projects';
 import { nested } from '../domain/messages';
-import { formatInt, formatRate, formatSignedPp } from '../domain/format';
-import { launchUrl } from '../data/rpLinks';
-import { navigate, streamHref, type Filters } from '../state/route';
+import { formatRate, formatSignedPp } from '../domain/format';
+import { type Filters } from '../state/route';
 import { t } from '../i18n/t';
 import { evidenceFor } from './triage';
-import { LatestRun, RateValue } from './overview';
-import { Delta, ExternalLink, FreshnessMeter, Icon, RunningDot, Sparkline, StateGlyph, StateLabel } from './primitives';
+import { StreamTableRow } from './overview';
+import { ExternalLink, Icon, RunningDot, StateGlyph } from './primitives';
 
 const sep = () => t('list.sep');
 const sameSet = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((x) => b.includes(x));
@@ -50,45 +48,23 @@ export function StatusBadge({ status, severity }: { status: ProjectStatus; sever
 export function SignalTag({ signal }: { signal: Signal }) {
   return (
     <span className={`kind kind--${signal}`} title={t(`signal.${signal}.desc`)}>
-      {t(`signal.${signal}.tag`)}
+      {t(`signal.${signal}.title`)}
     </span>
   );
 }
 
-// ------------------------------------------------------------------ executive summary
+// ------------------------------------------------------------------ executive summary (Direction D: evidence-first)
 
 /** A summary target that filters the portfolio list (URL state). */
-export type CrossFilter = { kind: 'pstatus'; values: ProjectStatus[] } | { kind: 'sig'; values: SignalFilter[] } | { kind: 'coverage'; values: CoverageBucket[] };
+export type CrossFilter =
+  | { kind: 'pstatus'; values: ProjectStatus[] }
+  | { kind: 'sig'; values: SignalFilter[] }
+  | { kind: 'coverage'; values: CoverageBucket[] };
 
 export function isCrossFilterActive(f: Filters, c: CrossFilter): boolean {
   if (c.kind === 'pstatus') return f.view === 'projects' && sameSet(f.pstatus, c.values);
   if (c.kind === 'sig') return f.view === 'streams' && sameSet(f.sig, c.values);
   return f.view === 'streams' && sameSet(f.coverage, c.values);
-}
-
-/** Text-styled button that applies a cross-filter; the visible text is a fragment, so it carries a full accessible name. */
-function FilterLink({
-  target,
-  filters,
-  onFilter,
-  label,
-  children,
-  className = '',
-}: {
-  target: CrossFilter;
-  filters: Filters;
-  onFilter: (c: CrossFilter) => void;
-  label: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  const on = isCrossFilterActive(filters, target);
-  return (
-    <button type="button" className={`xlink${on ? ' is-on' : ''} ${className}`} aria-pressed={on} aria-label={label} title={label} onClick={() => onFilter(target)}>
-      <span className="xlink__text">{children}</span>
-      <Icon name="filter" size={12} className="xlink__icon" />
-    </button>
-  );
 }
 
 export function ExecutiveSummary({
@@ -106,286 +82,296 @@ export function ExecutiveSummary({
   filters: Filters;
   onFilter: (c: CrossFilter) => void;
 }) {
-  const [open, setOpen] = useState(false);
   const c = summary.coverage;
   const agg = summary.aggregate;
-  const execTotal = signals.interrupted + signals.setupFailures + signals.noCases;
   const notCounted = c.total - c.counted;
-  const a = counts.actionSignals;
-  const blocks = [
-    ...c.buckets.counted.map((s) => ({ s, b: 'counted' as CoverageBucket })),
-    ...EXCLUSIONS.flatMap((b) => c.buckets[b].map((s) => ({ s, b }))),
-  ];
-  const execCounts = { interrupted: signals.interrupted, 'setup-failure': signals.setupFailures, 'no-cases': signals.noCases } as const;
-  const execItems = EXECUTION_FILTERS.filter((code) => execCounts[code as keyof typeof execCounts] > 0);
+  const gaps = EXCLUSIONS.filter((b) => c.buckets[b].length > 0);
+  const executionProblems = signals.interrupted + signals.setupFailures + signals.noCases;
+  const unavailableCount = c.buckets.unavailable.length;
+  const hasUnavailable = unavailableCount > 0;
+  // DI-04: coverage.onTime === ok && latest && !stale; coverage.buckets.overdue.length === ok && latest && stale.
+  const currentWithLatestRun = c.onTime;
+  const staleWithLatestRun = c.buckets.overdue.length;
+  const overdueOnlyExec = signals.withLatestRun > 0 && currentWithLatestRun === 0 && staleWithLatestRun > 0;
 
-  const breakdown: Record<string, ReactNode> = {
-    'xb-health': (
-      <>
-        {counts.byStatus.attention > 0 && <p className="exec__bd">{t('exec.health.bd.signals', { q: a.quality, e: a.execution, r: a.reporting })}</p>}
-        <p className="exec__note">{t('exec.health.bd.rule')}</p>
-      </>
-    ),
-    'xb-quality': (
-      <>
-        <ul className="exec__list">
-          <li>
-            <StateGlyph state="Attention" size={10} /> {t('exec.quality.failed', { n: signals.failedCases })}
-          </li>
-          <li>
-            <StateGlyph state="Healthy" size={10} /> {t('exec.quality.passed', { n: signals.allPassed })}
-          </li>
-          <li>
-            <i className="unit unit--no-result edrop__swatch" aria-hidden="true" /> {t('exec.quality.notCounted', { n: notCounted })}
-          </li>
-        </ul>
-        <p className="exec__note">{t('exec.quality.note')}</p>
-      </>
-    ),
-    'xb-exec': (
-      <>
-        <ul className="exec__list">
-          {EXECUTION_FILTERS.map((code) => {
-            const n = execCounts[code as keyof typeof execCounts];
-            return (
-              <li key={code} className={n ? undefined : 'is-zero'}>
-                <StateGlyph state={n ? (code === 'setup-failure' ? 'Attention' : 'Critical') : 'Healthy'} size={10} />
-                {n ? (
-                  <FilterLink target={{ kind: 'sig', values: [code] }} filters={filters} onFilter={onFilter} label={t(`exec.execution.aria.${code}`, { n })}>
-                    {t(`exec.execution.${code}`, { n })}
-                  </FilterLink>
-                ) : (
-                  t(`exec.execution.${code}`, { n })
-                )}
-              </li>
-            );
-          })}
-          {signals.running > 0 && (
-            <li>
-              <RunningDot label={t('running.inProgress')} /> {t('exec.execution.running', { n: signals.running })}
-            </li>
-          )}
-        </ul>
-        <p className="exec__note">{t('exec.execution.note')}</p>
-      </>
-    ),
-    'xb-reporting': (
-      <>
-        <ul className="exec__list exec__list--explain">
-          {EXCLUSIONS.filter((b) => c.buckets[b].length).map((b) => (
-            <li key={b}>
-              <i className={`unit unit--${b} edrop__swatch`} aria-hidden="true" />
-              <span>
-                <strong className="num">{c.buckets[b].length}</strong> {t(coverageShort(b))} — {t(coverageExplain(b))}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p className="exec__note">{t('exec.reporting.note')}</p>
-      </>
-    ),
-  };
-  const more = (id: string) =>
-    open ? (
-      <div className="exec__more" id={id}>
-        {breakdown[id]}
-      </div>
-    ) : null;
+  // Coverage bar segments: individual stream blocks up to 24 streams; proportional segments beyond.
+  const barBuckets: CoverageBucket[] = ['counted', ...gaps];
+  const segments: { key: string; bucket: CoverageBucket; flex: number; title: string }[] =
+    c.total <= 24
+      ? barBuckets.flatMap((b) =>
+          c.buckets[b].map((s) => ({
+            key: s.key,
+            bucket: b,
+            flex: 1,
+            title: `${s.config.project} · ${s.config.name} ${s.config.environment}: ${t(coverageLabel(b))}`,
+          })),
+        )
+      : barBuckets
+          .filter((b) => c.buckets[b].length > 0)
+          .map((b) => ({
+            key: b,
+            bucket: b,
+            flex: c.buckets[b].length,
+            title: `${c.buckets[b].length} ${t(coverageLabel(b))}`,
+          }));
+
+  // Execution reliability detail parts (DI-01, DI-02, DI-04, DI-05)
+  const execParts = [
+    signals.interrupted > 0 ? t('exec.execution.short.interrupted', { n: signals.interrupted }) : null,
+    signals.setupFailures > 0 ? t('exec.execution.short.setup-failure', { n: signals.setupFailures }) : null,
+    signals.noCases > 0 ? t('exec.execution.short.no-cases', { n: signals.noCases }) : null,
+    signals.running > 0 ? t('exec.execution.runningAtSnapshot', { n: signals.running }) : null,
+    hasUnavailable ? t('exec.execution.unknownPartial', { n: unavailableCount }) : null,
+  ].filter(Boolean) as string[];
+  const overdueAuxParts = [
+    signals.running > 0 ? t('exec.execution.runningAtSnapshot', { n: signals.running }) : null,
+    hasUnavailable ? t('exec.execution.unknownPartial', { n: unavailableCount }) : null,
+  ].filter(Boolean) as string[];
+
+  const failedTarget: CrossFilter = { kind: 'sig', values: ['failed-cases'] };
+  const execTarget: CrossFilter = { kind: 'sig', values: [...EXECUTION_FILTERS] };
+  const attentionTarget: CrossFilter = { kind: 'pstatus', values: ['attention'] };
+  const gapsTarget: CrossFilter = { kind: 'pstatus', values: ['gaps'] };
 
   return (
-    <section className={`exec${open ? ' is-open' : ''}`} aria-label={t('exec.aria')}>
-      <div className="exec__col">
-        <h2 className="exec__label">{t('exec.health.label')}</h2>
-        <p className="exec__metric">
-          <span className="exec__n num">{formatInt(counts.byStatus.attention)}</span>
-          <span className="exec__unit">{t('exec.health.unit', { total: counts.total })}</span>
-        </p>
-        <p className="exec__interp">
-          {counts.byStatus.attention ? (
-            <FilterLink target={{ kind: 'pstatus', values: ['attention'] }} filters={filters} onFilter={onFilter} label={t('exec.health.interpAria', { n: counts.byStatus.attention })}>
-              {t('exec.health.interp', { n: counts.byStatus.attention })}
-            </FilterLink>
-          ) : (
-            t('exec.health.none')
+    <section className="evidence" aria-label={t('exec.aria')}>
+      <div className="coverage">
+        <div className="coverage-main">
+          <h2 className="label">{t('signal.reporting.title')}</h2>
+          <div className="coverage-value">
+            <strong className="num">
+              {c.counted} <small>{t('exec.ofTotal', { total: c.total })}</small>
+            </strong>
+            <div>
+              <b>{t('exec.reporting.countedTitle')}</b>
+              <span className="num">{t('exec.reporting.casesInRate', { n: agg.total })}</span>
+            </div>
+          </div>
+          {segments.length > 0 && (
+            <div className="coverage-bar" aria-hidden="true">
+              {segments.map((seg) => (
+                <span key={seg.key} className={`cov-seg cov-seg--${seg.bucket}`} style={{ flex: seg.flex }} title={seg.title} />
+              ))}
+            </div>
           )}
-        </p>
-        <div className="exec__context">
-          {(['gaps', 'ontrack'] as const)
-            .filter((st) => counts.byStatus[st] > 0)
-            .map((st) => (
-              <FilterLink key={st} className="xlink--chip" target={{ kind: 'pstatus', values: [st] }} filters={filters} onFilter={onFilter} label={t(`exec.health.${st}Aria`, { n: counts.byStatus[st] })}>
-                <i className={`pdot pdot--${st}`} aria-hidden="true" />
-                {t(`exec.health.${st}`, { n: counts.byStatus[st] })}
-              </FilterLink>
-            ))}
         </div>
-        <div className="ppips" aria-hidden="true">
-          {projects.map((p) => (
-            <span key={p.key} className={`ppip ppip--${p.status}`} title={`${p.project}: ${t(projectStatusLabel(p.status))}`} />
-          ))}
+        <div className="coverage-gaps">
+          <h3>
+            {notCounted > 0
+              ? t('exec.reporting.excludedHeading', { n: notCounted })
+              : c.total > 0
+                ? t('exec.reporting.allCounted')
+                : t('exec.reporting.noStreams')}
+          </h3>
+          {gaps.length > 0 && (
+            <ul className="gap-list" aria-label={t('exec.reporting.dropsAria')}>
+              {gaps.map((b) => {
+                const target: CrossFilter = { kind: 'coverage', values: [b] };
+                const active = isCrossFilterActive(filters, target);
+                const streamCountText = t('count.streams', { n: c.buckets[b].length });
+                return (
+                  <li key={b}>
+                    <button
+                      type="button"
+                      className={`gap-btn${active ? ' is-on' : ''}`}
+                      aria-pressed={active}
+                      aria-label={t('exec.reporting.showBucketAria', { streams: streamCountText, bucket: t(coverageLabel(b)) })}
+                      title={t(coverageExplain(b))}
+                      onClick={() => onFilter(target)}
+                    >
+                      <i className={`mark cov-seg--${b}`} aria-hidden="true" />
+                      <b className="num">{c.buckets[b].length}</b>
+                      <span>{t(coverageLabel(b))}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          <details className="disclosure">
+            <summary>
+              {notCounted > 0 ? t('exec.reporting.whyExcluded') : t('exec.reporting.howCounted')}
+              <Icon name="chevron" size={13} className="disclosure__icon" />
+            </summary>
+            <p>{t('exec.reporting.ruleExplain')}</p>
+          </details>
         </div>
-        {more('xb-health')}
       </div>
 
-      <div className="exec__col">
-        <h2 className="exec__label">{t('signal.quality.title')}</h2>
-        <p className="exec__metric">
-          <span className="exec__n num">{formatRate(agg.rate)}</span>
-          <span className="exec__unit">{t('exec.quality.rate')}</span>
-        </p>
-        {/* The pass rate never appears without its evidence coverage. */}
-        <p className="exec__coverage">{t('exec.quality.coverage', { counted: c.counted, total: c.total, cases: agg.total })}</p>
-        <p className="exec__interp">
-          {signals.failedCases ? (
-            <FilterLink target={{ kind: 'sig', values: ['failed-cases'] }} filters={filters} onFilter={onFilter} label={t('exec.quality.failedAria', { n: signals.failedCases })}>
-              {t('exec.quality.failed', { n: signals.failedCases })}
-            </FilterLink>
-          ) : (
-            t('exec.quality.noneFailed')
+      <div className="metrics">
+        {/* Column 1: Test quality */}
+        <article className="metric">
+          <h3 className="label">{t('signal.quality.title')}</h3>
+          <div className="metric-lead">
+            <strong className="num">{formatRate(agg.rate)}</strong>
+            <span>{t('exec.quality.rate')}</span>
+          </div>
+          <p className="metric-detail">
+            {c.total === 0 ? (
+              t('exec.noStreamsInScope')
+            ) : c.counted === 0 ? (
+              t('exec.quality.noCounted')
+            ) : agg.likeForLikePp === null ? (
+              t('exec.quality.noLikeForLike')
+            ) : (
+              <>
+                <b className={`num${agg.likeForLikePp < -0.05 ? ' negative' : agg.likeForLikePp > 0.05 ? ' positive' : ''}`}>
+                  {formatSignedPp(agg.likeForLikePp, 1)}
+                </b>{' '}
+                {t('exec.quality.likeForLikeAcross', { n: agg.pairedStreams })}
+              </>
+            )}
+          </p>
+          {signals.failedCases > 0 && (
+            <button
+              type="button"
+              className={`text-button metric-action${isCrossFilterActive(filters, failedTarget) ? ' is-on' : ''}`}
+              aria-pressed={isCrossFilterActive(filters, failedTarget)}
+              onClick={() => onFilter(failedTarget)}
+            >
+              {t('exec.quality.showFailed', { n: signals.failedCases })}
+            </button>
           )}
-        </p>
-        <p className="exec__context">
-          {agg.likeForLikePp !== null && (
+        </article>
+
+        {/* Column 2: Execution reliability — strict DI-01, DI-02, DI-04, DI-05 */}
+        <article className="metric">
+          <h3 className="label">{t('signal.execution.title')}</h3>
+          {c.total === 0 ? (
             <>
-              <span className={agg.likeForLikePp <= -0.25 ? 'tone-down' : agg.likeForLikePp >= 0.25 ? 'tone-up' : ''}>
-                {agg.likeForLikePp <= -0.25 ? '▼ ' : agg.likeForLikePp >= 0.25 ? '▲ ' : ''}
-                {formatSignedPp(agg.likeForLikePp, 1)}
-              </span>{' '}
-              {t('exec.quality.likeForLike', { n: agg.pairedStreams })}
+              <div className="metric-lead">
+                <strong className="num muted">—</strong>
+                <span>{t('exec.noStreamsInScope')}</span>
+              </div>
+              <p className="metric-detail">{t('exec.execution.emptyDetail')}</p>
+            </>
+          ) : signals.withLatestRun === 0 ? (
+            <>
+              <div className="metric-lead">
+                <strong className="num muted">—</strong>
+                <span>{hasUnavailable ? t('exec.execution.unknownUnavailable') : t('exec.execution.noCompletedRuns')}</span>
+              </div>
+              <p className="metric-detail">
+                {hasUnavailable ? t('exec.execution.unavailableNote') : t('exec.execution.noCompletedNote')}
+                {signals.running > 0 ? ` · ${t('exec.execution.runningAtSnapshot', { n: signals.running })}` : ''}
+              </p>
+            </>
+          ) : overdueOnlyExec ? (
+            <>
+              <div className="metric-lead">
+                <strong className="num muted">—</strong>
+                <span>{t('comparison.execNotCurrent')}</span>
+              </div>
+              <p className="metric-detail">
+                {executionProblems === 0
+                  ? [t('comparison.execOverdueLastKnown'), ...overdueAuxParts].join(' · ')
+                  : [t('exec.execution.overdueProblems', { x: executionProblems, y: staleWithLatestRun }), ...execParts].join(' · ')}
+              </p>
+              {executionProblems > 0 && (
+                <button
+                  type="button"
+                  className={`text-button metric-action${isCrossFilterActive(filters, execTarget) ? ' is-on' : ''}`}
+                  aria-pressed={isCrossFilterActive(filters, execTarget)}
+                  onClick={() => onFilter(execTarget)}
+                >
+                  {t('exec.execution.showProblems')}
+                </button>
+              )}
+            </>
+          ) : (
+            <>
+              <div className="metric-lead">
+                <strong className="num">{t('exec.xOfY', { x: executionProblems, y: signals.withLatestRun })}</strong>
+                <span>{t('exec.execution.latestProblems')}</span>
+              </div>
+              <p className="metric-detail">
+                {execParts.length > 0 ? execParts.join(' · ') : t('exec.execution.noneReported')}
+              </p>
+              {executionProblems > 0 && (
+                <button
+                  type="button"
+                  className={`text-button metric-action${isCrossFilterActive(filters, execTarget) ? ' is-on' : ''}`}
+                  aria-pressed={isCrossFilterActive(filters, execTarget)}
+                  onClick={() => onFilter(execTarget)}
+                >
+                  {t('exec.execution.showProblems')}
+                </button>
+              )}
             </>
           )}
-        </p>
-        {more('xb-quality')}
-      </div>
+        </article>
 
-      <div className="exec__col">
-        <h2 className="exec__label">{t('signal.execution.title')}</h2>
-        <p className="exec__metric">
-          <span className="exec__n num">{formatInt(execTotal)}</span>
-          <span className="exec__unit">{t('exec.execution.unit', { total: signals.withLatestRun })}</span>
-        </p>
-        <p className="exec__interp">
-          {execTotal ? (
-            <FilterLink target={{ kind: 'sig', values: EXECUTION_FILTERS }} filters={filters} onFilter={onFilter} label={t('exec.execution.interpAria', { n: execTotal })}>
-              {t('exec.execution.interp', { n: execTotal })}
-            </FilterLink>
+        {/* Column 3: Project health — strict DI-02 */}
+        <article className="metric">
+          <h3 className="label">{t('exec.health.label')}</h3>
+          {projects.length === 0 ? (
+            <>
+              <div className="metric-lead">
+                <strong className="num muted">—</strong>
+                <span>{t('exec.health.noProjectsInScope')}</span>
+              </div>
+              <p className="metric-detail">{t('exec.health.emptyDetail')}</p>
+            </>
           ) : (
-            t('exec.execution.none')
+            <>
+              <div className="metric-lead">
+                <strong className="num">{t('exec.xOfY', { x: counts.byStatus.attention, y: projects.length })}</strong>
+                <span>{t('exec.health.needAction')}</span>
+              </div>
+              <p className="metric-detail">
+                {t('exec.health.gapsAndOntrack', { gaps: counts.byStatus.gaps, ontrack: counts.byStatus.ontrack })}
+              </p>
+              {counts.byStatus.attention > 0 ? (
+                <button
+                  type="button"
+                  className={`text-button metric-action${isCrossFilterActive(filters, attentionTarget) ? ' is-on' : ''}`}
+                  aria-pressed={isCrossFilterActive(filters, attentionTarget)}
+                  onClick={() => onFilter(attentionTarget)}
+                >
+                  {t('exec.health.showInTable', { n: counts.byStatus.attention })}
+                </button>
+              ) : counts.byStatus.gaps > 0 ? (
+                <button
+                  type="button"
+                  className={`text-button metric-action${isCrossFilterActive(filters, gapsTarget) ? ' is-on' : ''}`}
+                  aria-pressed={isCrossFilterActive(filters, gapsTarget)}
+                  onClick={() => onFilter(gapsTarget)}
+                >
+                  {t('exec.health.showGapsInTable', { n: counts.byStatus.gaps })}
+                </button>
+              ) : null}
+            </>
           )}
-        </p>
-        <p className="exec__context">
-          {execItems.map((code) => t(`exec.execution.short.${code}`, { n: execCounts[code as keyof typeof execCounts] })).join(' · ')}
-          {signals.running > 0 && (
-            <span className="exec__running">
-              {execItems.length ? ' · ' : ''}
-              <RunningDot label={t('running.inProgress')} /> {t('exec.execution.runningShort', { n: signals.running })}
-            </span>
-          )}
-        </p>
-        {more('xb-exec')}
-      </div>
-
-      <div className="exec__col">
-        <h2 className="exec__label">{t('signal.reporting.title')}</h2>
-        <p className="exec__metric">
-          <span className="exec__n num">
-            {c.counted}/{c.total}
-          </span>
-          <span className="exec__unit">{t('exec.reporting.unit')}</span>
-        </p>
-        <p className="exec__interp">
-          {notCounted ? (
-            <FilterLink target={{ kind: 'coverage', values: [...EXCLUSIONS] }} filters={filters} onFilter={onFilter} label={t('exec.reporting.interpAria', { n: notCounted })}>
-              {t('exec.reporting.interp', { n: notCounted })}
-            </FilterLink>
-          ) : (
-            t('exec.reporting.all')
-          )}
-        </p>
-        <div className={`units${blocks.length > 48 ? ' units--dense' : ''}`} aria-hidden="true">
-          {blocks.map(({ s, b }) => (
-            <span key={s.key} className={`unit unit--${b}`} title={`${s.config.project} · ${s.config.name} ${s.config.environment}: ${t(coverageLabel(b))}`} />
-          ))}
-        </div>
-        <div className="exec__context exec__drops" role="group" aria-label={t('exec.reporting.dropsAria')}>
-          {EXCLUSIONS.filter((b) => c.buckets[b].length).map((b) => (
-            <FilterLink
-              key={b}
-              className="xlink--chip"
-              target={{ kind: 'coverage', values: [b] }}
-              filters={filters}
-              onFilter={onFilter}
-              label={`${t(coverageExplain(b))}: ${c.buckets[b].map((s) => `${s.config.project} ${s.config.name} ${s.config.environment}`).join(sep())}`}
-            >
-              <i className={`unit unit--${b} edrop__swatch`} aria-hidden="true" />
-              <span className="num">{c.buckets[b].length}</span> {t(coverageShort(b))}
-            </FilterLink>
-          ))}
-        </div>
-        {more('xb-reporting')}
-      </div>
-
-      <div className="exec__foot">
-        <button
-          type="button"
-          className="link-btn exec__toggle"
-          aria-expanded={open}
-          aria-controls={open ? 'xb-health xb-quality xb-exec xb-reporting' : undefined}
-          onClick={() => setOpen((o) => !o)}
-        >
-          <Icon name="chevron" size={13} className={open ? undefined : 'rot-90'} />
-          {open ? t('exec.hideBreakdown') : t('exec.showBreakdown')}
-        </button>
+        </article>
       </div>
     </section>
   );
 }
 
-// ------------------------------------------------------------------ management attention: decision rows
+// ------------------------------------------------------------------ management attention (Refined First Follow-up)
 
-/** Items shown per group before "Show all": keeps the list scannable at 50 projects. */
-const GROUP_CAP: Record<'attention' | 'gaps', number> = { attention: 8, gaps: 3 };
+function evidenceLinkLabel(ev: ReturnType<typeof evidenceFor>): string {
+  if (ev.runId === null) return t(ev.buttonLabel);
+  if (ev.historical || ev.partial) return t(ev.buttonLabel);
+  return t('link.openRunShort', { id: ev.runId });
+}
 
-function RiskCell({ i }: { i: StreamIssue }) {
+/** Keeps each ` · `-delimited metric segment (e.g. `−20.0 pp`) indivisible so unit tokens never orphan on wrap. */
+function ImpactSegments({ text }: { text: string }) {
+  const parts = text.split(' · ');
   return (
-    <div className="mrisk">
-      <SignalTag signal={i.signal} />
-      <span className="mrisk__text">
-        <span className="mrisk__title">
-          <StateGlyph state={i.severity} size={10} />
-          {t(i.title)}
-        </span>
-        <span className="mrisk__stream">
-          {i.stream.config.name} <span className="env">{i.stream.config.environment}</span>
-        </span>
-      </span>
-    </div>
+    <>
+      {parts.map((part, idx) => (
+        <Fragment key={idx}>
+          {idx > 0 && ' · '}
+          <span className="impact-seg">{part}</span>
+        </Fragment>
+      ))}
+    </>
   );
 }
 
-/** "+2 more issues" with the signals they belong to, so no quality or reporting warning is silently hidden. */
-function MoreIssues({ others, onOpen }: { others: StreamIssue[]; onOpen: () => void }) {
-  if (!others.length) return <span className="mmore mmore--none" aria-hidden="true" />;
-  const kinds = [...new Set(others.map((i) => i.signal))];
-  return (
-    <button
-      type="button"
-      className="mmore"
-      onClick={onOpen}
-      aria-label={t('mgmt.moreAria', { n: others.length, kinds: kinds.map((k) => t(`signal.${k}.tag`)).join(sep()) })}
-      title={kinds.map((k) => t(`signal.${k}.tag`)).join(sep())}
-    >
-      {t('mgmt.more', { n: others.length })}
-      <span className="mmore__kinds" aria-hidden="true">
-        {kinds.map((k) => (
-          <i key={k} className={`kdot kdot--${k}`} />
-        ))}
-      </span>
-    </button>
-  );
-}
-
-function DecisionRow({
+function NextRow({
   p,
   rank,
   snapshot,
@@ -400,198 +386,312 @@ function DecisionRow({
   inTable: boolean;
   onOpen: (project: string) => void;
 }) {
-  const primary = p.primary;
-  const others = p.issues.filter((i) => i !== primary);
-  const ev = evidenceFor(primary?.stream ?? p.lead, snapshot);
-  const open = () => onOpen(p.project);
-  const onRowClick = (e: MouseEvent) => {
-    if ((e.target as Element).closest('a,button')) return;
-    open();
-  };
+  const s = p.primary?.stream ?? p.lead;
+  const st = displayState(s);
+  const ev = evidenceFor(s, snapshot);
+  const impactText = p.primary ? t(p.primary.impact) || t(p.primary.title) : '';
+
   return (
-    <tr className={`mrow mrow--${p.status}${selected ? ' is-selected' : ''}`} onClick={onRowClick}>
-      <td className="mrow__rank">
-        <span className={`rank${rank === 1 ? ' rank--lead' : ''}`}>
-          <span className="visually-hidden">{t('mgmt.rank')} </span>
-          {rank}
-        </span>
-      </td>
-      <th scope="row" className="mrow__who">
-        <button type="button" id={`mrow-${p.key}`} className="mrow__project" onClick={open} aria-haspopup="dialog" aria-expanded={selected} title={t('mgmt.openAria', { project: p.project })}>
-          {p.project}
+    <article className={`next-row${selected ? ' is-selected' : ''}`}>
+      <span className="next-rank num" aria-label={t('mgmt.priorityRankAria', { rank })}>
+        {rank}
+      </span>
+      <div className="next-body">
+        <div className="next-title-row">
+          <StateGlyph state={st} size={10} />
+          <h4 className="next-title">{p.project}</h4>
+          <span className="next-team">{t('team.name', { team: p.team })}</span>
+        </div>
+        <div className="next-action">{p.action ? t(shortAction(p.action)) : t('action.none')}</div>
+        <p className="next-impact">
+          <span>
+            {s.config.name} <span className="env">{s.config.environment}</span>
+          </span>
+          {impactText && (
+            <span className="num">
+              {' · '}
+              <ImpactSegments text={impactText} />
+            </span>
+          )}
+          {!inTable && <span className="outside-tag"> · {t('mgmt.outsideTable')}</span>}
+        </p>
+      </div>
+      <div className="next-links">
+        <button
+          type="button"
+          id={`mrow-${p.key}`}
+          className="text-button next-details-btn"
+          aria-haspopup="dialog"
+          aria-expanded={selected}
+          onClick={() => onOpen(p.project)}
+        >
+          {t('mgmt.projectDetails')}
         </button>
-        <span className="mrow__team">
-          {t('team.name', { team: p.team })}
-          {!inTable && <span className="tag tag--quiet">{t('mgmt.notInTable')}</span>}
-        </span>
-      </th>
-      <td className="mrow__risk">{primary ? <RiskCell i={primary} /> : '—'}</td>
-      <td className="mrow__impact num">{primary ? t(primary.impact) : '—'}</td>
-      <td className="mrow__action">{p.action ? t(shortAction(p.action)) : t('action.none')}</td>
-      <td className="mrow__end">
-        <MoreIssues others={others} onOpen={open} />
-        <ExternalLink className="icon-link" href={ev.href} title={`${t(ev.linkLabel)} · ${t(ev.caption)}`}>
-          <span className="visually-hidden">{t(ev.linkLabel)}</span>
-        </ExternalLink>
-        <Icon name="chevron" size={14} className="mrow__chev" />
-      </td>
-    </tr>
+        {ev.runId !== null && (
+          <ExternalLink className="run-link" href={ev.href} title={t(ev.caption)}>
+            {t(ev.linkLabel)}
+          </ExternalLink>
+        )}
+      </div>
+    </article>
   );
 }
 
 export function ManagementAttention({
   projects,
+  totalInPortfolio,
   snapshot,
-  scopeLabel,
-  tableFiltered,
   inTable,
   selected,
   onOpen,
+  onClearScope,
 }: {
   projects: ProjectSummary[];
+  totalInPortfolio: number;
   snapshot: PortfolioSnapshot;
-  scopeLabel: string;
-  tableFiltered: boolean;
   inTable: Set<string>;
   selected: string;
   onOpen: (project: string) => void;
+  onClearScope: () => void;
 }) {
-  const [expanded, setExpanded] = useState<Record<string, boolean>>({});
-  const groups = (['attention', 'gaps'] as const).map((status) => ({ status, items: projects.filter((p) => p.status === status) }));
-  const nAction = groups[0].items.length;
-  const nFollow = groups[1].items.length;
+  const [showAllNext, setShowAllNext] = useState(false);
+  const [showAllGaps, setShowAllGaps] = useState(false);
+
+  const action = projects.filter((p) => p.status === 'attention');
+  const followUp = projects.filter((p) => p.status === 'gaps');
+  const lead = action[0] ?? followUp[0] ?? null;
+  const remainder = lead ? (lead.status === 'attention' ? action.slice(1) : followUp.slice(1)) : [];
+  const leadStream = lead ? lead.primary?.stream ?? lead.lead : null;
+  const leadSeverity = leadStream ? displayState(leadStream) : null;
+  const leadSignal: Signal = lead?.primary?.signal ?? 'reporting';
+  const remainingIssues = lead ? lead.issues.filter((i) => i !== lead.primary) : [];
+  const leadEv = leadStream ? evidenceFor(leadStream, snapshot) : null;
+
+  let subtitle: string;
+  if (projects.length === 0) {
+    subtitle = t('mgmt.scopeEmptySub');
+  } else if (action.length === 0 && followUp.length === 0) {
+    subtitle = t('mgmt.countOnTrack', { total: projects.length });
+  } else if (followUp.length > 0) {
+    subtitle = t('mgmt.countActionAndFollowUp', { action: action.length, followUp: followUp.length });
+  } else {
+    subtitle = t('mgmt.countActionOnly', { action: action.length });
+  }
+
   return (
-    <section className="mgmt" aria-labelledby="mgmt-title">
-      <div className="mgmt__head">
-        <h2 id="mgmt-title">{t('mgmt.title')}</h2>
-        <p>
-          {t('mgmt.summaryShort', { action: nAction, followUp: nFollow, total: projects.length, scope: scopeLabel })}
-          {tableFiltered && <strong> {t('mgmt.filtersNote')}</strong>}
-        </p>
+    <section className="attention" aria-labelledby="attention-title">
+      <div className="section-heading">
+        <div>
+          <h2 id="attention-title">{t('mgmt.title')}</h2>
+          <p>{subtitle}</p>
+        </div>
+        {lead && (
+          <details className="disclosure rank-rule">
+            <summary>
+              {t('mgmt.whyOrder')}
+              <Icon name="chevron" size={13} className="disclosure__icon" />
+            </summary>
+            <p>{t('mgmt.whyOrderBody')}</p>
+          </details>
+        )}
       </div>
-      {nAction + nFollow === 0 ? (
-        <p className="mgmt__empty">{t('mgmt.empty')}</p>
+
+      {lead && leadStream && leadSeverity && leadEv ? (
+        <>
+          <div className={`attention-grid${remainder.length === 0 ? ' solo' : ''}`}>
+            {/* Refined First Follow-up: 5 scannable layers, never one long generated sentence as dominant headline */}
+            <article className={`lead lead--${leadSeverity.toLowerCase()}${selected === lead.project ? ' is-selected' : ''}`}>
+              <div className="lead-header">
+                <span className="label">
+                  {lead.status === 'attention' ? t('mgmt.firstFollowUp') : t('mgmt.firstReporting')}
+                </span>
+                <span className={`severity-pill severity-pill--${leadSeverity.toLowerCase()}`}>
+                  <StateGlyph state={leadSeverity} size={10} />
+                  {t(stateLabel(leadSeverity))}
+                </span>
+                <SignalTag signal={leadSignal} />
+              </div>
+
+              <div className="lead-identity">
+                <h3>{lead.project}</h3>
+                <span className="lead-team">{t('team.name', { team: lead.team })}</span>
+              </div>
+
+              <div className="lead-rec">
+                <p className="lead-action">{lead.action ? t(shortAction(lead.action)) : t('action.none')}</p>
+              </div>
+
+              <div className="lead-impact">
+                <span className="lead-stream">
+                  {leadStream.config.name} <span className="env">{leadStream.config.environment}</span>
+                </span>
+                {lead.primary && (
+                  <>
+                    <span className="lead-sep" aria-hidden="true">·</span>
+                    <b className={`lead-impact-val num lead-impact-val--${leadSeverity.toLowerCase()}`}>
+                      <ImpactSegments text={t(lead.primary.impact)} />
+                    </b>
+                  </>
+                )}
+                {!inTable.has(lead.project) && (
+                  <span className="outside-tag">{t('mgmt.outsideTable')}</span>
+                )}
+              </div>
+
+              <div className="lead-links">
+                <button
+                  type="button"
+                  id={`mrow-${lead.key}`}
+                  className="btn btn--primary btn--sm"
+                  aria-haspopup="dialog"
+                  aria-expanded={selected === lead.project}
+                  onClick={() => onOpen(lead.project)}
+                >
+                  {t('mgmt.projectDetails')}
+                </button>
+                <ExternalLink className="run-link" href={leadEv.href} title={t(leadEv.caption)}>
+                  {evidenceLinkLabel(leadEv)}
+                </ExternalLink>
+                {remainingIssues.length > 0 && (
+                  <button
+                    type="button"
+                    className="text-button secondary"
+                    onClick={() => onOpen(lead.project)}
+                  >
+                    {t('mgmt.otherIssues', { n: remainingIssues.length })}
+                  </button>
+                )}
+              </div>
+            </article>
+
+            {remainder.length > 0 && (
+              <div className="next">
+                <h3 className="label">{t('mgmt.nextInPriority')}</h3>
+                {(showAllNext ? remainder : remainder.slice(0, 2)).map((p, i) => (
+                  <NextRow
+                    key={p.key}
+                    p={p}
+                    rank={i + 2}
+                    snapshot={snapshot}
+                    selected={selected === p.project}
+                    inTable={inTable.has(p.project)}
+                    onOpen={onOpen}
+                  />
+                ))}
+                {remainder.length > 2 && (
+                  <button
+                    type="button"
+                    className="text-button next-more"
+                    onClick={() => setShowAllNext((v) => !v)}
+                  >
+                    {showAllNext
+                      ? t('mgmt.showFewerProjects')
+                      : t('mgmt.showMoreProjects', { n: remainder.length - 2 })}
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+
+          {action.length > 0 && followUp.length > 0 && (
+            <div className="next queue-followup">
+              <div className="queue-followup__head">
+                <h3>{t('pstatus.gaps.label')}</h3>
+                <span className="table-meta">{t('mgmt.group.gaps')}</span>
+              </div>
+              {(showAllGaps ? followUp : followUp.slice(0, 3)).map((p, i) => (
+                <NextRow
+                  key={p.key}
+                  p={p}
+                  rank={action.length + i + 1}
+                  snapshot={snapshot}
+                  selected={selected === p.project}
+                  inTable={inTable.has(p.project)}
+                  onOpen={onOpen}
+                />
+              ))}
+              {followUp.length > 3 && (
+                <button
+                  type="button"
+                  className="text-button next-more"
+                  onClick={() => setShowAllGaps((v) => !v)}
+                >
+                  {showAllGaps ? t('mgmt.showFewerProjects') : t('mgmt.showAllFollowUps', { n: followUp.length })}
+                </button>
+              )}
+            </div>
+          )}
+        </>
       ) : (
-        <div className="mtable-wrap">
-          <table className="mtable">
-            <caption className="visually-hidden">{t('mgmt.caption')}</caption>
-            <colgroup>
-              <col className="mc-rank" />
-              <col className="mc-who" />
-              <col className="mc-risk" />
-              <col className="mc-impact" />
-              <col className="mc-action" />
-              <col className="mc-end" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th scope="col">
-                  <span className="visually-hidden">{t('mgmt.rank')}</span>
-                </th>
-                <th scope="col">{t('mgmt.col.who')}</th>
-                <th scope="col">{t('mgmt.col.risk')}</th>
-                <th scope="col">{t('mgmt.col.impact')}</th>
-                <th scope="col">{t('mgmt.col.action')}</th>
-                <th scope="col">
-                  <span className="visually-hidden">{t('mgmt.col.more')}</span>
-                </th>
-              </tr>
-            </thead>
-            {groups
-              .filter((g) => g.items.length)
-              .map((g) => {
-                const all = expanded[g.status] ?? false;
-                const shown = all ? g.items : g.items.slice(0, GROUP_CAP[g.status]);
-                // One priority order across both groups (P6): follow-up ranks continue after every action item.
-                const start = g.status === 'gaps' ? nAction : 0;
-                return (
-                  <tbody key={g.status} className={`mgroup mgroup--${g.status}`}>
-                    <tr className="mgroup__row">
-                      <th colSpan={6} scope="rowgroup">
-                        <span className="mgroup__title">
-                          <i className={`pdot pdot--${g.status}`} aria-hidden="true" />
-                          {t(projectStatusLabel(g.status))} <span className="num">{g.items.length}</span>
-                          <span className="mgroup__hint">{t(`mgmt.group.${g.status}`)}</span>
-                        </span>
-                      </th>
-                    </tr>
-                    {shown.map((p, i) => (
-                      <DecisionRow key={p.key} p={p} rank={start + i + 1} snapshot={snapshot} selected={selected === p.project} inTable={inTable.has(p.key)} onOpen={onOpen} />
-                    ))}
-                    {g.items.length > shown.length && (
-                      <tr className="mgroup__more">
-                        <td colSpan={6}>
-                          <button type="button" className="link-btn" onClick={() => setExpanded((e) => ({ ...e, [g.status]: true }))}>
-                            {t('mgmt.showAllRemaining', { n: g.items.length - shown.length, total: g.items.length })}
-                          </button>
-                        </td>
-                      </tr>
-                    )}
-                  </tbody>
-                );
-              })}
-          </table>
+        <div className="no-action">
+          <p>{projects.length > 0 ? t('mgmt.empty') : t('mgmt.scopeEmptyBody')}</p>
+          {projects.length === 0 && totalInPortfolio > 0 && (
+            <button type="button" className="btn btn--sm" onClick={onClearScope}>
+              {t('scope.clear')}
+            </button>
+          )}
         </div>
       )}
     </section>
   );
 }
 
-// ------------------------------------------------------------------ project portfolio table
+// ------------------------------------------------------------------ project portfolio comparison table (Direction D)
 
-function QualityCell({ p }: { p: ProjectSummary }) {
-  if (p.quality === 'none') return <span className="pq pq--none">{t('pq.none')}</span>;
-  const failed = p.bySignal.quality.filter((i) => i.code === 'failed-cases').length;
-  const declined = p.bySignal.quality.filter((i) => i.code === 'declined').length;
-  if (p.quality === 'all-passed')
-    return declined ? (
-      <span className="pq pq--failing pq--attention">
-        <StateGlyph state="Attention" size={10} /> {t('pq.declined')}
-      </span>
-    ) : (
-      <span className="pq pq--passing">
-        <StateGlyph state="Healthy" size={10} /> {t('pq.allPassed')}
-      </span>
-    );
-  return (
-    <span className={`pq pq--failing pq--${(p.qualitySeverity ?? 'Attention').toLowerCase()}`}>
-      <StateGlyph state={p.qualitySeverity ?? 'Attention'} size={10} /> {t('pq.failed', { n: failed })}
-    </span>
-  );
-}
+function ProjectExecutionCell({ p }: { p: ProjectSummary }) {
+  const unavailableCount = p.streams.filter((s) => s.availability === 'unavailable').length;
+  const currentOkWithRun = p.streams.some((s) => s.availability === 'ok' && s.latest && s.freshness.state !== 'stale');
+  const overdueOkWithRun = p.streams.some((s) => s.availability === 'ok' && s.latest && s.freshness.state === 'stale');
 
-function ExecutionCell({ p }: { p: ProjectSummary }) {
-  const withRun = p.streams.filter((s) => s.availability === 'ok' && s.latest).length;
-  if (!withRun) return <span className="pe pe--none">{t('pe.none')}</span>;
-  if (!p.executionIssues) return <span className="pe pe--ok">{t('pe.ok')}</span>;
-  const codes = new Map<string, number>();
-  p.bySignal.execution.forEach((i) => codes.set(i.code, (codes.get(i.code) ?? 0) + 1));
-  return (
-    <span className="pe pe--issue">
-      {[...codes.entries()].map(([code, n]) => (
-        <span key={code} className="pe__item">
-          <StateGlyph state={p.bySignal.execution.find((i) => i.code === code)!.severity} size={10} />
-          {t(`pe.code.${code}`, { n })}
-        </span>
-      ))}
-    </span>
-  );
-}
+  let main: ReactNode;
+  let sub: ReactNode = null;
 
-function ConfidenceCell({ p }: { p: ProjectSummary }) {
-  return (
-    <span className="pc">
-      <span className="pc__top">{t('pc.current', { current: p.current, total: p.total })}</span>
-      <span className="pc__pips" aria-hidden="true">
-        {p.ranked.map((s) => {
-          const b = coverageOf(s);
-          return <i key={s.key} className={`unit unit--${b}`} title={`${s.config.name} ${s.config.environment}: ${t(coverageLabel(b))}`} />;
+  if (p.executionIssues > 0) {
+    const codes = new Map<string, number>();
+    p.bySignal.execution.forEach((i) => codes.set(i.code, (codes.get(i.code) ?? 0) + 1));
+    main = (
+      <div className="exec-issues-list">
+        {[...codes.entries()].map(([code, n]) => {
+          const severity = p.bySignal.execution.find((i) => i.code === code)!.severity;
+          return (
+            <span key={code} className={`exec-issue-item tone-${severity.toLowerCase()}`}>
+              <StateGlyph state={severity} size={9} />
+              {t(`pe.code.${code}`, { n })}
+            </span>
+          );
         })}
-      </span>
-      {p.current < p.total && (
-        <span className="pc__gaps">{gapCodes(p).map((g) => t('pc.gap', { n: g.n, label: nested(coverageShort(g.bucket)) })).join(sep())}</span>
+      </div>
+    );
+    if (unavailableCount > 0) {
+      sub = <div className="table-meta">{t('comparison.execUnknownPartial', { n: unavailableCount })}</div>;
+    }
+  } else if (unavailableCount > 0 && !currentOkWithRun && !overdueOkWithRun) {
+    // DI-01: all runs unavailable -> Unknown
+    main = <span className="muted is-italic">{t('pe.unknown')}</span>;
+  } else if (currentOkWithRun) {
+    main = <span>{t('pe.ok')}</span>;
+    if (unavailableCount > 0) {
+      sub = <div className="table-meta">{t('comparison.execUnknownPartial', { n: unavailableCount })}</div>;
+    }
+  } else if (overdueOkWithRun) {
+    // DI-04: all assessed runs are overdue
+    main = <span className="muted">{t('comparison.execNotCurrent')}</span>;
+    sub = <div className="table-meta">{t('comparison.execOverdueLastKnown')}</div>;
+  } else {
+    main = <span className="muted">{t('pe.none')}</span>;
+  }
+
+  return (
+    <div>
+      <div>{main}</div>
+      {sub}
+      {p.running > 0 && (
+        <div className="table-meta table-running">
+          <RunningDot label={t('running.inProgress')} />
+          <span>{t('exec.execution.runningAtSnapshot', { n: p.running })}</span>
+        </div>
       )}
-    </span>
+    </div>
   );
 }
 
@@ -603,6 +703,8 @@ export function ProjectTable({
   selected,
   onToggle,
   onOpen,
+  onClearTable,
+  onClearScope,
 }: {
   projects: ProjectSummary[];
   snapshot: PortfolioSnapshot;
@@ -611,180 +713,162 @@ export function ProjectTable({
   selected: string;
   onToggle: (project: string) => void;
   onOpen: (project: string) => void;
+  onClearTable?: () => void;
+  onClearScope?: () => void;
 }) {
   if (!projects.length) {
     return (
       <div className="matrix-empty">
-        <p>{t('ptable.empty')}</p>
+        <p>{t('comparison.empty')}</p>
+        {onClearTable ? (
+          <button type="button" className="btn btn--sm" onClick={onClearTable}>
+            {t('comparison.clearTable')}
+          </button>
+        ) : onClearScope ? (
+          <button type="button" className="btn btn--sm" onClick={onClearScope}>
+            {t('scope.clear')}
+          </button>
+        ) : null}
       </div>
     );
   }
-  const onKey = (e: KeyboardEvent, project: string) => {
-    if (e.target !== e.currentTarget) return;
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      onOpen(project);
-    }
-  };
+
   return (
-    <div className="matrix-wrap table-scroll-x">
-      <table className="ptable">
+    <div className="table-wrap" tabIndex={0} role="region" aria-label={t('ptable.caption')}>
+      <table className="dtable">
         <caption className="visually-hidden">{t('ptable.caption')}</caption>
-        <colgroup>
-          <col className="pc-project" />
-          <col className="pc-status" />
-          <col className="pc-quality" />
-          <col className="pc-exec" />
-          <col className="pc-conf" />
-          <col className="pc-rate" />
-          <col className="pc-change" />
-          <col className="pc-streams" />
-          <col className="pc-open" />
-        </colgroup>
         <thead>
           <tr>
-            <th scope="col">{t('ptable.col.project')}</th>
-            <th scope="col">{t('ptable.col.status')}</th>
+            <th scope="col">{t('comparison.col.projectTeam')}</th>
             <th scope="col" title={t('signal.quality.desc')}>
               {t('signal.quality.title')}
             </th>
             <th scope="col" title={t('signal.execution.desc')}>
-              {t('signal.execution.short')}
+              {t('signal.execution.title')}
             </th>
             <th scope="col" title={t('signal.reporting.desc')}>
               {t('signal.reporting.title')}
             </th>
-            <th scope="col" className="ta-r" title={t('ptable.col.rateTitle')}>
-              {t('col.passRate')}
+            <th scope="col" title={t('ptable.col.changeTitle')}>
+              {t('comparison.col.likeForLike')}
             </th>
-            <th scope="col" className="ta-r" title={t('ptable.col.changeTitle')}>
-              {t('col.change')}
-            </th>
-            <th scope="col">{t('ptable.col.streams')}</th>
-            <th scope="col">
-              <span className="visually-hidden">{t('ptable.col.open')}</span>
-            </th>
+            <th scope="col">{t('comparison.col.evidence')}</th>
           </tr>
         </thead>
         <tbody>
           {projects.map((p) => {
             const isOpen = expanded.has(p.project);
+            const failed = p.bySignal.quality.filter((i) => i.code === 'failed-cases').length;
+            const declined = p.bySignal.quality.filter((i) => i.code === 'declined').length;
+            const qualityNote =
+              p.quality === 'none'
+                ? t('pq.none')
+                : failed > 0
+                  ? t('exec.quality.failed', { n: failed })
+                  : declined > 0
+                    ? t('pq.declined')
+                    : t('pq.allPassed');
+            const reportingText =
+              gapCodes(p)
+                .map((g) => t('pc.gap', { n: g.n, label: nested(coverageShort(g.bucket)) }))
+                .join(' · ') || t('comparison.allStreamsCounted');
+
             return (
               <Fragment key={p.key}>
                 <tr
                   id={`project-${p.key}`}
-                  className={`prow prow--${p.status}${isOpen ? ' is-open' : ''}${selected === p.project ? ' is-selected' : ''}`}
-                  tabIndex={0}
-                  aria-haspopup="dialog"
-                  onClick={(e) => !(e.target as Element).closest('a,button') && onOpen(p.project)}
-                  onKeyDown={(e) => onKey(e, p.project)}
-                  aria-label={t('ptable.rowAriaPanel', { project: p.project, team: p.team, status: nested(projectStatusLabel(p.status)) })}
+                  className={`drow drow--project drow--p-${p.status}${isOpen ? ' is-open' : ''}${selected === p.project ? ' is-selected' : ''}`}
+                  onClick={(e) => {
+                    if ((e.target as Element).closest('a,button')) return;
+                    onOpen(p.project);
+                  }}
                 >
-                  <td>
-                    <div className="prow__name">
+                  <th scope="row">
+                    <div className="project-name-row">
+                      <span className="project-name">{p.project}</span>
+                      <span className="table-meta">{t('team.name', { team: p.team })}</span>
+                    </div>
+                    <div className="project-sub-row">
+                      <span className={`status-inline status-inline--${p.status}`}>
+                        {t(projectStatusLabel(p.status))}
+                      </span>
+                      <span className="table-meta" aria-hidden="true">·</span>
                       <button
                         type="button"
-                        className="prow__toggle"
+                        className="open-streams"
                         aria-expanded={isOpen}
-                        aria-label={t(isOpen ? 'ptable.collapse' : 'ptable.expand', { project: p.project })}
                         onClick={() => onToggle(p.project)}
                       >
-                        <Icon name="chevron" size={14} className={isOpen ? undefined : 'rot-90'} />
+                        {isOpen
+                          ? t('comparison.collapseStreams', { n: p.total })
+                          : t('comparison.expandStreams', { n: p.total })}
+                        <Icon name="chevron" size={12} className={isOpen ? 'flip' : undefined} />
                       </button>
-                      <span>
-                        <span className="prow__project">{p.project}</span>
-                        <span className="prow__team">{t('team.name', { team: p.team })}</span>
+                      <span
+                        className="prow__glyphs"
+                        role="img"
+                        aria-label={p.ranked.map((s) => `${s.config.name}: ${t(stateLabel(displayState(s)))}`).join(sep())}
+                      >
+                        {p.ranked.map((s) => (
+                          <StateGlyph key={s.key} state={displayState(s)} size={9} />
+                        ))}
                       </span>
+                    </div>
+                  </th>
+                  <td>
+                    <div className="table-meta num">
+                      {p.current > 0
+                        ? t('comparison.countedCases', { current: p.current, total: p.total, cases: p.cases })
+                        : t('comparison.countedNone', { total: p.total })}
+                    </div>
+                    <div className="table-quality-main">
+                      <strong className={`num table-main${p.passRate === null ? ' muted' : ''}`}>{formatRate(p.passRate)}</strong>
+                      <span className={`table-meta${failed > 0 ? ' negative' : ''}`}>{qualityNote}</span>
                     </div>
                   </td>
                   <td>
-                    <StatusBadge status={p.status} severity={p.status === 'attention' ? displayState(p.lead) : null} />
+                    <ProjectExecutionCell p={p} />
                   </td>
                   <td>
-                    <QualityCell p={p} />
+                    <div className={p.current < p.total ? 'table-main' : ''}>{reportingText}</div>
+                    <div className="pc__pips" aria-hidden="true">
+                      {p.ranked.map((s) => {
+                        const b = coverageOf(s);
+                        return (
+                          <i
+                            key={s.key}
+                            className={`cov-pip cov-seg--${b}`}
+                            title={`${s.config.name} ${s.config.environment}: ${t(coverageLabel(b))}`}
+                          />
+                        );
+                      })}
+                    </div>
                   </td>
-                  <td>
-                    <ExecutionCell p={p} />
-                  </td>
-                  <td>
-                    <ConfidenceCell p={p} />
-                  </td>
-                  <td className="ta-r">
-                    <span className="rate-cell">
-                      <span className={`rate num${p.passRate === null ? ' rate--muted' : ''}`}>{formatRate(p.passRate)}</span>
-                      <span className="rate-cell__note">
-                        {p.current ? t('ptable.rateNote', { current: p.current, total: p.total, cases: p.cases }) : t('ptable.rateNone')}
-                      </span>
-                    </span>
-                  </td>
-                  <td className="ta-r">
+                  <td className={`table-change num${p.changePp !== null && p.changePp < -0.05 ? ' negative' : p.changePp !== null && p.changePp > 0.05 ? ' positive' : ''}`}>
                     {p.changePp === null ? (
-                      <span className="delta delta--none">—</span>
+                      <span className="muted">—</span>
                     ) : (
-                      <span className="rate-cell">
-                        <span className={`delta delta--${p.changePp <= -2 ? 'down-strong' : p.changePp <= -0.25 ? 'down' : p.changePp >= 0.25 ? 'up' : 'flat'}`}>
-                          {formatSignedPp(p.changePp, 1)}
-                        </span>
-                        {p.downStreams > 0 && <span className="rate-cell__note">{t('ptable.down', { n: p.downStreams })}</span>}
-                      </span>
+                      <>
+                        <div>{formatSignedPp(p.changePp, 1)}</div>
+                        {p.downStreams > 0 && <div className="table-meta">{t('ptable.down', { n: p.downStreams })}</div>}
+                      </>
                     )}
                   </td>
-                  <td>
-                    <span className="prow__glyphs" role="img" aria-label={p.ranked.map((s) => `${s.config.name}: ${t(stateLabel(displayState(s)))}`).join(sep())}>
-                      {p.ranked.map((s) => (
-                        <StateGlyph key={s.key} state={displayState(s)} size={11} />
-                      ))}
-                    </span>
-                  </td>
-                  <td className="ta-r">
-                    <Icon name="chevron" size={14} className="prow__chev" />
+                  <td className="evidence-cell">
+                    <button
+                      type="button"
+                      className="text-button project-details-btn"
+                      aria-haspopup="dialog"
+                      aria-expanded={selected === p.project}
+                      onClick={() => onOpen(p.project)}
+                    >
+                      {t('mgmt.projectDetails')}
+                    </button>
                   </td>
                 </tr>
                 {isOpen &&
                   p.ranked.map((s) => (
-                    <tr
-                      key={s.key}
-                      className={`psub psub--${displayState(s).toLowerCase()}`}
-                      tabIndex={0}
-                      onClick={() => navigate(streamHref(s.config.project, s.config.id))}
-                      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), navigate(streamHref(s.config.project, s.config.id)))}
-                      aria-label={t('ptable.subAria', { stream: `${s.config.name} ${s.config.environment}`, state: nested(stateLabel(displayState(s))) })}
-                    >
-                      <td className="psub__name">
-                        <span className="psub__stream">
-                          {s.config.name} <span className="env">{s.config.environment}</span>
-                        </span>
-                      </td>
-                      <td>
-                        <StateLabel state={displayState(s)} />
-                      </td>
-                      <td colSpan={2}>
-                        <LatestRun s={s} now={now} />
-                      </td>
-                      <td>
-                        <FreshnessMeter s={s} />
-                      </td>
-                      <td className="ta-r">
-                        <RateValue s={s} />
-                      </td>
-                      <td className="ta-r">
-                        <Delta s={s} />
-                      </td>
-                      <td>
-                        <Sparkline s={s} width={84} height={22} />
-                      </td>
-                      <td className="ta-r">
-                        {s.latest && (
-                          <ExternalLink
-                            className="icon-link"
-                            href={launchUrl(snapshot.rpBaseUrl, snapshot.rpVersion, s.config.project, s.latest.launchId)}
-                            title={t('link.openRun', { id: s.latest.launchId })}
-                          >
-                            <span className="visually-hidden">{t('link.openRunShort', { id: s.latest.launchId })}</span>
-                          </ExternalLink>
-                        )}
-                      </td>
-                    </tr>
+                    <StreamTableRow key={s.key} s={s} snapshot={snapshot} now={now} child />
                   ))}
               </Fragment>
             );

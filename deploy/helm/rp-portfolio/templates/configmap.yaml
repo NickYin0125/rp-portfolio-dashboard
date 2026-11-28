@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "rp-portfolio.fullname" . }}-config
+  labels:
+    {{- include "rp-portfolio.labels" . | nindent 4 }}
+data:
+  streams.yaml: |
+{{ toYaml .Values.portfolio | indent 4 }}

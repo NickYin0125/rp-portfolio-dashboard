@@ -1,0 +1,12 @@
+.git
+.DS_Store
+node_modules
+prototype/node_modules
+prototype/dist
+prototype/docs
+bff/node_modules
+bff/dist
+seeder
+tools
+deploy/helm
+*.md

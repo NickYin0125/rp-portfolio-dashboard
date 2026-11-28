@@ -1,0 +1,15 @@
+# Project Dashboard V2
+
+[Open the V2 prototype](project-dashboard-interaction-v2.html) · [Compare with V1](project-dashboard-interaction.html)
+
+| Workspace | Material change |
+| --- | --- |
+| **Overview** | The current snapshot leads with counted coverage and separate quality and execution signals. Historical analytics show every execution in scope, with qualified series split by declared context and separate markers for interrupted or unavailable evidence. Drag on the chart or choose focus bounds. Select a point, matrix row, or component-by-execution cell to investigate a run or component. Historical focus leaves the current snapshot intact. [Datadog Log Analytics](https://docs.datadoghq.com/logs/explorer/analytics/) · [Grafana Explore](https://grafana.com/docs/grafana/latest/visualizations/explore/get-started-with-explore/) |
+| **Failures** | The case worklist opens on the selected execution. Scenario search, sorting, component, layer, lifecycle, and classification coordinate with the distribution and recent outcome markers. The distribution keeps alternative values visible for its own facet. Case details preserve the worklist and return focus to the scenario on close. Inspect an interruption directly from its exception marker. When a baseline is unavailable, observed failures stay searchable and lifecycle claims are withheld. [Sentry Issue Details](https://docs.sentry.io/product/issues/issue-details/) |
+| **Compare** | Changes opens first, including reconciliation exceptions. Select a baseline-by-candidate outcome cell or an identity exception to filter the results. Unchanged and All cases are explicit views. Aggregate eligibility and unique identity matches have separate checks, and exact baseline and candidate evidence sits beside the run selectors. [GitHub commit comparison](https://docs.github.com/en/pull-requests/how-tos/commit-changes/comparing-commits) |
+
+Analytical scope applies across workspaces. Historical focus and worklist filters have separate resets. A labeled drill-down carries the selected run and attributes, and browser Back restores the originating selection. Changing global scope clears workspace selections and revalidates the comparison pair.
+
+The fictional fixture spans **15 execution observations and six components**. The default scope includes nine qualified 144-case runs, one interruption, and one unavailable observation. The default comparison reconciles **140 unique identities out of 144 items on each side**. Choose **SIT → Regression → Intraday** for a current execution with no comparable baseline. All evidence destinations are mock records.
+
+**Production feasibility.** Verify permission-scoped retrieval and completeness, native identity and retry relationships, supported attribute keys, and exact ReportPortal launch and item links on the deployed version. Decide how to retain historical qualification policy and cadence. Set retrieval bounds and disclose truncated results before presenting lifecycle or identity coverage as complete.

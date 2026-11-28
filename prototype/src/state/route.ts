@@ -3,9 +3,14 @@ import type { FreshnessState } from '../domain/types';
 import type { CoverageBucket, DisplayState, SignalFilter } from '../domain/portfolio';
 import type { ProjectSort, ProjectStatus } from '../domain/projects';
 
+export type ProjectMode = 'overview' | 'failures' | 'compare' | 'stability';
+
 export type Route =
   | { view: 'overview'; params: URLSearchParams }
-  | { view: 'stream'; project: string; stream: string | null; params: URLSearchParams };
+  | { view: 'stream'; project: string; stream: string | null; params: URLSearchParams }
+  | { view: 'project'; project: string | null; mode: ProjectMode; params: URLSearchParams };
+
+const PROJECT_MODES = new Set<ProjectMode>(['overview', 'failures', 'compare', 'stability']);
 
 export function parseHash(hash: string): Route {
   const raw = hash.replace(/^#/, '') || '/';
@@ -13,7 +18,18 @@ export function parseHash(hash: string): Route {
   const params = new URLSearchParams(query);
   const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
   if (parts[0] === 'p' && parts[1]) return { view: 'stream', project: parts[1], stream: parts[2] ?? null, params };
+  if (parts[0] === 'project') {
+    const project = parts[1] ?? null;
+    const rawMode = parts[2] as ProjectMode | undefined;
+    const mode: ProjectMode = rawMode && PROJECT_MODES.has(rawMode) ? rawMode : 'overview';
+    return { view: 'project', project, mode, params };
+  }
   return { view: 'overview', params };
+}
+
+export function projectHref(project: string, mode: ProjectMode = 'overview', extra?: Record<string, string>): string {
+  const q = extra && Object.keys(extra).length > 0 ? `?${new URLSearchParams(extra)}` : '';
+  return `#/project/${encodeURIComponent(project)}/${mode}${q}`;
 }
 
 export function streamHref(project: string, stream: string, extra?: Record<string, string>): string {

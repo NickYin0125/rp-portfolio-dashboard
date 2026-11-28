@@ -1,0 +1,184 @@
+{
+  "mode": "execute",
+  "sdk_version": "2.0.2",
+  "endpoint": "http://rp-2607.localhost:18080",
+  "project": "clearing",
+  "api_key": "<redacted>",
+  "dataset_marker": "pilot-20261126-live1",
+  "scenarios_per_launch": 10,
+  "plan": [
+    {
+      "step": "L3",
+      "launch_name": "pilot-ccd-regression-sit-l3-pilot-20261126-live1",
+      "mode": "DEBUG",
+      "run_type": "debug",
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "attributes": [
+        {
+          "key": "pf.stream",
+          "value": "ccd-regression"
+        },
+        {
+          "key": "pf.env",
+          "value": "sit"
+        },
+        {
+          "key": "pf.run_type",
+          "value": "debug"
+        },
+        {
+          "key": "pf.scope",
+          "value": "full"
+        },
+        {
+          "key": "pf.seed_run",
+          "value": "pilot-20261126-live1"
+        },
+        {
+          "key": "pf.seed_step",
+          "value": "L3"
+        }
+      ],
+      "expected": "Newer DEBUG mode launch. Latest remains L2."
+    },
+    {
+      "step": "L4",
+      "launch_name": "pilot-ccd-regression-sit-l4-pilot-20261126-live1",
+      "mode": "DEFAULT",
+      "run_type": "adhoc",
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "attributes": [
+        {
+          "key": "pf.stream",
+          "value": "ccd-regression"
+        },
+        {
+          "key": "pf.env",
+          "value": "sit"
+        },
+        {
+          "key": "pf.run_type",
+          "value": "adhoc"
+        },
+        {
+          "key": "pf.scope",
+          "value": "full"
+        },
+        {
+          "key": "pf.seed_run",
+          "value": "pilot-20261126-live1"
+        },
+        {
+          "key": "pf.seed_step",
+          "value": "L4"
+        }
+      ],
+      "expected": "Newer DEFAULT adhoc launch. Latest remains L2 (proves application qualification)."
+    }
+  ],
+  "completed_at": "2026-11-26T11:57:02Z",
+  "results": [
+    {
+      "step": "L3",
+      "status": "verified",
+      "launch_uuid": "2dd7046b-0e02-4b21-ba6a-973870d4bbc2",
+      "launch_id": 4093,
+      "verified_get": {
+        "id": 4093,
+        "uuid": "2dd7046b-0e02-4b21-ba6a-973870d4bbc2",
+        "name": "pilot-ccd-regression-sit-l3-pilot-20261126-live1",
+        "number": 1,
+        "status": "PASSED",
+        "mode": "DEBUG",
+        "startTime": 1795694220370,
+        "endTime": 1795694221035,
+        "statistics": {
+          "executions": {
+            "total": 10,
+            "passed": 10
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.stream",
+            "value": "ccd-regression"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "pilot-20261126-live1"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "L3"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "debug"
+          }
+        ]
+      }
+    },
+    {
+      "step": "L4",
+      "status": "verified",
+      "launch_uuid": "54a5d379-0271-49d9-b37e-dfcd5c456e89",
+      "launch_id": 4094,
+      "verified_get": {
+        "id": 4094,
+        "uuid": "54a5d379-0271-49d9-b37e-dfcd5c456e89",
+        "name": "pilot-ccd-regression-sit-l4-pilot-20261126-live1",
+        "number": 1,
+        "status": "PASSED",
+        "mode": "DEFAULT",
+        "startTime": 1795694222279,
+        "endTime": 1795694222677,
+        "statistics": {
+          "executions": {
+            "total": 10,
+            "passed": 10
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.stream",
+            "value": "ccd-regression"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "adhoc"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "pilot-20261126-live1"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "L4"
+          }
+        ]
+      }
+    }
+  ]
+}

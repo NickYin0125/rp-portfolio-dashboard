@@ -345,6 +345,21 @@ export function signalCounts(streams: StreamSnapshot[]): SignalCounts {
   };
 }
 
+/**
+ * Splits `withLatestRun` into on-time (`currentWithLatestRun`) vs overdue (`staleWithLatestRun`) streams
+ * so execution reliability never treats overdue-only scopes as current problem-free evidence (DI-04).
+ */
+export function executionFreshness(streams: StreamSnapshot[]): { currentWithLatestRun: number; staleWithLatestRun: number } {
+  let currentWithLatestRun = 0;
+  let staleWithLatestRun = 0;
+  for (const s of streams) {
+    if (s.availability !== 'ok' || !s.latest) continue;
+    if (s.freshness.state === 'stale') staleWithLatestRun += 1;
+    else currentWithLatestRun += 1;
+  }
+  return { currentWithLatestRun, staleWithLatestRun };
+}
+
 export function gapCodes(p: ProjectSummary): { bucket: CoverageBucket; n: number }[] {
   return EXCLUSIONS.filter((b) => p.gapsByBucket[b]).map((b) => ({ bucket: b, n: p.gapsByBucket[b]! }));
 }

@@ -4,16 +4,31 @@ import { stateDescription, stateLabel, type DisplayState } from '../domain/portf
 import { formatAgeShort, formatPpNumber, formatRate } from '../domain/format';
 import { dur } from '../domain/messages';
 import { t } from '../i18n/t';
+import { isCompletedQualified, isIncompleteExecution } from './triage';
 
 // ------------------------------------------------------------------ icons
 
-type IconName = 'external' | 'refresh' | 'sun' | 'moon' | 'search' | 'chevron' | 'close' | 'back' | 'filter' | 'check' | 'info' | 'globe';
+type IconName =
+  | 'external'
+  | 'refresh'
+  | 'sun'
+  | 'moon'
+  | 'search'
+  | 'chevron'
+  | 'close'
+  | 'back'
+  | 'filter'
+  | 'check'
+  | 'info'
+  | 'globe'
+  | 'clock'
+  | 'scope';
 
 export function Icon({ name, size = 16, className }: { name: IconName; size?: number; className?: string }) {
   const p = { width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true, className };
   switch (name) {
     case 'external':
-      return <svg {...p}><path d="M6 3.5H3.5v9h9V10" /><path d="M9 3h4v4" /><path d="M13 3 7.5 8.5" /></svg>;
+      return <svg {...p}><path d="M5.5 10.5 11.5 4.5M6 4.5h5.5V10" /></svg>;
     case 'refresh':
       return <svg {...p}><path d="M13 8a5 5 0 1 1-1.6-3.7" /><path d="M13 2.5V5h-2.5" /></svg>;
     case 'sun':
@@ -36,6 +51,10 @@ export function Icon({ name, size = 16, className }: { name: IconName; size?: nu
       return <svg {...p}><circle cx="8" cy="8" r="6" /><path d="M8 7.25v3.5M8 5.1v.01" /></svg>;
     case 'globe':
       return <svg {...p}><circle cx="8" cy="8" r="6" /><path d="M2 8h12M8 2c1.7 1.7 2.5 3.7 2.5 6S9.7 12.3 8 14M8 2C6.3 3.7 5.5 5.7 5.5 8s.8 4.3 2.5 6" /></svg>;
+    case 'clock':
+      return <svg {...p}><circle cx="8" cy="8" r="5.5" /><path d="M8 4.8V8l2.2 1.3" /></svg>;
+    case 'scope':
+      return <svg {...p}><path d="M2.5 3h11v3.4h-11zm0 6.6h4.6V13H2.5zm7.3 0h3.7V13H9.8z" /></svg>;
   }
 }
 
@@ -148,34 +167,54 @@ export function Sparkline({ s, width = 92, height = 26 }: { s: StreamSnapshot; w
       </svg>
     );
   }
-  const rates = runs.map((r) => r.passRate ?? 0);
   const threshold = s.config.criticalPassRate;
-  // One shared scale (85-100 %) for every row so sparklines are comparable down the matrix:
-  // a 0.5 pp wobble looks small everywhere, and the critical threshold sits at the same height.
+  // One shared scale (85-100 %) for every row so sparklines are comparable down the matrix.
   const lo = SPARK_FLOOR;
   const pad = 3;
   const x = (i: number) => pad + (i * (width - pad * 2)) / (runs.length - 1);
   const y = (v: number) => pad + (1 - (Math.max(v, lo) - lo) / (1 - lo)) * (height - pad * 2);
-  const d = rates.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
-  const muted = s.availability === 'unavailable';
-  const label = t('spark.label', { n: runs.length, rates: rates.map((r) => formatRate(r)).join(t('list.sep')) });
+  // DI-03: connect only completed qualified runs (PASSED/FAILED with total > 0) in the trend polyline.
+  const completedIdx = runs
+    .map((r, i) => ({ r, i }))
+    .filter(({ r }) => isCompletedQualified(r));
+  const d = completedIdx
+    .map(({ r, i }, idx) => `${idx ? 'L' : 'M'}${x(i).toFixed(1)},${y(r.passRate!).toFixed(1)}`)
+    .join(' ');
+  const muted = s.availability === 'unavailable' || s.freshness.state === 'stale';
+  const label = t('spark.label', {
+    n: runs.length,
+    rates: runs.map((r) => (isIncompleteExecution(r) ? t('rate.partial') : formatRate(r.passRate))).join(t('list.sep')),
+  });
   return (
     <svg width={width} height={height} className={`spark${muted ? ' spark--muted' : ''}`} role="img" aria-label={label}>
       <title>{label}</title>
       {threshold > lo && <line x1={pad} x2={width - pad} y1={y(threshold)} y2={y(threshold)} className="spark__threshold" />}
-      <path d={d} className="spark__line" />
+      {d && <path d={d} className="spark__line" />}
       {runs.map((r, i) => {
         const last = i === runs.length - 1;
-        const bad = r.status === 'FAILED' || r.status === 'INTERRUPTED';
+        const incomplete = isIncompleteExecution(r);
+        const bad = r.status === 'FAILED' || incomplete;
         if (!bad && !last) return null;
-        const cls = r.status === 'INTERRUPTED' ? 'spark__pt spark__pt--interrupted' : bad ? (r.counts.failed ? 'spark__pt spark__pt--fail' : 'spark__pt spark__pt--warn') : 'spark__pt spark__pt--last';
-        if (rates[i] < lo) {
-          // Below the shared floor: a downward caret on the bottom edge says "off the scale".
+        if (incomplete) {
+          const cy = r.passRate !== null ? y(r.passRate) : height - pad - 1;
+          return (
+            <circle
+              key={r.launchId}
+              cx={x(i)}
+              cy={cy}
+              r={last ? 2.8 : 2.1}
+              className="spark__pt spark__pt--interrupted"
+            />
+          );
+        }
+        const rateVal = r.passRate ?? 0;
+        const cls = bad ? (r.counts.failed ? 'spark__pt spark__pt--fail' : 'spark__pt spark__pt--warn') : 'spark__pt spark__pt--last';
+        if (rateVal < lo) {
           const cx = x(i);
           const by = height - pad + 0.5;
           return <path key={r.launchId} d={`M${cx - 3},${by - 3.5} L${cx + 3},${by - 3.5} L${cx},${by + 1} Z`} className="spark__clamped" />;
         }
-        return <circle key={r.launchId} cx={x(i)} cy={y(rates[i])} r={last ? 2.6 : 1.9} className={cls + (last && bad ? ' spark__pt--last-bad' : '')} />;
+        return <circle key={r.launchId} cx={x(i)} cy={y(rateVal)} r={last ? 2.6 : 1.9} className={cls + (last && bad ? ' spark__pt--last-bad' : '')} />;
       })}
     </svg>
   );
@@ -239,19 +278,30 @@ export function FilterMenu({
   options,
   selected,
   onChange,
+  variant = 'default',
+  align = 'right',
 }: {
   label: string;
   options: Option[];
   selected: string[];
   onChange: (v: string[]) => void;
+  variant?: 'default' | 'scope';
+  align?: 'left' | 'right';
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
   const id = useId();
   useEffect(() => {
     if (!open) return;
     const onDoc = (e: MouseEvent) => !ref.current?.contains(e.target as Node) && setOpen(false);
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        setOpen(false);
+        btnRef.current?.focus();
+      }
+    };
     document.addEventListener('mousedown', onDoc);
     document.addEventListener('keydown', onKey);
     return () => {
@@ -260,23 +310,24 @@ export function FilterMenu({
     };
   }, [open]);
   const toggle = (v: string) => onChange(selected.includes(v) ? selected.filter((x) => x !== v) : [...selected, v]);
-  const summary = selected.length === 0 ? null : selected.length === 1 ? options.find((o) => o.value === selected[0])?.label ?? selected[0] : `${selected.length}`;
   return (
-    <div className="fmenu" ref={ref}>
+    <div className={`fmenu${variant === 'scope' ? ' fmenu--scope' : ''}`} ref={ref}>
       <button
+        ref={btnRef}
         type="button"
-        className={`fmenu__btn${selected.length ? ' is-active' : ''}`}
+        className={`fmenu__btn${selected.length ? ' is-active' : ''}${open ? ' is-open' : ''}`}
         aria-haspopup="true"
         aria-expanded={open}
         aria-controls={id}
+        aria-label={t('filter.menuAria', { label })}
         onClick={() => setOpen((o) => !o)}
       >
         <span>{label}</span>
-        {summary && <span className="fmenu__value">{summary}</span>}
-        <Icon name="chevron" size={14} />
+        {selected.length > 0 && <span className="fmenu__count-badge num">· {selected.length}</span>}
+        <Icon name="chevron" size={variant === 'scope' ? 12 : 14} />
       </button>
       {open && (
-        <div className="fmenu__pop" id={id} role="group" aria-label={t('filter.menuAria', { label })}>
+        <div className={`fmenu__pop fmenu__pop--${align}`} id={id} role="group" aria-label={t('filter.menuAria', { label })}>
           {options.map((o) => (
             <label key={o.value} className={`fmenu__opt${o.count === 0 && !selected.includes(o.value) ? ' is-empty' : ''}`}>
               <input type="checkbox" checked={selected.includes(o.value)} onChange={() => toggle(o.value)} />

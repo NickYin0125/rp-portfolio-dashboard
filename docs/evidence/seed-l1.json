@@ -1,0 +1,105 @@
+{
+  "mode": "execute",
+  "sdk_version": "2.0.2",
+  "endpoint": "http://rp-2607.localhost:18080",
+  "project": "clearing",
+  "api_key": "<redacted>",
+  "dataset_marker": "pilot-20261126-live1",
+  "scenarios_per_launch": 10,
+  "plan": [
+    {
+      "step": "L1",
+      "launch_name": "pilot-ccd-regression-sit-l1-pilot-20261126-live1",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "total": 10,
+      "passed": 9,
+      "failed": 1,
+      "attributes": [
+        {
+          "key": "pf.stream",
+          "value": "ccd-regression"
+        },
+        {
+          "key": "pf.env",
+          "value": "sit"
+        },
+        {
+          "key": "pf.run_type",
+          "value": "regression"
+        },
+        {
+          "key": "pf.scope",
+          "value": "full"
+        },
+        {
+          "key": "pf.seed_run",
+          "value": "pilot-20261126-live1"
+        },
+        {
+          "key": "pf.seed_step",
+          "value": "L1"
+        }
+      ],
+      "expected": "Latest = L1, 90.0%. No comparable baseline yet."
+    }
+  ],
+  "completed_at": "2026-11-26T11:56:22Z",
+  "results": [
+    {
+      "step": "L1",
+      "status": "verified",
+      "launch_uuid": "83c3ac9b-8378-4355-98e1-a76b95e7b9d0",
+      "launch_id": 4091,
+      "verified_get": {
+        "id": 4091,
+        "uuid": "83c3ac9b-8378-4355-98e1-a76b95e7b9d0",
+        "name": "pilot-ccd-regression-sit-l1-pilot-20261126-live1",
+        "number": 1,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795694181374,
+        "endTime": 1795694182273,
+        "statistics": {
+          "executions": {
+            "total": 10,
+            "passed": 9,
+            "failed": 1
+          },
+          "defects": {
+            "to_investigate": {
+              "total": 1,
+              "ti001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.stream",
+            "value": "ccd-regression"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "pilot-20261126-live1"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "L1"
+          }
+        ]
+      }
+    }
+  ]
+}

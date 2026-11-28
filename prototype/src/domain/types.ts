@@ -60,6 +60,8 @@ export interface StreamConfig {
   description?: string;
   /** Attribute equality selectors, ANDed (filter.has.compositeAttribute). */
   match: Record<string, string>;
+  /** Positive qualification allowlist for live mode (pf.run_type must be in this list). */
+  allowedRunTypes?: string[];
   excludeRunTypes: string[];
   scopeKey: string;
   logicalKey?: string;
@@ -156,6 +158,8 @@ export interface StreamSnapshot {
     /** Message ids of the applied policies (rendered by the UI). */
     passRatePolicy: string;
     attemptPolicy: string;
+    /** False when a bounded multi-page scan stopped before proving latest/baseline. */
+    scanComplete?: boolean;
   };
 }
 

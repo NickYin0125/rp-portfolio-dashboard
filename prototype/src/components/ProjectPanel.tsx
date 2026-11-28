@@ -1,106 +1,233 @@
 /**
- * Contextual project detail (Focus & Context): the complete picture of one project beside the
- * portfolio list. Non-modal side panel on wide screens; modal sheet with a focus trap on narrow ones.
+ * Contextual project detail (Focus & Context): Direction D Action & Evidence composition.
+ * Non-modal push side panel on >=1400px, overlay 1100–1399px, modal sheet with focus trap <1100px.
  */
 import { useEffect, useRef, type KeyboardEvent } from 'react';
-import type { Execution, PortfolioSnapshot, StreamSnapshot } from '../domain/types';
-import { coverageLabel, displayState, signalsOf } from '../domain/portfolio';
-import { SIGNALS, type ProjectSummary } from '../domain/projects';
-import { formatRate, formatTime, formatWhen } from '../domain/format';
+import type { PortfolioSnapshot, StreamSnapshot } from '../domain/types';
+import { coverageLabel, displayState, signalsOf, stateLabel } from '../domain/portfolio';
+import { projectStatusLabel, type ProjectSummary } from '../domain/projects';
+import { formatAgeShort, formatRate, formatSignedPp, formatWhen } from '../domain/format';
 import { launchUrl, projectLaunchesUrl } from '../data/rpLinks';
-import { streamHref } from '../state/route';
+import { projectHref, streamHref } from '../state/route';
 import { t } from '../i18n/t';
-import { evidenceFor } from './triage';
-import { statusWord } from './overview';
-import { Delta, ExternalLink, FreshnessMeter, Icon, RunningDot, StateGlyph, StateLabel } from './primitives';
-import { SignalTag, StatusBadge } from './portfolio';
+import { evidenceFor, isIncompleteExecution } from './triage';
+import { runningProgressText } from './overview';
+import { ExternalLink, Icon, RunningDot, StateGlyph, StateLabel } from './primitives';
 
-function RunLine({ e, label, now, href }: { e: Execution | null; label: string; now: Date; href: (id: number) => string }) {
-  const interrupted = e ? e.status === 'INTERRUPTED' || e.status === 'STOPPED' || e.status === 'CANCELLED' : false;
-  return (
-    <div className="cx-run">
-      <dt>{label}</dt>
-      <dd>
-        {e ? (
-          <>
-            <ExternalLink className="link mono" href={href(e.launchId)} title={t('link.openLaunch', { id: e.launchId })}>
-              #{e.launchId}
-            </ExternalLink>{' '}
-            <span className="cx-run__status">{statusWord(e.status)}</span>{' '}
-            {interrupted ? (
-              <span className="rate--partial" title={t('rate.partialTitle', { rate: formatRate(e.passRate), n: e.counts.total })}>
-                {t('rate.partial')}
-              </span>
-            ) : (
-              <span className="num cx-run__rate">{formatRate(e.passRate)}</span>
-            )}{' '}
-            <span className="muted num">
-              {e.counts.total > 0 ? t('cx.runCounts', { failed: e.counts.failed, total: e.counts.total }) : t('impact.noCases')}
-            </span>{' '}
-            <span className="muted">· {formatWhen(e.finishedAt, now)}</span>
-          </>
-        ) : (
-          <span className="muted">{t('detail.noneYet')}</span>
-        )}
-      </dd>
-    </div>
-  );
+/** Concise risk/status summary shown inside a collapsed "Other streams" <summary> without expanding. */
+export function compactStreamRisk(s: StreamSnapshot): string {
+  const sig = signalsOf(s);
+  const st = displayState(s);
+  const l = s.latest;
+  const stLabel = t(stateLabel(st));
+
+  if (sig.reporting === 'unavailable') {
+    return t('cx.compact.unavailable', { status: s.unavailable!.httpStatus });
+  }
+  if (sig.reporting === 'no-result' || !l) {
+    return t('cx.compact.noResult');
+  }
+  if (sig.reporting === 'incomplete') {
+    if (l.counts.total === 0) return t('cx.compact.noCases');
+    return s.previous
+      ? t('cx.compact.interruptedOf', { ran: l.counts.total, expected: s.previous.counts.total })
+      : t('cx.compact.interrupted', { ran: l.counts.total });
+  }
+  if (sig.reporting === 'overdue') {
+    const age = formatAgeShort(s.freshness.ageMinutes);
+    const rate = !isIncompleteExecution(l) && l.passRate !== null ? formatRate(l.passRate) : '—';
+    return l.counts.failed > 0
+      ? t('cx.compact.overdueFailed', { age, rate, failed: l.counts.failed })
+      : t('cx.compact.overdue', { age, rate });
+  }
+  // Counted stream
+  if (sig.quality === 'failed-cases') {
+    if (s.changePp !== null && s.changePp <= -0.25 && s.changeConfidence === 'normal') {
+      return t('cx.compact.failedDrop', {
+        state: stLabel,
+        failed: l.counts.failed,
+        total: l.counts.total,
+        pp: formatSignedPp(s.changePp, 1),
+      });
+    }
+    return t('cx.compact.failed', { state: stLabel, failed: l.counts.failed, total: l.counts.total });
+  }
+  if (sig.execution === 'setup-failure') {
+    return t('cx.compact.setup', { state: stLabel, total: l.counts.total });
+  }
+  if (sig.quality === 'declined' && s.changePp !== null) {
+    return t('cx.compact.declined', { state: stLabel, pp: formatSignedPp(s.changePp, 1) });
+  }
+  if (s.running) {
+    return t('cx.compact.healthyRunning', { rate: formatRate(l.passRate) });
+  }
+  return t('cx.compact.healthy', { rate: formatRate(l.passRate) });
 }
 
-function StreamBlock({ s, snapshot, now }: { s: StreamSnapshot; snapshot: PortfolioSnapshot; now: Date }) {
-  const g = signalsOf(s);
-  const href = (id: number) => launchUrl(snapshot.rpBaseUrl, snapshot.rpVersion, s.config.project, id);
-  const unavailable = s.availability === 'unavailable';
+function StreamEvidenceBody({
+  s,
+  snapshot,
+  now,
+}: {
+  s: StreamSnapshot;
+  snapshot: PortfolioSnapshot;
+  now: Date;
+}) {
+  const sig = signalsOf(s);
+  const l = s.latest;
+  const p = s.previous;
+  const isCounted = sig.reporting === 'counted';
+  const isUnavailable = sig.reporting === 'unavailable';
+  const isOverdue = sig.reporting === 'overdue';
+  const isIncomplete = sig.reporting === 'incomplete';
+  const historical = isUnavailable || isOverdue;
+  const matched = isCounted && Boolean(p) && s.changeConfidence === 'normal' && s.changePp !== null;
+  const lowConf = isCounted && Boolean(p) && s.changeConfidence === 'low' && s.changePp !== null;
+  const ev = evidenceFor(s, snapshot);
+  const rp = (id: number) => launchUrl(snapshot.rpBaseUrl, snapshot.rpVersion, s.config.project, id);
+
+  // 3 signals (strictly DI-01, DI-03, DI-04)
+  const qualityText = t(`cx.quality.${sig.quality}`);
+  const execText = isUnavailable
+    ? t('cx.execution.unknown')
+    : sig.execution
+      ? t(`cx.execution.${sig.execution}`)
+      : isOverdue
+        ? t('cx.execution.overdueNotCurrent')
+        : !l
+          ? t('cx.execution.noRun')
+          : t('cx.execution.none');
+  const reportingText = t(coverageLabel(sig.reporting));
+
+  // Latest run display
+  const latestLabel = isUnavailable || isOverdue
+    ? t('detail.lastKnownRun')
+    : isIncomplete
+      ? t('cx.latestPartialLabel')
+      : t('compare.latest');
+
+  let latestMain: string;
+  if (!l) {
+    latestMain = t('coverage.no-result.label');
+  } else if (isIncomplete || isIncompleteExecution(l)) {
+    latestMain = t('coverage.incomplete.label');
+  } else if (historical) {
+    latestMain = t('comparison.lastKnownRate', { rate: formatRate(l.passRate) });
+  } else {
+    latestMain = formatRate(l.passRate);
+  }
+
+  let latestSub: string;
+  if (!l) {
+    latestSub = '—';
+  } else if (isIncomplete || isIncompleteExecution(l)) {
+    const partial =
+      l.counts.total === 0
+        ? t('impact.noCases')
+        : p
+          ? t('comparison.partialOf', { ran: l.counts.total, expected: p.counts.total })
+          : t('comparison.partialRan', { ran: l.counts.total });
+    latestSub = `#${l.launchId} · ${partial}`;
+  } else {
+    latestSub = `#${l.launchId} · ${t('cx.runCounts', { failed: l.counts.failed, total: l.counts.total })}`;
+  }
+
+  const runOpenLabel =
+    ev.runId === null
+      ? t(ev.buttonLabel)
+      : ev.historical || ev.partial
+        ? t(ev.buttonLabel)
+        : t('link.openRunShort', { id: ev.runId });
+
   return (
-    <li className={`cx-stream cx-stream--${displayState(s).toLowerCase()}${unavailable ? ' cx-stream--unavailable' : ''}`}>
-      <div className="cx-stream__head">
-        <StateLabel state={displayState(s)} />
-        <span className="cx-stream__name">
-          {s.config.name} <span className="env">{s.config.environment}</span>
-        </span>
-        {unavailable && s.unavailable?.lastGoodAt && (
-          <span className="hist-tag cx-stream__hist">{t('detail.snapshotFrom', { time: formatTime(s.unavailable.lastGoodAt) })}</span>
-        )}
-        <a className="link-quiet cx-stream__detail" href={streamHref(s.config.project, s.config.id)}>
-          {t('cx.streamDetail')}
-        </a>
+    <div className="panel-evidence-body">
+      <div className="panel-signals">
+        <div>
+          <span className="table-meta">{t('signal.quality.title')}</span>
+          <b className={`cx-q--${sig.quality}`}>{qualityText}</b>
+        </div>
+        <div>
+          <span className="table-meta">{t('signal.execution.title')}</span>
+          <b className={sig.execution ? 'cx-e--issue' : isUnavailable || isOverdue ? 'muted' : undefined}>{execText}</b>
+        </div>
+        <div>
+          <span className="table-meta">{t('signal.reporting.title')}</span>
+          <b className={isCounted ? undefined : 'cx-r--gap'}>{reportingText}</b>
+        </div>
       </div>
-      <dl className="cx-class">
-        <div>
-          <dt>{t('signal.quality.tag')}</dt>
-          <dd className={`cx-q cx-q--${g.quality}`}>{t(`cx.quality.${g.quality}`)}</dd>
-        </div>
-        <div>
-          <dt>{t('signal.execution.tag')}</dt>
-          <dd className={g.execution ? 'cx-e--issue' : undefined}>{t(`cx.execution.${g.execution ?? 'none'}`)}</dd>
-        </div>
-        <div>
-          <dt>{t('signal.reporting.tag')}</dt>
-          <dd className={g.reporting === 'counted' ? undefined : 'cx-r--gap'}>{t(coverageLabel(g.reporting))}</dd>
-        </div>
-      </dl>
-      <dl className="cx-runs">
-        <RunLine e={s.latest} label={unavailable ? t('detail.lastKnownRun') : t('compare.latest')} now={now} href={href} />
-        <RunLine e={s.previous} label={t('compare.previous')} now={now} href={href} />
-        <div className="cx-run">
-          <dt>{t('col.change')}</dt>
-          <dd>
-            <Delta s={s} />
-          </dd>
-        </div>
-        <div className="cx-run">
-          <dt>{t('col.freshness')}</dt>
-          <dd>
-            <FreshnessMeter s={s} />
-          </dd>
-        </div>
-      </dl>
-      {s.running && (
-        <p className="cx-running">
-          <RunningDot /> {t('running.title', { id: s.running.launchId })} · {t('running.notCounted')}
+
+      {isUnavailable && s.unavailable?.lastGoodAt && (
+        <p className="panel-note panel-note--historical">
+          {t('cx.snapshotCaption', { when: formatWhen(s.unavailable.lastGoodAt, now) })}
         </p>
       )}
-    </li>
+      {isOverdue && l?.finishedAt && (
+        <p className="panel-note panel-note--historical">
+          {t('cx.overdueCaption', { when: formatWhen(l.finishedAt, now) })}
+        </p>
+      )}
+
+      <div className="panel-values">
+        <div>
+          <span className="panel-val-label">{latestLabel}</span>
+          <strong className={`num${historical || isIncomplete || !l ? ' panel-val--muted' : ''}`}>{latestMain}</strong>
+          <span className="panel-val-sub num">{latestSub}</span>
+        </div>
+        <div>
+          <span className="panel-val-label">{matched ? t('compare.previous') : t('cx.prevReference')}</span>
+          <strong className="num">{p ? formatRate(p.passRate) : '—'}</strong>
+          <span className="panel-val-sub num">
+            {p ? `#${p.launchId} · ${t('cx.runCounts', { failed: p.counts.failed, total: p.counts.total })}` : t('cx.noPriorMatched')}
+          </span>
+        </div>
+      </div>
+
+      <p className="panel-note">
+        {matched ? (
+          <>
+            <b className={`num${s.changePp! < -0.05 ? ' negative' : s.changePp! > 0.05 ? ' positive' : ''}`}>
+              {formatSignedPp(s.changePp!, 1)}
+            </b>{' '}
+            · {t('cx.trendLikeForLike')}
+          </>
+        ) : lowConf ? (
+          <>
+            <b className="num">≈ {formatSignedPp(s.changePp!, 1)}</b> · {t('cx.trendLowConf')}
+          </>
+        ) : isIncomplete ? (
+          t('cx.trendNoneIncomplete')
+        ) : isOverdue ? (
+          t('cx.trendNoneOverdue')
+        ) : isUnavailable ? (
+          t('cx.trendNoneUnavailable')
+        ) : (
+          t('cx.trendNone')
+        )}
+      </p>
+
+      {s.running && (
+        <p className="panel-note panel-note--running">
+          <RunningDot label={t('running.inProgress')} />
+          <span>{t('cx.runningSnapshot', { id: s.running.launchId, progress: runningProgressText(s) })}</span>
+        </p>
+      )}
+
+      <div className="panel-links">
+        {ev.runId !== null && (
+          <ExternalLink className="run-link" href={ev.href} title={t(ev.caption)}>
+            {runOpenLabel}
+          </ExternalLink>
+        )}
+        {p && (
+          <ExternalLink className="run-link" href={rp(p.launchId)} title={t('link.openLaunch', { id: p.launchId })}>
+            {t('cx.priorRunLink', { id: p.launchId })}
+          </ExternalLink>
+        )}
+        <a className="detail-link" href={streamHref(s.config.project, s.config.id)}>
+          {t('cx.openFull')}
+        </a>
+      </div>
+    </div>
   );
 }
 
@@ -119,8 +246,8 @@ export function ProjectPanel({
 }) {
   const ref = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const evStream = p.primary?.stream ?? p.lead;
-  const ev = evidenceFor(evStream, snapshot);
+  const primary = p.primary?.stream ?? p.lead;
+  const others = p.ranked.filter((s) => s !== primary);
 
   // Move focus into the panel whenever it opens or shows another project.
   useEffect(() => {
@@ -131,9 +258,8 @@ export function ProjectPanel({
   // Modal sheet only: keep Tab inside the dialog.
   const onKeyDown = (e: KeyboardEvent) => {
     if (!modal || e.key !== 'Tab' || !ref.current) return;
-    const items = [...ref.current.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),[tabindex="0"]')];
+    const items = [...ref.current.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),summary,[tabindex="0"]')];
     if (!items.length) return;
-    // The title (tabindex -1) is not in the list: Shift+Tab from it, or from the first control, wraps to the end.
     const idx = items.indexOf(document.activeElement as HTMLElement);
     if (e.shiftKey && idx <= 0) {
       e.preventDefault();
@@ -157,90 +283,89 @@ export function ProjectPanel({
       >
         <header className="cx__head">
           <div className="cx__titles">
-            <p className="cx__eyebrow">
-              {t('team.name', { team: p.team })} · {t('count.streams', { n: p.total })}
-            </p>
+            <span className="label">{t('cx.eyebrow')}</span>
             <h2 id="cx-title" ref={titleRef} tabIndex={-1}>
               {p.project}
             </h2>
-            <StatusBadge status={p.status} severity={p.status === 'attention' ? displayState(p.lead) : null} />
+            <p className="cx__meta">
+              {t('team.name', { team: p.team })} · {t(projectStatusLabel(p.status))} ·{' '}
+              <span className="num">{t('cx.coverageSummary', { counted: p.current, total: p.total })}</span>
+            </p>
           </div>
-          <button type="button" className="icon-btn cx__close" onClick={onClose} aria-label={t('cx.close')} title={t('cx.close')}>
-            <Icon name="close" />
+          <button
+            type="button"
+            className="btn btn--sm cx__close-btn"
+            onClick={onClose}
+            aria-label={t('cx.close')}
+            title={t('cx.close')}
+          >
+            <span>{t('cx.closeBtn')}</span>
+            <Icon name="close" size={13} />
           </button>
         </header>
 
         <div className="cx__body">
-          <section className="cx-sec cx-action" aria-labelledby="cx-action">
-            <h3 id="cx-action" className="cx-sec__title">
-              {t('mgmt.col.action')}
-            </h3>
-            <p className="cx-action__text">{p.action ? t(p.action) : t('action.none')}</p>
-            <p className="cx-action__team">
-              {t('cx.teamLabel')}<strong>{t('team.name', { team: p.team })}</strong>
+          <article className="panel-recommendation">
+            <p className="label">{p.action ? t('cx.recommendedFollowUp') : t('cx.projectEvidence')}</p>
+            <h3>{p.action ? t(p.action) : t('action.none')}</h3>
+            <p className="panel-team-line">
+              {t('cx.teamLabel')}
+              <strong>{t('team.name', { team: p.team })}</strong>
             </p>
-            <div className="cx-action__links">
-              <ExternalLink className={`btn btn--primary${ev.historical ? ' btn--historical' : ''}`} href={ev.href}>
-                {t(ev.buttonLabel)}
-              </ExternalLink>
-              <a className="btn" href={streamHref(evStream.config.project, evStream.config.id)}>
-                {t('cx.openFull')}
-              </a>
-            </div>
-            <p className={`cx-action__caption${ev.historical ? ' cx-action__caption--historical' : ''}`}>{t(ev.caption)}</p>
-          </section>
 
-          <section className="cx-sec" aria-labelledby="cx-issues">
-            <h3 id="cx-issues" className="cx-sec__title">
-              {t('cx.issues', { n: p.issues.length })}
-            </h3>
-            <ul className="cx-signals">
-              {SIGNALS.map((sig) => {
-                const issues = p.bySignal[sig];
+            <div className="panel-primary-head">
+              <span className="panel-primary-eyebrow">{t('cx.primaryStreamLabel')}</span>
+              <div className="panel-primary-stream">
+                <span className="panel-stream-title">
+                  {primary.config.name} <span className="env">{primary.config.environment}</span>
+                </span>
+                <StateLabel state={displayState(primary)} />
+              </div>
+            </div>
+
+            <StreamEvidenceBody s={primary} snapshot={snapshot} now={now} />
+          </article>
+
+          {others.length > 0 && (
+            <section className="panel-others" aria-labelledby="cx-other-streams">
+              <h3 id="cx-other-streams" className="panel-section">
+                {t('cx.otherStreams')} ({others.length})
+              </h3>
+              {others.map((s) => {
+                const st = displayState(s);
+                const riskText = compactStreamRisk(s);
                 return (
-                  <li key={sig} className={`cx-signal${issues.length ? '' : ' is-clear'}`}>
-                    <div className="cx-signal__head">
-                      <SignalTag signal={sig} />
-                      <span className="cx-signal__count">{issues.length ? t('cx.issueCount', { n: issues.length }) : t('cx.noIssues')}</span>
+                  <details key={s.key} className={`panel-stream panel-stream--${st.toLowerCase()}`}>
+                    <summary className="panel-stream__summary">
+                      <span className="panel-stream__left">
+                        <StateGlyph state={st} size={10} />
+                        <span className="panel-stream__name">{s.config.name}</span>
+                        <span className="env">{s.config.environment}</span>
+                      </span>
+                      <span className={`panel-stream__risk panel-stream__risk--${st.toLowerCase()} num`}>
+                        {riskText}
+                      </span>
+                      <Icon name="chevron" size={13} className="panel-stream__chev" />
+                    </summary>
+                    <div className="panel-stream__content">
+                      <StreamEvidenceBody s={s} snapshot={snapshot} now={now} />
                     </div>
-                    {issues.length > 0 && (
-                      <ul className="cx-issues">
-                        {issues.map((i) => (
-                          <li key={`${i.stream.key}-${i.code}`} className={i === p.primary ? 'is-primary' : undefined}>
-                            <StateGlyph state={i.severity} size={10} />
-                            <span>
-                              {i === p.primary && <span className="tag">{t('cx.primary')}</span>}
-                              <span className="cx-issue__stream">
-                                {i.stream.config.name} <span className="env">{i.stream.config.environment}</span>
-                              </span>
-                              <span className="cx-issue__text">{t(i.summary)}</span>
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </li>
+                  </details>
                 );
               })}
-            </ul>
-          </section>
-
-          <section className="cx-sec" aria-labelledby="cx-streams">
-            <h3 id="cx-streams" className="cx-sec__title">
-              {t('cx.streams', { n: p.total })}
-            </h3>
-            <ul className="cx-streamlist">
-              {p.ranked.map((s) => (
-                <StreamBlock key={s.key} s={s} snapshot={snapshot} now={now} />
-              ))}
-            </ul>
-          </section>
+            </section>
+          )}
         </div>
 
         <footer className="cx__foot">
-          <ExternalLink className="link" href={projectLaunchesUrl(snapshot.rpBaseUrl, snapshot.rpVersion, p.project)}>
-            {t('link.allLaunchesOf', { project: p.project })}
-          </ExternalLink>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 14px', alignItems: 'center' }}>
+            <a className="run-link" href={projectHref(p.project, 'overview')}>
+              {t('pj.nav.openProjectIntelligence')}
+            </a>
+            <ExternalLink className="run-link" href={projectLaunchesUrl(snapshot.rpBaseUrl, snapshot.rpVersion, p.project)}>
+              {t('link.allLaunchesOf', { project: p.project })}
+            </ExternalLink>
+          </div>
           <span className="cx__hint" aria-hidden="true">
             {t('cx.escHint')}
           </span>

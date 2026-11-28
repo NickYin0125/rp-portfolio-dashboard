@@ -1,0 +1,39 @@
+# Copy and fill in the authorized test project key before deploying.
+# Keep all credentials out of values files.
+image:
+  repository: rp-portfolio
+  tag: "0.2.0"
+  pullPolicy: IfNotPresent
+
+ingress:
+  enabled: true
+  className: traefik
+  host: rp-2607.localhost
+  path: /portfolio
+
+upstream:
+  url: http://reportportal-api.reportportal.svc.cluster.local:8585
+  apiBasePath: /api
+  publicUiUrl: http://rp-2607.localhost:18080/ui/
+  timeoutMs: 5000
+
+portfolio:
+  department: Post-Trade & Risk Technology
+  streams:
+    - id: ccd-regression-sit
+      project: REPLACE_WITH_AUTHORIZED_TEST_PROJECT
+      team: Clearing
+      name: CCD regression
+      environment: SIT
+      description: Continuous clearing cycle, full regression (Option B live pilot)
+      match:
+        pf.stream: ccd-regression
+        pf.env: sit
+      allowedRunTypes:
+        - regression
+      scopeKey: pf.scope
+      cadenceMinutes: 1440
+      graceMinutes: 120
+      criticalPassRate: 0.90
+      attentionDropPp: 2.0
+      scopeTolerance: 0.10

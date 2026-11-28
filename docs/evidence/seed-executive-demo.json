@@ -1,0 +1,5379 @@
+{
+  "mode": "execute",
+  "sdk_version": "2.0.2",
+  "endpoint": "http://rp-2607.localhost:18080",
+  "api_key": "<redacted>",
+  "dataset_marker": "exec-20261126-v1",
+  "anchor_utc": "2026-11-26T13:04:00Z",
+  "completed_at": "2026-11-26T13:04:33Z",
+  "projects_selected": [
+    "clearing",
+    "risk",
+    "trading"
+  ],
+  "total_launches": 60,
+  "total_scenarios": 1320,
+  "verified_count": 60,
+  "failed_count": 0,
+  "by_project": {
+    "clearing": {
+      "launches_verified": 20,
+      "scenarios_total": 423,
+      "launch_ids": [
+        4100,
+        4101,
+        4102,
+        4103,
+        4104,
+        4105,
+        4106,
+        4107,
+        4108,
+        4109,
+        4110,
+        4111,
+        4112,
+        4113,
+        4114,
+        4095,
+        4096,
+        4097,
+        4098,
+        4099
+      ]
+    },
+    "risk": {
+      "launches_verified": 18,
+      "scenarios_total": 430,
+      "launch_ids": [
+        4115,
+        4116,
+        4117,
+        4118,
+        4119,
+        4120,
+        4121,
+        4122,
+        4123,
+        4124,
+        4125,
+        4126,
+        4127,
+        4128,
+        4129,
+        4130,
+        4131,
+        4132
+      ]
+    },
+    "trading": {
+      "launches_verified": 22,
+      "scenarios_total": 467,
+      "launch_ids": [
+        4133,
+        4134,
+        4135,
+        4136,
+        4137,
+        4138,
+        4139,
+        4140,
+        4141,
+        4142,
+        4143,
+        4144,
+        4145,
+        4146,
+        4147,
+        4148,
+        4149,
+        4150,
+        4151,
+        4152,
+        4153,
+        4154
+      ]
+    }
+  },
+  "plan": [
+    {
+      "project": "clearing",
+      "stream_id": "ccd-regression-sit",
+      "label": "d5",
+      "launch_name": "ccd-regression-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "CCD-EOD",
+      "business_date": "2026-11-21",
+      "start_at": "2026-11-21T13:56:50Z",
+      "end_at": "2026-11-21T14:04:00Z",
+      "expected_status": "FAILED",
+      "total": 20,
+      "passed": 19,
+      "failed": 1,
+      "expected_defects": {
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ccd-regression-sit",
+      "label": "d4",
+      "launch_name": "ccd-regression-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "CCD-EOD",
+      "business_date": "2026-11-22",
+      "start_at": "2026-11-22T13:56:50Z",
+      "end_at": "2026-11-22T14:04:00Z",
+      "expected_status": "FAILED",
+      "total": 20,
+      "passed": 19,
+      "failed": 1,
+      "expected_defects": {
+        "system_issue": 1
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ccd-regression-sit",
+      "label": "d3",
+      "launch_name": "ccd-regression-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "CCD-EOD",
+      "business_date": "2026-11-23",
+      "start_at": "2026-11-23T13:56:50Z",
+      "end_at": "2026-11-23T14:04:00Z",
+      "expected_status": "FAILED",
+      "total": 20,
+      "passed": 18,
+      "failed": 2,
+      "expected_defects": {
+        "product_bug": 1,
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ccd-regression-sit",
+      "label": "d2",
+      "launch_name": "ccd-regression-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "CCD-EOD",
+      "business_date": "2026-11-24",
+      "start_at": "2026-11-24T13:56:50Z",
+      "end_at": "2026-11-24T14:04:00Z",
+      "expected_status": "FAILED",
+      "total": 20,
+      "passed": 19,
+      "failed": 1,
+      "expected_defects": {
+        "product_bug": 1
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ccd-regression-sit",
+      "label": "prev",
+      "launch_name": "ccd-regression-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "CCD-AM",
+      "business_date": "2026-11-26",
+      "start_at": "2026-11-26T12:14:50Z",
+      "end_at": "2026-11-26T12:22:00Z",
+      "expected_status": "FAILED",
+      "total": 20,
+      "passed": 18,
+      "failed": 2,
+      "expected_defects": {
+        "product_bug": 1,
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ccd-regression-sit",
+      "label": "latest",
+      "launch_name": "ccd-regression-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "CCD-EOD",
+      "business_date": "2026-11-26",
+      "start_at": "2026-11-26T12:31:50Z",
+      "end_at": "2026-11-26T12:39:00Z",
+      "expected_status": "FAILED",
+      "total": 20,
+      "passed": 16,
+      "failed": 4,
+      "expected_defects": {
+        "product_bug": 2,
+        "to_investigate": 2
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ccd-regression-sit",
+      "label": "debug",
+      "launch_name": "ccd-regression-sit-debug",
+      "mode": "DEBUG",
+      "run_type": "debug",
+      "cycle": "CCD-DEBUG",
+      "business_date": "2026-11-26",
+      "start_at": "2026-11-26T12:41:50Z",
+      "end_at": "2026-11-26T12:49:00Z",
+      "expected_status": "PASSED",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ccd-regression-sit",
+      "label": "adhoc",
+      "launch_name": "ccd-regression-sit-adhoc",
+      "mode": "DEFAULT",
+      "run_type": "adhoc",
+      "cycle": "CCD-ADHOC",
+      "business_date": "2026-11-26",
+      "start_at": "2026-11-26T12:48:50Z",
+      "end_at": "2026-11-26T12:56:00Z",
+      "expected_status": "PASSED",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ncd-settlement-uat",
+      "label": "d6",
+      "launch_name": "ncd-settlement-uat-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "NCD-EOD",
+      "business_date": "2026-11-20",
+      "start_at": "2026-11-20T14:55:10Z",
+      "end_at": "2026-11-20T15:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 22,
+      "failed": 3,
+      "expected_defects": {
+        "product_bug": 2,
+        "system_issue": 1
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ncd-settlement-uat",
+      "label": "d5",
+      "launch_name": "ncd-settlement-uat-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "NCD-EOD",
+      "business_date": "2026-11-21",
+      "start_at": "2026-11-21T14:55:10Z",
+      "end_at": "2026-11-21T15:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 23,
+      "failed": 2,
+      "expected_defects": {
+        "product_bug": 1,
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ncd-settlement-uat",
+      "label": "d4",
+      "launch_name": "ncd-settlement-uat-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "NCD-EOD",
+      "business_date": "2026-11-22",
+      "start_at": "2026-11-22T14:55:10Z",
+      "end_at": "2026-11-22T15:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 24,
+      "failed": 1,
+      "expected_defects": {
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ncd-settlement-uat",
+      "label": "d3",
+      "launch_name": "ncd-settlement-uat-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "NCD-EOD",
+      "business_date": "2026-11-23",
+      "start_at": "2026-11-23T14:55:10Z",
+      "end_at": "2026-11-23T15:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 24,
+      "failed": 1,
+      "expected_defects": {
+        "system_issue": 1
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ncd-settlement-uat",
+      "label": "d2",
+      "launch_name": "ncd-settlement-uat-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "NCD-EOD",
+      "business_date": "2026-11-24",
+      "start_at": "2026-11-24T14:55:10Z",
+      "end_at": "2026-11-24T15:04:00Z",
+      "expected_status": "PASSED",
+      "total": 25,
+      "passed": 25,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ncd-settlement-uat",
+      "label": "d1",
+      "launch_name": "ncd-settlement-uat-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "NCD-EOD",
+      "business_date": "2026-11-25",
+      "start_at": "2026-11-25T14:55:10Z",
+      "end_at": "2026-11-25T15:04:00Z",
+      "expected_status": "PASSED",
+      "total": 25,
+      "passed": 25,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ncd-settlement-uat",
+      "label": "latest",
+      "launch_name": "ncd-settlement-uat-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "NCD-EOD",
+      "business_date": "2026-11-26",
+      "start_at": "2026-11-26T10:55:10Z",
+      "end_at": "2026-11-26T11:04:00Z",
+      "expected_status": "PASSED",
+      "total": 25,
+      "passed": 25,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "clearing",
+      "stream_id": "clearing-eod-batch-preprod",
+      "label": "d5",
+      "launch_name": "clearing-eod-batch-preprod-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "EOD-BATCH",
+      "business_date": "2026-11-21",
+      "start_at": "2026-11-21T15:56:28Z",
+      "end_at": "2026-11-21T16:03:38Z",
+      "expected_status": "FAILED",
+      "total": 20,
+      "passed": 19,
+      "failed": 1,
+      "expected_defects": {
+        "system_issue": 1
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "clearing-eod-batch-preprod",
+      "label": "d4",
+      "launch_name": "clearing-eod-batch-preprod-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "EOD-BATCH",
+      "business_date": "2026-11-22",
+      "start_at": "2026-11-22T15:56:28Z",
+      "end_at": "2026-11-22T16:03:38Z",
+      "expected_status": "PASSED",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "clearing",
+      "stream_id": "clearing-eod-batch-preprod",
+      "label": "d2",
+      "launch_name": "clearing-eod-batch-preprod-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "EOD-BATCH",
+      "business_date": "2026-11-24",
+      "start_at": "2026-11-24T15:56:28Z",
+      "end_at": "2026-11-24T16:03:38Z",
+      "expected_status": "FAILED",
+      "total": 20,
+      "passed": 19,
+      "failed": 1,
+      "expected_defects": {
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "clearing-eod-batch-preprod",
+      "label": "d1",
+      "launch_name": "clearing-eod-batch-preprod-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "EOD-BATCH",
+      "business_date": "2026-11-25",
+      "start_at": "2026-11-25T15:56:28Z",
+      "end_at": "2026-11-25T16:03:38Z",
+      "expected_status": "PASSED",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "clearing",
+      "stream_id": "clearing-eod-batch-preprod",
+      "label": "interrupted",
+      "launch_name": "clearing-eod-batch-preprod-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "EOD-BATCH",
+      "business_date": "2026-11-26",
+      "start_at": "2026-11-26T12:15:28Z",
+      "end_at": "2026-11-26T12:18:38Z",
+      "expected_status": "INTERRUPTED",
+      "total": 8,
+      "passed": 6,
+      "failed": 2,
+      "expected_defects": {
+        "system_issue": 1,
+        "to_investigate": 1
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "var-engine-regression-sit",
+      "label": "d6",
+      "launch_name": "var-engine-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "VAR-EOD",
+      "business_date": "2026-11-20",
+      "start_at": "2026-11-20T13:55:10Z",
+      "end_at": "2026-11-20T14:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 24,
+      "failed": 1,
+      "expected_defects": {
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "var-engine-regression-sit",
+      "label": "d5",
+      "launch_name": "var-engine-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "VAR-EOD",
+      "business_date": "2026-11-21",
+      "start_at": "2026-11-21T13:55:10Z",
+      "end_at": "2026-11-21T14:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 24,
+      "failed": 1,
+      "expected_defects": {
+        "system_issue": 1
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "var-engine-regression-sit",
+      "label": "d4",
+      "launch_name": "var-engine-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "VAR-EOD",
+      "business_date": "2026-11-22",
+      "start_at": "2026-11-22T13:55:10Z",
+      "end_at": "2026-11-22T14:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 23,
+      "failed": 2,
+      "expected_defects": {
+        "product_bug": 1,
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "var-engine-regression-sit",
+      "label": "d3",
+      "launch_name": "var-engine-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "VAR-EOD",
+      "business_date": "2026-11-23",
+      "start_at": "2026-11-23T13:55:10Z",
+      "end_at": "2026-11-23T14:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 23,
+      "failed": 2,
+      "expected_defects": {
+        "product_bug": 1,
+        "system_issue": 1
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "var-engine-regression-sit",
+      "label": "d2",
+      "launch_name": "var-engine-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "VAR-EOD",
+      "business_date": "2026-11-24",
+      "start_at": "2026-11-24T13:55:10Z",
+      "end_at": "2026-11-24T14:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 22,
+      "failed": 3,
+      "expected_defects": {
+        "product_bug": 1,
+        "automation_bug": 1,
+        "system_issue": 1
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "var-engine-regression-sit",
+      "label": "d1",
+      "launch_name": "var-engine-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "VAR-EOD",
+      "business_date": "2026-11-25",
+      "start_at": "2026-11-25T13:55:10Z",
+      "end_at": "2026-11-25T14:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 21,
+      "failed": 4,
+      "expected_defects": {
+        "product_bug": 2,
+        "automation_bug": 1,
+        "to_investigate": 1
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "var-engine-regression-sit",
+      "label": "latest",
+      "launch_name": "var-engine-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "VAR-EOD",
+      "business_date": "2026-11-26",
+      "start_at": "2026-11-26T12:25:10Z",
+      "end_at": "2026-11-26T12:34:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 19,
+      "failed": 6,
+      "expected_defects": {
+        "product_bug": 2,
+        "automation_bug": 1,
+        "system_issue": 1,
+        "to_investigate": 2
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "var-engine-regression-sit",
+      "label": "adhoc",
+      "launch_name": "var-engine-sit-adhoc",
+      "mode": "DEFAULT",
+      "run_type": "adhoc",
+      "cycle": "VAR-ADHOC",
+      "business_date": "2026-11-26",
+      "start_at": "2026-11-26T12:45:10Z",
+      "end_at": "2026-11-26T12:54:00Z",
+      "expected_status": "PASSED",
+      "total": 25,
+      "passed": 25,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "risk",
+      "stream_id": "frtb-stress-uat",
+      "label": "d5",
+      "launch_name": "frtb-stress-uat-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "FRTB-STRESS",
+      "business_date": "2026-11-21",
+      "start_at": "2026-11-21T14:55:10Z",
+      "end_at": "2026-11-21T15:04:00Z",
+      "expected_status": "PASSED",
+      "total": 25,
+      "passed": 25,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "risk",
+      "stream_id": "frtb-stress-uat",
+      "label": "d4",
+      "launch_name": "frtb-stress-uat-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "FRTB-STRESS",
+      "business_date": "2026-11-22",
+      "start_at": "2026-11-22T14:55:10Z",
+      "end_at": "2026-11-22T15:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 24,
+      "failed": 1,
+      "expected_defects": {
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "frtb-stress-uat",
+      "label": "d3",
+      "launch_name": "frtb-stress-uat-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "FRTB-STRESS",
+      "business_date": "2026-11-23",
+      "start_at": "2026-11-23T14:55:10Z",
+      "end_at": "2026-11-23T15:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 24,
+      "failed": 1,
+      "expected_defects": {
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "frtb-stress-uat",
+      "label": "d2",
+      "launch_name": "frtb-stress-uat-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "FRTB-STRESS",
+      "business_date": "2026-11-24",
+      "start_at": "2026-11-24T14:55:10Z",
+      "end_at": "2026-11-24T15:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 24,
+      "failed": 1,
+      "expected_defects": {
+        "system_issue": 1
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "frtb-stress-uat",
+      "label": "d1",
+      "launch_name": "frtb-stress-uat-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "FRTB-STRESS",
+      "business_date": "2026-11-25",
+      "start_at": "2026-11-25T14:55:10Z",
+      "end_at": "2026-11-25T15:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 24,
+      "failed": 1,
+      "expected_defects": {
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "frtb-stress-uat",
+      "label": "latest",
+      "launch_name": "frtb-stress-uat-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "FRTB-STRESS",
+      "business_date": "2026-11-26",
+      "start_at": "2026-11-26T09:55:10Z",
+      "end_at": "2026-11-26T10:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 23,
+      "failed": 2,
+      "expected_defects": {
+        "automation_bug": 1,
+        "to_investigate": 1
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "margin-calc-smoke-staging",
+      "label": "d6",
+      "launch_name": "margin-calc-staging-smoke",
+      "mode": "DEFAULT",
+      "run_type": "smoke",
+      "cycle": "MARGIN-SMOKE",
+      "business_date": "2026-11-20",
+      "start_at": "2026-11-20T15:56:50Z",
+      "end_at": "2026-11-20T16:04:00Z",
+      "expected_status": "FAILED",
+      "total": 20,
+      "passed": 19,
+      "failed": 1,
+      "expected_defects": {
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "margin-calc-smoke-staging",
+      "label": "d4",
+      "launch_name": "margin-calc-staging-smoke",
+      "mode": "DEFAULT",
+      "run_type": "smoke",
+      "cycle": "MARGIN-SMOKE",
+      "business_date": "2026-11-22",
+      "start_at": "2026-11-22T15:56:50Z",
+      "end_at": "2026-11-22T16:04:00Z",
+      "expected_status": "PASSED",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "risk",
+      "stream_id": "margin-calc-smoke-staging",
+      "label": "d3",
+      "launch_name": "margin-calc-staging-smoke",
+      "mode": "DEFAULT",
+      "run_type": "smoke",
+      "cycle": "MARGIN-SMOKE",
+      "business_date": "2026-11-23",
+      "start_at": "2026-11-23T15:56:50Z",
+      "end_at": "2026-11-23T16:04:00Z",
+      "expected_status": "PASSED",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "risk",
+      "stream_id": "margin-calc-smoke-staging",
+      "label": "stale",
+      "launch_name": "margin-calc-staging-smoke",
+      "mode": "DEFAULT",
+      "run_type": "smoke",
+      "cycle": "MARGIN-SMOKE",
+      "business_date": "2026-11-24",
+      "start_at": "2026-11-24T22:56:50Z",
+      "end_at": "2026-11-24T23:04:00Z",
+      "expected_status": "PASSED",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "trading",
+      "stream_id": "oms-core-regression-sit",
+      "label": "d6",
+      "launch_name": "oms-core-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "OMS-EOD",
+      "business_date": "2026-11-20",
+      "start_at": "2026-11-20T13:55:10Z",
+      "end_at": "2026-11-20T14:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 23,
+      "failed": 2,
+      "expected_defects": {
+        "product_bug": 1,
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "oms-core-regression-sit",
+      "label": "d5",
+      "launch_name": "oms-core-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "OMS-EOD",
+      "business_date": "2026-11-21",
+      "start_at": "2026-11-21T13:55:10Z",
+      "end_at": "2026-11-21T14:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 23,
+      "failed": 2,
+      "expected_defects": {
+        "product_bug": 1,
+        "system_issue": 1
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "oms-core-regression-sit",
+      "label": "d4",
+      "launch_name": "oms-core-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "OMS-EOD",
+      "business_date": "2026-11-22",
+      "start_at": "2026-11-22T13:55:10Z",
+      "end_at": "2026-11-22T14:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 24,
+      "failed": 1,
+      "expected_defects": {
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "oms-core-regression-sit",
+      "label": "d3",
+      "launch_name": "oms-core-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "OMS-EOD",
+      "business_date": "2026-11-23",
+      "start_at": "2026-11-23T13:55:10Z",
+      "end_at": "2026-11-23T14:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 24,
+      "failed": 1,
+      "expected_defects": {
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "oms-core-regression-sit",
+      "label": "d2",
+      "launch_name": "oms-core-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "OMS-EOD",
+      "business_date": "2026-11-24",
+      "start_at": "2026-11-24T13:55:10Z",
+      "end_at": "2026-11-24T14:04:00Z",
+      "expected_status": "FAILED",
+      "total": 25,
+      "passed": 24,
+      "failed": 1,
+      "expected_defects": {
+        "system_issue": 1
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "oms-core-regression-sit",
+      "label": "d1",
+      "launch_name": "oms-core-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "OMS-EOD",
+      "business_date": "2026-11-25",
+      "start_at": "2026-11-25T13:55:10Z",
+      "end_at": "2026-11-25T14:04:00Z",
+      "expected_status": "PASSED",
+      "total": 25,
+      "passed": 25,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "trading",
+      "stream_id": "oms-core-regression-sit",
+      "label": "latest",
+      "launch_name": "oms-core-sit-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "OMS-EOD",
+      "business_date": "2026-11-26",
+      "start_at": "2026-11-26T11:55:10Z",
+      "end_at": "2026-11-26T12:04:00Z",
+      "expected_status": "PASSED",
+      "total": 25,
+      "passed": 25,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "trading",
+      "stream_id": "oms-core-regression-sit",
+      "label": "debug",
+      "launch_name": "oms-core-sit-debug",
+      "mode": "DEBUG",
+      "run_type": "debug",
+      "cycle": "OMS-DEBUG",
+      "business_date": "2026-11-26",
+      "start_at": "2026-11-26T12:35:10Z",
+      "end_at": "2026-11-26T12:44:00Z",
+      "expected_status": "PASSED",
+      "total": 25,
+      "passed": 25,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "trading",
+      "stream_id": "oms-core-regression-sit",
+      "label": "adhoc",
+      "launch_name": "oms-core-sit-adhoc",
+      "mode": "DEFAULT",
+      "run_type": "adhoc",
+      "cycle": "OMS-ADHOC",
+      "business_date": "2026-11-26",
+      "start_at": "2026-11-26T12:43:10Z",
+      "end_at": "2026-11-26T12:52:00Z",
+      "expected_status": "PASSED",
+      "total": 25,
+      "passed": 25,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "trading",
+      "stream_id": "fix-gateway-conformance-uat",
+      "label": "d5",
+      "launch_name": "fix-gateway-uat-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "FIX-CERT",
+      "business_date": "2026-11-21",
+      "start_at": "2026-11-21T14:56:50Z",
+      "end_at": "2026-11-21T15:04:00Z",
+      "expected_status": "FAILED",
+      "total": 20,
+      "passed": 19,
+      "failed": 1,
+      "expected_defects": {
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "fix-gateway-conformance-uat",
+      "label": "d4",
+      "launch_name": "fix-gateway-uat-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "FIX-CERT",
+      "business_date": "2026-11-22",
+      "start_at": "2026-11-22T14:56:50Z",
+      "end_at": "2026-11-22T15:04:00Z",
+      "expected_status": "FAILED",
+      "total": 20,
+      "passed": 19,
+      "failed": 1,
+      "expected_defects": {
+        "system_issue": 1
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "fix-gateway-conformance-uat",
+      "label": "d3",
+      "launch_name": "fix-gateway-uat-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "FIX-CERT",
+      "business_date": "2026-11-23",
+      "start_at": "2026-11-23T14:56:50Z",
+      "end_at": "2026-11-23T15:04:00Z",
+      "expected_status": "PASSED",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "trading",
+      "stream_id": "fix-gateway-conformance-uat",
+      "label": "d1",
+      "launch_name": "fix-gateway-uat-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "FIX-CERT",
+      "business_date": "2026-11-25",
+      "start_at": "2026-11-25T14:56:50Z",
+      "end_at": "2026-11-25T15:04:00Z",
+      "expected_status": "PASSED",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "trading",
+      "stream_id": "fix-gateway-conformance-uat",
+      "label": "latest",
+      "launch_name": "fix-gateway-uat-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "FIX-CERT",
+      "business_date": "2026-11-26",
+      "start_at": "2026-11-26T10:56:50Z",
+      "end_at": "2026-11-26T11:04:00Z",
+      "expected_status": "PASSED",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "trading",
+      "stream_id": "fix-gateway-conformance-uat",
+      "label": "running",
+      "launch_name": "fix-gateway-uat-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "FIX-CERT",
+      "business_date": "2026-11-26",
+      "start_at": "2026-11-26T12:56:00Z",
+      "end_at": null,
+      "expected_status": "IN_PROGRESS",
+      "total": 12,
+      "passed": 12,
+      "failed": 0,
+      "expected_defects": {}
+    },
+    {
+      "project": "trading",
+      "stream_id": "algo-pricing-preprod",
+      "label": "d5",
+      "launch_name": "algo-pricing-preprod-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "ALGO-PREPROD",
+      "business_date": "2026-11-21",
+      "start_at": "2026-11-21T15:56:50Z",
+      "end_at": "2026-11-21T16:04:00Z",
+      "expected_status": "FAILED",
+      "total": 20,
+      "passed": 19,
+      "failed": 1,
+      "expected_defects": {
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "algo-pricing-preprod",
+      "label": "d4",
+      "launch_name": "algo-pricing-preprod-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "ALGO-PREPROD",
+      "business_date": "2026-11-22",
+      "start_at": "2026-11-22T15:56:50Z",
+      "end_at": "2026-11-22T16:04:00Z",
+      "expected_status": "FAILED",
+      "total": 20,
+      "passed": 19,
+      "failed": 1,
+      "expected_defects": {
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "algo-pricing-preprod",
+      "label": "d3",
+      "launch_name": "algo-pricing-preprod-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "ALGO-PREPROD",
+      "business_date": "2026-11-23",
+      "start_at": "2026-11-23T15:56:50Z",
+      "end_at": "2026-11-23T16:04:00Z",
+      "expected_status": "FAILED",
+      "total": 20,
+      "passed": 19,
+      "failed": 1,
+      "expected_defects": {
+        "system_issue": 1
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "algo-pricing-preprod",
+      "label": "d2",
+      "launch_name": "algo-pricing-preprod-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "ALGO-PREPROD",
+      "business_date": "2026-11-24",
+      "start_at": "2026-11-24T15:56:50Z",
+      "end_at": "2026-11-24T16:04:00Z",
+      "expected_status": "FAILED",
+      "total": 20,
+      "passed": 18,
+      "failed": 2,
+      "expected_defects": {
+        "product_bug": 1,
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "algo-pricing-preprod",
+      "label": "d1",
+      "launch_name": "algo-pricing-preprod-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "ALGO-PREPROD",
+      "business_date": "2026-11-25",
+      "start_at": "2026-11-25T15:56:50Z",
+      "end_at": "2026-11-25T16:04:00Z",
+      "expected_status": "FAILED",
+      "total": 20,
+      "passed": 19,
+      "failed": 1,
+      "expected_defects": {
+        "automation_bug": 1
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "algo-pricing-preprod",
+      "label": "latest",
+      "launch_name": "algo-pricing-preprod-regression",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "cycle": "ALGO-PREPROD",
+      "business_date": "2026-11-26",
+      "start_at": "2026-11-26T12:16:50Z",
+      "end_at": "2026-11-26T12:24:00Z",
+      "expected_status": "FAILED",
+      "total": 20,
+      "passed": 15,
+      "failed": 5,
+      "expected_defects": {
+        "product_bug": 2,
+        "system_issue": 1,
+        "to_investigate": 2
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "dropcopy-recon-sit",
+      "label": "adhoc",
+      "launch_name": "dropcopy-recon-sit-adhoc",
+      "mode": "DEFAULT",
+      "run_type": "adhoc",
+      "cycle": "DC-ADHOC",
+      "business_date": "2026-11-26",
+      "start_at": "2026-11-26T12:00:10Z",
+      "end_at": "2026-11-26T12:04:00Z",
+      "expected_status": "PASSED",
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "expected_defects": {}
+    }
+  ],
+  "results": [
+    {
+      "project": "clearing",
+      "stream_id": "ccd-regression-sit",
+      "label": "d5",
+      "status": "verified",
+      "launch_id": 4100,
+      "launch_uuid": "b54573ed-11b8-408e-82d0-1cbbecc2b9b1",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-21",
+      "cycle": "CCD-EOD",
+      "verified_get": {
+        "id": 4100,
+        "uuid": "b54573ed-11b8-408e-82d0-1cbbecc2b9b1",
+        "name": "ccd-regression-sit-regression",
+        "number": 1,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795269410331,
+        "endTime": 1795269840331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "passed": 19,
+            "failed": 1
+          },
+          "defects": {
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.stream",
+            "value": "ccd-regression"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d5"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-21"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "CCD-EOD"
+          }
+        ]
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ccd-regression-sit",
+      "label": "d4",
+      "status": "verified",
+      "launch_id": 4101,
+      "launch_uuid": "1c3ccb27-9f30-4b21-b953-116f2471c3df",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-22",
+      "cycle": "CCD-EOD",
+      "verified_get": {
+        "id": 4101,
+        "uuid": "1c3ccb27-9f30-4b21-b953-116f2471c3df",
+        "name": "ccd-regression-sit-regression",
+        "number": 2,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795355810331,
+        "endTime": 1795356240331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "failed": 1,
+            "passed": 19
+          },
+          "defects": {
+            "system_issue": {
+              "total": 1,
+              "si001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.stream",
+            "value": "ccd-regression"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d4"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-22"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "CCD-EOD"
+          }
+        ]
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ccd-regression-sit",
+      "label": "d3",
+      "status": "verified",
+      "launch_id": 4102,
+      "launch_uuid": "04dc2e0c-9753-422b-a18a-43f1afc5a527",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-23",
+      "cycle": "CCD-EOD",
+      "verified_get": {
+        "id": 4102,
+        "uuid": "04dc2e0c-9753-422b-a18a-43f1afc5a527",
+        "name": "ccd-regression-sit-regression",
+        "number": 3,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795442210331,
+        "endTime": 1795442640331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "passed": 18,
+            "failed": 2
+          },
+          "defects": {
+            "product_bug": {
+              "total": 1,
+              "pb001": 1
+            },
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.seed_step",
+            "value": "d3"
+          },
+          {
+            "key": "pf.stream",
+            "value": "ccd-regression"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-23"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "CCD-EOD"
+          }
+        ]
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ccd-regression-sit",
+      "label": "d2",
+      "status": "verified",
+      "launch_id": 4103,
+      "launch_uuid": "a0a9c2ab-5259-48dd-9d37-f7b45edee5f8",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-24",
+      "cycle": "CCD-EOD",
+      "verified_get": {
+        "id": 4103,
+        "uuid": "a0a9c2ab-5259-48dd-9d37-f7b45edee5f8",
+        "name": "ccd-regression-sit-regression",
+        "number": 4,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795528610331,
+        "endTime": 1795529040331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "failed": 1,
+            "passed": 19
+          },
+          "defects": {
+            "product_bug": {
+              "total": 1,
+              "pb001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.seed_step",
+            "value": "d2"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.stream",
+            "value": "ccd-regression"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-24"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "CCD-EOD"
+          }
+        ]
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ccd-regression-sit",
+      "label": "prev",
+      "status": "verified",
+      "launch_id": 4104,
+      "launch_uuid": "6cd6f464-7b07-4e4f-bafc-8dbcde6a3fcc",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-26",
+      "cycle": "CCD-AM",
+      "verified_get": {
+        "id": 4104,
+        "uuid": "6cd6f464-7b07-4e4f-bafc-8dbcde6a3fcc",
+        "name": "ccd-regression-sit-regression",
+        "number": 5,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795695290331,
+        "endTime": 1795695720331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "passed": 18,
+            "failed": 2
+          },
+          "defects": {
+            "product_bug": {
+              "total": 1,
+              "pb001": 1
+            },
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.stream",
+            "value": "ccd-regression"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "prev"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "CCD-AM"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-26"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ccd-regression-sit",
+      "label": "latest",
+      "status": "verified",
+      "launch_id": 4105,
+      "launch_uuid": "24a2f043-31cc-4f65-8c07-a2125da799b5",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-26",
+      "cycle": "CCD-EOD",
+      "verified_get": {
+        "id": 4105,
+        "uuid": "24a2f043-31cc-4f65-8c07-a2125da799b5",
+        "name": "ccd-regression-sit-regression",
+        "number": 6,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795696310331,
+        "endTime": 1795696740331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "passed": 16,
+            "failed": 4
+          },
+          "defects": {
+            "product_bug": {
+              "total": 2,
+              "pb001": 2
+            },
+            "to_investigate": {
+              "total": 2,
+              "ti001": 2
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.stream",
+            "value": "ccd-regression"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "latest"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-26"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "CCD-EOD"
+          }
+        ]
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ccd-regression-sit",
+      "label": "debug",
+      "status": "verified",
+      "launch_id": 4106,
+      "launch_uuid": "16535be9-a2b5-4926-a1a6-141dd74c25c0",
+      "launch_status": "PASSED",
+      "mode": "DEBUG",
+      "run_type": "debug",
+      "business_date": "2026-11-26",
+      "cycle": "CCD-DEBUG",
+      "verified_get": {
+        "id": 4106,
+        "uuid": "16535be9-a2b5-4926-a1a6-141dd74c25c0",
+        "name": "ccd-regression-sit-debug",
+        "number": 1,
+        "status": "PASSED",
+        "mode": "DEBUG",
+        "startTime": 1795696910331,
+        "endTime": 1795697340331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "passed": 20
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.stream",
+            "value": "ccd-regression"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-26"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "CCD-DEBUG"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "debug"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "debug"
+          }
+        ]
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ccd-regression-sit",
+      "label": "adhoc",
+      "status": "verified",
+      "launch_id": 4107,
+      "launch_uuid": "9806641d-bc40-4b7c-b030-508fb4bebd3f",
+      "launch_status": "PASSED",
+      "mode": "DEFAULT",
+      "run_type": "adhoc",
+      "business_date": "2026-11-26",
+      "cycle": "CCD-ADHOC",
+      "verified_get": {
+        "id": 4107,
+        "uuid": "9806641d-bc40-4b7c-b030-508fb4bebd3f",
+        "name": "ccd-regression-sit-adhoc",
+        "number": 1,
+        "status": "PASSED",
+        "mode": "DEFAULT",
+        "startTime": 1795697330331,
+        "endTime": 1795697760331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "passed": 20
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.stream",
+            "value": "ccd-regression"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "adhoc"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "adhoc"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-26"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "CCD-ADHOC"
+          }
+        ]
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ncd-settlement-uat",
+      "label": "d6",
+      "status": "verified",
+      "launch_id": 4108,
+      "launch_uuid": "743e440b-bc26-4963-94d4-3bc0a1603967",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-20",
+      "cycle": "NCD-EOD",
+      "verified_get": {
+        "id": 4108,
+        "uuid": "743e440b-bc26-4963-94d4-3bc0a1603967",
+        "name": "ncd-settlement-uat-regression",
+        "number": 1,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795186510331,
+        "endTime": 1795187040331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "passed": 22,
+            "failed": 3
+          },
+          "defects": {
+            "system_issue": {
+              "total": 1,
+              "si001": 1
+            },
+            "product_bug": {
+              "total": 2,
+              "pb001": 2
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-20"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "uat"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "NCD-EOD"
+          },
+          {
+            "key": "pf.stream",
+            "value": "ncd-settlement"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d6"
+          }
+        ]
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ncd-settlement-uat",
+      "label": "d5",
+      "status": "verified",
+      "launch_id": 4109,
+      "launch_uuid": "baf21f50-2830-41f8-9a9d-2015f65bf6cd",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-21",
+      "cycle": "NCD-EOD",
+      "verified_get": {
+        "id": 4109,
+        "uuid": "baf21f50-2830-41f8-9a9d-2015f65bf6cd",
+        "name": "ncd-settlement-uat-regression",
+        "number": 2,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795272910331,
+        "endTime": 1795273440331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "failed": 2,
+            "passed": 23
+          },
+          "defects": {
+            "product_bug": {
+              "total": 1,
+              "pb001": 1
+            },
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.seed_step",
+            "value": "d5"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "uat"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "NCD-EOD"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-21"
+          },
+          {
+            "key": "pf.stream",
+            "value": "ncd-settlement"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ncd-settlement-uat",
+      "label": "d4",
+      "status": "verified",
+      "launch_id": 4110,
+      "launch_uuid": "cedeef6d-fba8-42d2-9748-7f0416eeeafb",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-22",
+      "cycle": "NCD-EOD",
+      "verified_get": {
+        "id": 4110,
+        "uuid": "cedeef6d-fba8-42d2-9748-7f0416eeeafb",
+        "name": "ncd-settlement-uat-regression",
+        "number": 3,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795359310331,
+        "endTime": 1795359840331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "failed": 1,
+            "passed": 24
+          },
+          "defects": {
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.env",
+            "value": "uat"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d4"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "NCD-EOD"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-22"
+          },
+          {
+            "key": "pf.stream",
+            "value": "ncd-settlement"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ncd-settlement-uat",
+      "label": "d3",
+      "status": "verified",
+      "launch_id": 4111,
+      "launch_uuid": "13c45f7f-d1ff-4c03-9732-89f177c8a3b1",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-23",
+      "cycle": "NCD-EOD",
+      "verified_get": {
+        "id": 4111,
+        "uuid": "13c45f7f-d1ff-4c03-9732-89f177c8a3b1",
+        "name": "ncd-settlement-uat-regression",
+        "number": 4,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795445710331,
+        "endTime": 1795446240331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "failed": 1,
+            "passed": 24
+          },
+          "defects": {
+            "system_issue": {
+              "total": 1,
+              "si001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.seed_step",
+            "value": "d3"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "uat"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "NCD-EOD"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-23"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.stream",
+            "value": "ncd-settlement"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ncd-settlement-uat",
+      "label": "d2",
+      "status": "verified",
+      "launch_id": 4112,
+      "launch_uuid": "2cb94630-20cb-494c-a83f-2805b589649d",
+      "launch_status": "PASSED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-24",
+      "cycle": "NCD-EOD",
+      "verified_get": {
+        "id": 4112,
+        "uuid": "2cb94630-20cb-494c-a83f-2805b589649d",
+        "name": "ncd-settlement-uat-regression",
+        "number": 5,
+        "status": "PASSED",
+        "mode": "DEFAULT",
+        "startTime": 1795532110331,
+        "endTime": 1795532640331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "passed": 25
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.seed_step",
+            "value": "d2"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "uat"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "NCD-EOD"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-24"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.stream",
+            "value": "ncd-settlement"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ncd-settlement-uat",
+      "label": "d1",
+      "status": "verified",
+      "launch_id": 4113,
+      "launch_uuid": "95aad196-f091-49b6-ae15-bd0123622489",
+      "launch_status": "PASSED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-25",
+      "cycle": "NCD-EOD",
+      "verified_get": {
+        "id": 4113,
+        "uuid": "95aad196-f091-49b6-ae15-bd0123622489",
+        "name": "ncd-settlement-uat-regression",
+        "number": 6,
+        "status": "PASSED",
+        "mode": "DEFAULT",
+        "startTime": 1795618510331,
+        "endTime": 1795619040331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "passed": 25
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "uat"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "NCD-EOD"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d1"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.stream",
+            "value": "ncd-settlement"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-25"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "ncd-settlement-uat",
+      "label": "latest",
+      "status": "verified",
+      "launch_id": 4114,
+      "launch_uuid": "1eab935d-27ce-46e1-b0fd-ab270aa5ba40",
+      "launch_status": "PASSED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-26",
+      "cycle": "NCD-EOD",
+      "verified_get": {
+        "id": 4114,
+        "uuid": "1eab935d-27ce-46e1-b0fd-ab270aa5ba40",
+        "name": "ncd-settlement-uat-regression",
+        "number": 7,
+        "status": "PASSED",
+        "mode": "DEFAULT",
+        "startTime": 1795690510331,
+        "endTime": 1795691040331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "passed": 25
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "uat"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "NCD-EOD"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "latest"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.stream",
+            "value": "ncd-settlement"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-26"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "clearing-eod-batch-preprod",
+      "label": "d5",
+      "status": "verified",
+      "launch_id": 4095,
+      "launch_uuid": "cf9e5a3e-3127-428e-a2a2-f6e0a3c5d199",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-21",
+      "cycle": "EOD-BATCH",
+      "verified_get": {
+        "id": 4095,
+        "uuid": "cf9e5a3e-3127-428e-a2a2-f6e0a3c5d199",
+        "name": "clearing-eod-batch-preprod-regression",
+        "number": 1,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795276588141,
+        "endTime": 1795277018141,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "failed": 1,
+            "passed": 19
+          },
+          "defects": {
+            "system_issue": {
+              "total": 1,
+              "si001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.seed_step",
+            "value": "d5"
+          },
+          {
+            "key": "pf.stream",
+            "value": "clearing-eod-batch"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "preprod"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-21"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "EOD-BATCH"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "clearing-eod-batch-preprod",
+      "label": "d4",
+      "status": "verified",
+      "launch_id": 4096,
+      "launch_uuid": "f2bd7415-1a13-4042-972a-2ac4ede3cda8",
+      "launch_status": "PASSED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-22",
+      "cycle": "EOD-BATCH",
+      "verified_get": {
+        "id": 4096,
+        "uuid": "f2bd7415-1a13-4042-972a-2ac4ede3cda8",
+        "name": "clearing-eod-batch-preprod-regression",
+        "number": 2,
+        "status": "PASSED",
+        "mode": "DEFAULT",
+        "startTime": 1795362988141,
+        "endTime": 1795363418141,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "passed": 20
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.stream",
+            "value": "clearing-eod-batch"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "preprod"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d4"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-22"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "EOD-BATCH"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "clearing-eod-batch-preprod",
+      "label": "d2",
+      "status": "verified",
+      "launch_id": 4097,
+      "launch_uuid": "d9f6232d-eb3e-4c04-bbef-d3137e77d813",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-24",
+      "cycle": "EOD-BATCH",
+      "verified_get": {
+        "id": 4097,
+        "uuid": "d9f6232d-eb3e-4c04-bbef-d3137e77d813",
+        "name": "clearing-eod-batch-preprod-regression",
+        "number": 3,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795535788141,
+        "endTime": 1795536218141,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "failed": 1,
+            "passed": 19
+          },
+          "defects": {
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.seed_step",
+            "value": "d2"
+          },
+          {
+            "key": "pf.stream",
+            "value": "clearing-eod-batch"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "preprod"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-24"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "EOD-BATCH"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "clearing-eod-batch-preprod",
+      "label": "d1",
+      "status": "verified",
+      "launch_id": 4098,
+      "launch_uuid": "f5e3ce9d-6195-4b8e-add3-12d0d6996fa8",
+      "launch_status": "PASSED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-25",
+      "cycle": "EOD-BATCH",
+      "verified_get": {
+        "id": 4098,
+        "uuid": "f5e3ce9d-6195-4b8e-add3-12d0d6996fa8",
+        "name": "clearing-eod-batch-preprod-regression",
+        "number": 4,
+        "status": "PASSED",
+        "mode": "DEFAULT",
+        "startTime": 1795622188141,
+        "endTime": 1795622618141,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "passed": 20
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.stream",
+            "value": "clearing-eod-batch"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "preprod"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d1"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "EOD-BATCH"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-25"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "clearing",
+      "stream_id": "clearing-eod-batch-preprod",
+      "label": "interrupted",
+      "status": "verified",
+      "launch_id": 4099,
+      "launch_uuid": "56b5e539-a536-422c-8f61-675910a24e85",
+      "launch_status": "INTERRUPTED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-26",
+      "cycle": "EOD-BATCH",
+      "verified_get": {
+        "id": 4099,
+        "uuid": "56b5e539-a536-422c-8f61-675910a24e85",
+        "name": "clearing-eod-batch-preprod-regression",
+        "number": 5,
+        "status": "INTERRUPTED",
+        "mode": "DEFAULT",
+        "startTime": 1795695328141,
+        "endTime": 1795695518141,
+        "statistics": {
+          "executions": {
+            "total": 8,
+            "failed": 2,
+            "passed": 6
+          },
+          "defects": {
+            "system_issue": {
+              "total": 1,
+              "si001": 1
+            },
+            "to_investigate": {
+              "total": 1,
+              "ti001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.stream",
+            "value": "clearing-eod-batch"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "preprod"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "interrupted"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-26"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "EOD-BATCH"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "var-engine-regression-sit",
+      "label": "d6",
+      "status": "verified",
+      "launch_id": 4115,
+      "launch_uuid": "013e53e2-f2dd-4b92-9c9e-ca4bcdb95846",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-20",
+      "cycle": "VAR-EOD",
+      "verified_get": {
+        "id": 4115,
+        "uuid": "013e53e2-f2dd-4b92-9c9e-ca4bcdb95846",
+        "name": "var-engine-sit-regression",
+        "number": 1,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795182910331,
+        "endTime": 1795183440331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "failed": 1,
+            "passed": 24
+          },
+          "defects": {
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-20"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "VAR-EOD"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d6"
+          },
+          {
+            "key": "pf.stream",
+            "value": "var-engine"
+          }
+        ]
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "var-engine-regression-sit",
+      "label": "d5",
+      "status": "verified",
+      "launch_id": 4116,
+      "launch_uuid": "3a0e6699-2deb-4252-b0f6-1c8c04b19ffe",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-21",
+      "cycle": "VAR-EOD",
+      "verified_get": {
+        "id": 4116,
+        "uuid": "3a0e6699-2deb-4252-b0f6-1c8c04b19ffe",
+        "name": "var-engine-sit-regression",
+        "number": 2,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795269310331,
+        "endTime": 1795269840331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "passed": 24,
+            "failed": 1
+          },
+          "defects": {
+            "system_issue": {
+              "total": 1,
+              "si001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d5"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-21"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "VAR-EOD"
+          },
+          {
+            "key": "pf.stream",
+            "value": "var-engine"
+          }
+        ]
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "var-engine-regression-sit",
+      "label": "d4",
+      "status": "verified",
+      "launch_id": 4117,
+      "launch_uuid": "f524b414-c188-4f38-b90f-685dbe8ad330",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-22",
+      "cycle": "VAR-EOD",
+      "verified_get": {
+        "id": 4117,
+        "uuid": "f524b414-c188-4f38-b90f-685dbe8ad330",
+        "name": "var-engine-sit-regression",
+        "number": 3,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795355710331,
+        "endTime": 1795356240331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "failed": 2,
+            "passed": 23
+          },
+          "defects": {
+            "product_bug": {
+              "total": 1,
+              "pb001": 1
+            },
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d4"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-22"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "VAR-EOD"
+          },
+          {
+            "key": "pf.stream",
+            "value": "var-engine"
+          }
+        ]
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "var-engine-regression-sit",
+      "label": "d3",
+      "status": "verified",
+      "launch_id": 4118,
+      "launch_uuid": "d283c3c5-5337-430d-aac1-ce0f51524c70",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-23",
+      "cycle": "VAR-EOD",
+      "verified_get": {
+        "id": 4118,
+        "uuid": "d283c3c5-5337-430d-aac1-ce0f51524c70",
+        "name": "var-engine-sit-regression",
+        "number": 4,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795442110331,
+        "endTime": 1795442640331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "passed": 23,
+            "failed": 2
+          },
+          "defects": {
+            "system_issue": {
+              "total": 1,
+              "si001": 1
+            },
+            "product_bug": {
+              "total": 1,
+              "pb001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.seed_step",
+            "value": "d3"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-23"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "VAR-EOD"
+          },
+          {
+            "key": "pf.stream",
+            "value": "var-engine"
+          }
+        ]
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "var-engine-regression-sit",
+      "label": "d2",
+      "status": "verified",
+      "launch_id": 4119,
+      "launch_uuid": "bcd28b8f-9e99-442a-897f-8710b5319db4",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-24",
+      "cycle": "VAR-EOD",
+      "verified_get": {
+        "id": 4119,
+        "uuid": "bcd28b8f-9e99-442a-897f-8710b5319db4",
+        "name": "var-engine-sit-regression",
+        "number": 5,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795528510331,
+        "endTime": 1795529040331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "failed": 3,
+            "passed": 22
+          },
+          "defects": {
+            "system_issue": {
+              "total": 1,
+              "si001": 1
+            },
+            "product_bug": {
+              "total": 1,
+              "pb001": 1
+            },
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.seed_step",
+            "value": "d2"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-24"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "VAR-EOD"
+          },
+          {
+            "key": "pf.stream",
+            "value": "var-engine"
+          }
+        ]
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "var-engine-regression-sit",
+      "label": "d1",
+      "status": "verified",
+      "launch_id": 4120,
+      "launch_uuid": "b09bf6bb-9d2f-4799-b81d-70203719d208",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-25",
+      "cycle": "VAR-EOD",
+      "verified_get": {
+        "id": 4120,
+        "uuid": "b09bf6bb-9d2f-4799-b81d-70203719d208",
+        "name": "var-engine-sit-regression",
+        "number": 6,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795614910331,
+        "endTime": 1795615440331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "passed": 21,
+            "failed": 4
+          },
+          "defects": {
+            "product_bug": {
+              "total": 2,
+              "pb001": 2
+            },
+            "to_investigate": {
+              "total": 1,
+              "ti001": 1
+            },
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d1"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-25"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "VAR-EOD"
+          },
+          {
+            "key": "pf.stream",
+            "value": "var-engine"
+          }
+        ]
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "var-engine-regression-sit",
+      "label": "latest",
+      "status": "verified",
+      "launch_id": 4121,
+      "launch_uuid": "705826b9-806d-4304-a25a-4479f01f2407",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-26",
+      "cycle": "VAR-EOD",
+      "verified_get": {
+        "id": 4121,
+        "uuid": "705826b9-806d-4304-a25a-4479f01f2407",
+        "name": "var-engine-sit-regression",
+        "number": 7,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795695910331,
+        "endTime": 1795696440331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "failed": 6,
+            "passed": 19
+          },
+          "defects": {
+            "system_issue": {
+              "total": 1,
+              "si001": 1
+            },
+            "product_bug": {
+              "total": 2,
+              "pb001": 2
+            },
+            "to_investigate": {
+              "total": 2,
+              "ti001": 2
+            },
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "latest"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-26"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "VAR-EOD"
+          },
+          {
+            "key": "pf.stream",
+            "value": "var-engine"
+          }
+        ]
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "var-engine-regression-sit",
+      "label": "adhoc",
+      "status": "verified",
+      "launch_id": 4122,
+      "launch_uuid": "fd81367b-ed42-4aba-b111-8e77ced20f2c",
+      "launch_status": "PASSED",
+      "mode": "DEFAULT",
+      "run_type": "adhoc",
+      "business_date": "2026-11-26",
+      "cycle": "VAR-ADHOC",
+      "verified_get": {
+        "id": 4122,
+        "uuid": "fd81367b-ed42-4aba-b111-8e77ced20f2c",
+        "name": "var-engine-sit-adhoc",
+        "number": 1,
+        "status": "PASSED",
+        "mode": "DEFAULT",
+        "startTime": 1795697110331,
+        "endTime": 1795697640331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "passed": 25
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.cycle",
+            "value": "VAR-ADHOC"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "adhoc"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "adhoc"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-26"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.stream",
+            "value": "var-engine"
+          }
+        ]
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "frtb-stress-uat",
+      "label": "d5",
+      "status": "verified",
+      "launch_id": 4123,
+      "launch_uuid": "10a07920-a5a0-4361-932e-8ae0c328572f",
+      "launch_status": "PASSED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-21",
+      "cycle": "FRTB-STRESS",
+      "verified_get": {
+        "id": 4123,
+        "uuid": "10a07920-a5a0-4361-932e-8ae0c328572f",
+        "name": "frtb-stress-uat-regression",
+        "number": 1,
+        "status": "PASSED",
+        "mode": "DEFAULT",
+        "startTime": 1795272910331,
+        "endTime": 1795273440331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "passed": 25
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "uat"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d5"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-21"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.stream",
+            "value": "frtb-stress"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "FRTB-STRESS"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "frtb-stress-uat",
+      "label": "d4",
+      "status": "verified",
+      "launch_id": 4124,
+      "launch_uuid": "dfa9e7f2-b442-4f03-aa42-b97be0ceaec7",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-22",
+      "cycle": "FRTB-STRESS",
+      "verified_get": {
+        "id": 4124,
+        "uuid": "dfa9e7f2-b442-4f03-aa42-b97be0ceaec7",
+        "name": "frtb-stress-uat-regression",
+        "number": 2,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795359310331,
+        "endTime": 1795359840331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "failed": 1,
+            "passed": 24
+          },
+          "defects": {
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "uat"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d4"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-22"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.stream",
+            "value": "frtb-stress"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "FRTB-STRESS"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "frtb-stress-uat",
+      "label": "d3",
+      "status": "verified",
+      "launch_id": 4125,
+      "launch_uuid": "d856755d-116c-4258-9b07-254befe31561",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-23",
+      "cycle": "FRTB-STRESS",
+      "verified_get": {
+        "id": 4125,
+        "uuid": "d856755d-116c-4258-9b07-254befe31561",
+        "name": "frtb-stress-uat-regression",
+        "number": 3,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795445710331,
+        "endTime": 1795446240331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "failed": 1,
+            "passed": 24
+          },
+          "defects": {
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.seed_step",
+            "value": "d3"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "uat"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-23"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.stream",
+            "value": "frtb-stress"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "FRTB-STRESS"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "frtb-stress-uat",
+      "label": "d2",
+      "status": "verified",
+      "launch_id": 4126,
+      "launch_uuid": "105851a9-f524-4ae6-9342-a49fb837dff3",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-24",
+      "cycle": "FRTB-STRESS",
+      "verified_get": {
+        "id": 4126,
+        "uuid": "105851a9-f524-4ae6-9342-a49fb837dff3",
+        "name": "frtb-stress-uat-regression",
+        "number": 4,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795532110331,
+        "endTime": 1795532640331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "failed": 1,
+            "passed": 24
+          },
+          "defects": {
+            "system_issue": {
+              "total": 1,
+              "si001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.seed_step",
+            "value": "d2"
+          },
+          {
+            "key": "pf.env",
+            "value": "uat"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-24"
+          },
+          {
+            "key": "pf.stream",
+            "value": "frtb-stress"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "FRTB-STRESS"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "frtb-stress-uat",
+      "label": "d1",
+      "status": "verified",
+      "launch_id": 4127,
+      "launch_uuid": "d015bc7f-710b-4938-90d6-071687f3b45c",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-25",
+      "cycle": "FRTB-STRESS",
+      "verified_get": {
+        "id": 4127,
+        "uuid": "d015bc7f-710b-4938-90d6-071687f3b45c",
+        "name": "frtb-stress-uat-regression",
+        "number": 5,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795618510331,
+        "endTime": 1795619040331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "failed": 1,
+            "passed": 24
+          },
+          "defects": {
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.env",
+            "value": "uat"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d1"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.stream",
+            "value": "frtb-stress"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-25"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "FRTB-STRESS"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "frtb-stress-uat",
+      "label": "latest",
+      "status": "verified",
+      "launch_id": 4128,
+      "launch_uuid": "a3d76cde-7b00-4fb0-a6f3-39992c565d87",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-26",
+      "cycle": "FRTB-STRESS",
+      "verified_get": {
+        "id": 4128,
+        "uuid": "a3d76cde-7b00-4fb0-a6f3-39992c565d87",
+        "name": "frtb-stress-uat-regression",
+        "number": 6,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795686910331,
+        "endTime": 1795687440331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "passed": 23,
+            "failed": 2
+          },
+          "defects": {
+            "to_investigate": {
+              "total": 1,
+              "ti001": 1
+            },
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.env",
+            "value": "uat"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "latest"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-26"
+          },
+          {
+            "key": "pf.stream",
+            "value": "frtb-stress"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "FRTB-STRESS"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "margin-calc-smoke-staging",
+      "label": "d6",
+      "status": "verified",
+      "launch_id": 4129,
+      "launch_uuid": "fc24f246-e7c8-438b-bd3c-8edfb5080460",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "smoke",
+      "business_date": "2026-11-20",
+      "cycle": "MARGIN-SMOKE",
+      "verified_get": {
+        "id": 4129,
+        "uuid": "fc24f246-e7c8-438b-bd3c-8edfb5080460",
+        "name": "margin-calc-staging-smoke",
+        "number": 1,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795190210331,
+        "endTime": 1795190640331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "passed": 19,
+            "failed": 1
+          },
+          "defects": {
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.env",
+            "value": "staging"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "smoke"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-20"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "MARGIN-SMOKE"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d6"
+          },
+          {
+            "key": "pf.stream",
+            "value": "margin-calc"
+          }
+        ]
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "margin-calc-smoke-staging",
+      "label": "d4",
+      "status": "verified",
+      "launch_id": 4130,
+      "launch_uuid": "d750bb65-7236-4894-af52-e2b562a890f5",
+      "launch_status": "PASSED",
+      "mode": "DEFAULT",
+      "run_type": "smoke",
+      "business_date": "2026-11-22",
+      "cycle": "MARGIN-SMOKE",
+      "verified_get": {
+        "id": 4130,
+        "uuid": "d750bb65-7236-4894-af52-e2b562a890f5",
+        "name": "margin-calc-staging-smoke",
+        "number": 2,
+        "status": "PASSED",
+        "mode": "DEFAULT",
+        "startTime": 1795363010331,
+        "endTime": 1795363440331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "passed": 20
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.env",
+            "value": "staging"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "smoke"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d4"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-22"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "MARGIN-SMOKE"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.stream",
+            "value": "margin-calc"
+          }
+        ]
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "margin-calc-smoke-staging",
+      "label": "d3",
+      "status": "verified",
+      "launch_id": 4131,
+      "launch_uuid": "3ce561a2-6873-4f54-bee6-20b65f34a104",
+      "launch_status": "PASSED",
+      "mode": "DEFAULT",
+      "run_type": "smoke",
+      "business_date": "2026-11-23",
+      "cycle": "MARGIN-SMOKE",
+      "verified_get": {
+        "id": 4131,
+        "uuid": "3ce561a2-6873-4f54-bee6-20b65f34a104",
+        "name": "margin-calc-staging-smoke",
+        "number": 3,
+        "status": "PASSED",
+        "mode": "DEFAULT",
+        "startTime": 1795449410331,
+        "endTime": 1795449840331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "passed": 20
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "smoke"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d3"
+          },
+          {
+            "key": "pf.env",
+            "value": "staging"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-23"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "MARGIN-SMOKE"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.stream",
+            "value": "margin-calc"
+          }
+        ]
+      }
+    },
+    {
+      "project": "risk",
+      "stream_id": "margin-calc-smoke-staging",
+      "label": "stale",
+      "status": "verified",
+      "launch_id": 4132,
+      "launch_uuid": "e328187d-3a19-49b5-8971-c52849373243",
+      "launch_status": "PASSED",
+      "mode": "DEFAULT",
+      "run_type": "smoke",
+      "business_date": "2026-11-24",
+      "cycle": "MARGIN-SMOKE",
+      "verified_get": {
+        "id": 4132,
+        "uuid": "e328187d-3a19-49b5-8971-c52849373243",
+        "name": "margin-calc-staging-smoke",
+        "number": 4,
+        "status": "PASSED",
+        "mode": "DEFAULT",
+        "startTime": 1795561010331,
+        "endTime": 1795561440331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "passed": 20
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "smoke"
+          },
+          {
+            "key": "pf.env",
+            "value": "staging"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-24"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "MARGIN-SMOKE"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.stream",
+            "value": "margin-calc"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "stale"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "oms-core-regression-sit",
+      "label": "d6",
+      "status": "verified",
+      "launch_id": 4133,
+      "launch_uuid": "791cc675-479a-46e2-93a5-ace3ece65b6b",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-20",
+      "cycle": "OMS-EOD",
+      "verified_get": {
+        "id": 4133,
+        "uuid": "791cc675-479a-46e2-93a5-ace3ece65b6b",
+        "name": "oms-core-sit-regression",
+        "number": 1,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795182910331,
+        "endTime": 1795183440331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "failed": 2,
+            "passed": 23
+          },
+          "defects": {
+            "product_bug": {
+              "total": 1,
+              "pb001": 1
+            },
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-20"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "OMS-EOD"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d6"
+          },
+          {
+            "key": "pf.stream",
+            "value": "oms-core"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "oms-core-regression-sit",
+      "label": "d5",
+      "status": "verified",
+      "launch_id": 4134,
+      "launch_uuid": "4e683745-a5ba-4f39-b0f5-56575c88db80",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-21",
+      "cycle": "OMS-EOD",
+      "verified_get": {
+        "id": 4134,
+        "uuid": "4e683745-a5ba-4f39-b0f5-56575c88db80",
+        "name": "oms-core-sit-regression",
+        "number": 2,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795269310331,
+        "endTime": 1795269840331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "failed": 2,
+            "passed": 23
+          },
+          "defects": {
+            "system_issue": {
+              "total": 1,
+              "si001": 1
+            },
+            "product_bug": {
+              "total": 1,
+              "pb001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d5"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "OMS-EOD"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-21"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.stream",
+            "value": "oms-core"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "oms-core-regression-sit",
+      "label": "d4",
+      "status": "verified",
+      "launch_id": 4135,
+      "launch_uuid": "9bac8fdc-2dcd-41cc-acfa-525ce0f50f54",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-22",
+      "cycle": "OMS-EOD",
+      "verified_get": {
+        "id": 4135,
+        "uuid": "9bac8fdc-2dcd-41cc-acfa-525ce0f50f54",
+        "name": "oms-core-sit-regression",
+        "number": 3,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795355710331,
+        "endTime": 1795356240331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "passed": 24,
+            "failed": 1
+          },
+          "defects": {
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "OMS-EOD"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d4"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-22"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.stream",
+            "value": "oms-core"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "oms-core-regression-sit",
+      "label": "d3",
+      "status": "verified",
+      "launch_id": 4136,
+      "launch_uuid": "9db00804-590a-4819-9cca-d61aa70c3985",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-23",
+      "cycle": "OMS-EOD",
+      "verified_get": {
+        "id": 4136,
+        "uuid": "9db00804-590a-4819-9cca-d61aa70c3985",
+        "name": "oms-core-sit-regression",
+        "number": 4,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795442110331,
+        "endTime": 1795442640331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "passed": 24,
+            "failed": 1
+          },
+          "defects": {
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.seed_step",
+            "value": "d3"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "OMS-EOD"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-23"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.stream",
+            "value": "oms-core"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "oms-core-regression-sit",
+      "label": "d2",
+      "status": "verified",
+      "launch_id": 4137,
+      "launch_uuid": "e83b7093-6e34-48c2-b4fa-679e6eed3743",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-24",
+      "cycle": "OMS-EOD",
+      "verified_get": {
+        "id": 4137,
+        "uuid": "e83b7093-6e34-48c2-b4fa-679e6eed3743",
+        "name": "oms-core-sit-regression",
+        "number": 5,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795528510331,
+        "endTime": 1795529040331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "failed": 1,
+            "passed": 24
+          },
+          "defects": {
+            "system_issue": {
+              "total": 1,
+              "si001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.seed_step",
+            "value": "d2"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "OMS-EOD"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-24"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.stream",
+            "value": "oms-core"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "oms-core-regression-sit",
+      "label": "d1",
+      "status": "verified",
+      "launch_id": 4138,
+      "launch_uuid": "b32601dd-d38a-43f3-94ed-8cee14cc8981",
+      "launch_status": "PASSED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-25",
+      "cycle": "OMS-EOD",
+      "verified_get": {
+        "id": 4138,
+        "uuid": "b32601dd-d38a-43f3-94ed-8cee14cc8981",
+        "name": "oms-core-sit-regression",
+        "number": 6,
+        "status": "PASSED",
+        "mode": "DEFAULT",
+        "startTime": 1795614910331,
+        "endTime": 1795615440331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "passed": 25
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "OMS-EOD"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d1"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-25"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.stream",
+            "value": "oms-core"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "oms-core-regression-sit",
+      "label": "latest",
+      "status": "verified",
+      "launch_id": 4139,
+      "launch_uuid": "29a91215-2356-4937-a6eb-d21f04c1c55a",
+      "launch_status": "PASSED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-26",
+      "cycle": "OMS-EOD",
+      "verified_get": {
+        "id": 4139,
+        "uuid": "29a91215-2356-4937-a6eb-d21f04c1c55a",
+        "name": "oms-core-sit-regression",
+        "number": 7,
+        "status": "PASSED",
+        "mode": "DEFAULT",
+        "startTime": 1795694110331,
+        "endTime": 1795694640331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "passed": 25
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "OMS-EOD"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "latest"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-26"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.stream",
+            "value": "oms-core"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "oms-core-regression-sit",
+      "label": "debug",
+      "status": "verified",
+      "launch_id": 4140,
+      "launch_uuid": "13270185-5e79-4dc7-99d0-51beca95670e",
+      "launch_status": "PASSED",
+      "mode": "DEBUG",
+      "run_type": "debug",
+      "business_date": "2026-11-26",
+      "cycle": "OMS-DEBUG",
+      "verified_get": {
+        "id": 4140,
+        "uuid": "13270185-5e79-4dc7-99d0-51beca95670e",
+        "name": "oms-core-sit-debug",
+        "number": 1,
+        "status": "PASSED",
+        "mode": "DEBUG",
+        "startTime": 1795696510331,
+        "endTime": 1795697040331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "passed": 25
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-26"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "OMS-DEBUG"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "debug"
+          },
+          {
+            "key": "pf.stream",
+            "value": "oms-core"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "debug"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "oms-core-regression-sit",
+      "label": "adhoc",
+      "status": "verified",
+      "launch_id": 4141,
+      "launch_uuid": "a0566741-d384-445f-8847-5445a57cdc9f",
+      "launch_status": "PASSED",
+      "mode": "DEFAULT",
+      "run_type": "adhoc",
+      "business_date": "2026-11-26",
+      "cycle": "OMS-ADHOC",
+      "verified_get": {
+        "id": 4141,
+        "uuid": "a0566741-d384-445f-8847-5445a57cdc9f",
+        "name": "oms-core-sit-adhoc",
+        "number": 1,
+        "status": "PASSED",
+        "mode": "DEFAULT",
+        "startTime": 1795696990331,
+        "endTime": 1795697520331,
+        "statistics": {
+          "executions": {
+            "total": 25,
+            "passed": 25
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "adhoc"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "adhoc"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-26"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "OMS-ADHOC"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          },
+          {
+            "key": "pf.stream",
+            "value": "oms-core"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "fix-gateway-conformance-uat",
+      "label": "d5",
+      "status": "verified",
+      "launch_id": 4142,
+      "launch_uuid": "38b1c224-fee7-49c6-8fa1-b76e5420bec7",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-21",
+      "cycle": "FIX-CERT",
+      "verified_get": {
+        "id": 4142,
+        "uuid": "38b1c224-fee7-49c6-8fa1-b76e5420bec7",
+        "name": "fix-gateway-uat-regression",
+        "number": 1,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795273010331,
+        "endTime": 1795273440331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "failed": 1,
+            "passed": 19
+          },
+          "defects": {
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.env",
+            "value": "uat"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d5"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-21"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "FIX-CERT"
+          },
+          {
+            "key": "pf.stream",
+            "value": "fix-gateway"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "fix-gateway-conformance-uat",
+      "label": "d4",
+      "status": "verified",
+      "launch_id": 4143,
+      "launch_uuid": "6c6d2b22-bea6-4cee-acaa-06dda5f3c306",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-22",
+      "cycle": "FIX-CERT",
+      "verified_get": {
+        "id": 4143,
+        "uuid": "6c6d2b22-bea6-4cee-acaa-06dda5f3c306",
+        "name": "fix-gateway-uat-regression",
+        "number": 2,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795359410331,
+        "endTime": 1795359840331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "failed": 1,
+            "passed": 19
+          },
+          "defects": {
+            "system_issue": {
+              "total": 1,
+              "si001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.env",
+            "value": "uat"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d4"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-22"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "FIX-CERT"
+          },
+          {
+            "key": "pf.stream",
+            "value": "fix-gateway"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "fix-gateway-conformance-uat",
+      "label": "d3",
+      "status": "verified",
+      "launch_id": 4144,
+      "launch_uuid": "9962e460-e04e-473a-8f1b-8668261feabe",
+      "launch_status": "PASSED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-23",
+      "cycle": "FIX-CERT",
+      "verified_get": {
+        "id": 4144,
+        "uuid": "9962e460-e04e-473a-8f1b-8668261feabe",
+        "name": "fix-gateway-uat-regression",
+        "number": 3,
+        "status": "PASSED",
+        "mode": "DEFAULT",
+        "startTime": 1795445810331,
+        "endTime": 1795446240331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "passed": 20
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.seed_step",
+            "value": "d3"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "uat"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "FIX-CERT"
+          },
+          {
+            "key": "pf.stream",
+            "value": "fix-gateway"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-23"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "fix-gateway-conformance-uat",
+      "label": "d1",
+      "status": "verified",
+      "launch_id": 4145,
+      "launch_uuid": "e4960386-e50f-4d45-a736-9c60c8bb434a",
+      "launch_status": "PASSED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-25",
+      "cycle": "FIX-CERT",
+      "verified_get": {
+        "id": 4145,
+        "uuid": "e4960386-e50f-4d45-a736-9c60c8bb434a",
+        "name": "fix-gateway-uat-regression",
+        "number": 4,
+        "status": "PASSED",
+        "mode": "DEFAULT",
+        "startTime": 1795618610331,
+        "endTime": 1795619040331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "passed": 20
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "uat"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "FIX-CERT"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d1"
+          },
+          {
+            "key": "pf.stream",
+            "value": "fix-gateway"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-25"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "fix-gateway-conformance-uat",
+      "label": "latest",
+      "status": "verified",
+      "launch_id": 4146,
+      "launch_uuid": "ffcceebb-91bb-462d-b4ee-6f9034e8d354",
+      "launch_status": "PASSED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-26",
+      "cycle": "FIX-CERT",
+      "verified_get": {
+        "id": 4146,
+        "uuid": "ffcceebb-91bb-462d-b4ee-6f9034e8d354",
+        "name": "fix-gateway-uat-regression",
+        "number": 5,
+        "status": "PASSED",
+        "mode": "DEFAULT",
+        "startTime": 1795690610331,
+        "endTime": 1795691040331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "passed": 20
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "uat"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "latest"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "FIX-CERT"
+          },
+          {
+            "key": "pf.stream",
+            "value": "fix-gateway"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-26"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "fix-gateway-conformance-uat",
+      "label": "running",
+      "status": "verified",
+      "launch_id": 4147,
+      "launch_uuid": "c0ec80cd-38ff-4c69-aabb-efd3219544ed",
+      "launch_status": "IN_PROGRESS",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-26",
+      "cycle": "FIX-CERT",
+      "verified_get": {
+        "id": 4147,
+        "uuid": "c0ec80cd-38ff-4c69-aabb-efd3219544ed",
+        "name": "fix-gateway-uat-regression",
+        "number": 6,
+        "status": "IN_PROGRESS",
+        "mode": "DEFAULT",
+        "startTime": 1795697760331,
+        "endTime": null,
+        "statistics": {
+          "executions": {
+            "total": 12,
+            "passed": 12
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.seed_step",
+            "value": "running"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "uat"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "FIX-CERT"
+          },
+          {
+            "key": "pf.stream",
+            "value": "fix-gateway"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-26"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "algo-pricing-preprod",
+      "label": "d5",
+      "status": "verified",
+      "launch_id": 4148,
+      "launch_uuid": "0f154fa3-3202-4fa4-aef5-7878763fba18",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-21",
+      "cycle": "ALGO-PREPROD",
+      "verified_get": {
+        "id": 4148,
+        "uuid": "0f154fa3-3202-4fa4-aef5-7878763fba18",
+        "name": "algo-pricing-preprod-regression",
+        "number": 1,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795276610331,
+        "endTime": 1795277040331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "failed": 1,
+            "passed": 19
+          },
+          "defects": {
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.cycle",
+            "value": "ALGO-PREPROD"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d5"
+          },
+          {
+            "key": "pf.env",
+            "value": "preprod"
+          },
+          {
+            "key": "pf.stream",
+            "value": "algo-pricing"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-21"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "algo-pricing-preprod",
+      "label": "d4",
+      "status": "verified",
+      "launch_id": 4149,
+      "launch_uuid": "8d30edeb-adc0-49c4-8d66-468d3a5754e4",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-22",
+      "cycle": "ALGO-PREPROD",
+      "verified_get": {
+        "id": 4149,
+        "uuid": "8d30edeb-adc0-49c4-8d66-468d3a5754e4",
+        "name": "algo-pricing-preprod-regression",
+        "number": 2,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795363010331,
+        "endTime": 1795363440331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "failed": 1,
+            "passed": 19
+          },
+          "defects": {
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.cycle",
+            "value": "ALGO-PREPROD"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "preprod"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d4"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-22"
+          },
+          {
+            "key": "pf.stream",
+            "value": "algo-pricing"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "algo-pricing-preprod",
+      "label": "d3",
+      "status": "verified",
+      "launch_id": 4150,
+      "launch_uuid": "fbced6b0-8cbd-4534-b857-9f9fdc59edec",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-23",
+      "cycle": "ALGO-PREPROD",
+      "verified_get": {
+        "id": 4150,
+        "uuid": "fbced6b0-8cbd-4534-b857-9f9fdc59edec",
+        "name": "algo-pricing-preprod-regression",
+        "number": 3,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795449410331,
+        "endTime": 1795449840331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "failed": 1,
+            "passed": 19
+          },
+          "defects": {
+            "system_issue": {
+              "total": 1,
+              "si001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.seed_step",
+            "value": "d3"
+          },
+          {
+            "key": "pf.cycle",
+            "value": "ALGO-PREPROD"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "preprod"
+          },
+          {
+            "key": "pf.stream",
+            "value": "algo-pricing"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-23"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "algo-pricing-preprod",
+      "label": "d2",
+      "status": "verified",
+      "launch_id": 4151,
+      "launch_uuid": "80ded76f-adba-4697-9070-be1878c191a7",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-24",
+      "cycle": "ALGO-PREPROD",
+      "verified_get": {
+        "id": 4151,
+        "uuid": "80ded76f-adba-4697-9070-be1878c191a7",
+        "name": "algo-pricing-preprod-regression",
+        "number": 4,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795535810331,
+        "endTime": 1795536240331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "failed": 2,
+            "passed": 18
+          },
+          "defects": {
+            "product_bug": {
+              "total": 1,
+              "pb001": 1
+            },
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.cycle",
+            "value": "ALGO-PREPROD"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d2"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "preprod"
+          },
+          {
+            "key": "pf.stream",
+            "value": "algo-pricing"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-24"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "algo-pricing-preprod",
+      "label": "d1",
+      "status": "verified",
+      "launch_id": 4152,
+      "launch_uuid": "53643933-adaa-4662-8f5b-082f96018475",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-25",
+      "cycle": "ALGO-PREPROD",
+      "verified_get": {
+        "id": 4152,
+        "uuid": "53643933-adaa-4662-8f5b-082f96018475",
+        "name": "algo-pricing-preprod-regression",
+        "number": 5,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795622210331,
+        "endTime": 1795622640331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "passed": 19,
+            "failed": 1
+          },
+          "defects": {
+            "automation_bug": {
+              "total": 1,
+              "ab001": 1
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.cycle",
+            "value": "ALGO-PREPROD"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.env",
+            "value": "preprod"
+          },
+          {
+            "key": "pf.stream",
+            "value": "algo-pricing"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "d1"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-25"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "algo-pricing-preprod",
+      "label": "latest",
+      "status": "verified",
+      "launch_id": 4153,
+      "launch_uuid": "8c7061fd-a60d-400f-bb71-42b3a6f7b03a",
+      "launch_status": "FAILED",
+      "mode": "DEFAULT",
+      "run_type": "regression",
+      "business_date": "2026-11-26",
+      "cycle": "ALGO-PREPROD",
+      "verified_get": {
+        "id": 4153,
+        "uuid": "8c7061fd-a60d-400f-bb71-42b3a6f7b03a",
+        "name": "algo-pricing-preprod-regression",
+        "number": 6,
+        "status": "FAILED",
+        "mode": "DEFAULT",
+        "startTime": 1795695410331,
+        "endTime": 1795695840331,
+        "statistics": {
+          "executions": {
+            "total": 20,
+            "failed": 5,
+            "passed": 15
+          },
+          "defects": {
+            "system_issue": {
+              "total": 1,
+              "si001": 1
+            },
+            "product_bug": {
+              "total": 2,
+              "pb001": 2
+            },
+            "to_investigate": {
+              "total": 2,
+              "ti001": 2
+            }
+          }
+        },
+        "attributes": [
+          {
+            "key": "pf.cycle",
+            "value": "ALGO-PREPROD"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "regression"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "latest"
+          },
+          {
+            "key": "pf.env",
+            "value": "preprod"
+          },
+          {
+            "key": "pf.stream",
+            "value": "algo-pricing"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-26"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    },
+    {
+      "project": "trading",
+      "stream_id": "dropcopy-recon-sit",
+      "label": "adhoc",
+      "status": "verified",
+      "launch_id": 4154,
+      "launch_uuid": "47249369-07a5-465f-865f-88c3827dd3fc",
+      "launch_status": "PASSED",
+      "mode": "DEFAULT",
+      "run_type": "adhoc",
+      "business_date": "2026-11-26",
+      "cycle": "DC-ADHOC",
+      "verified_get": {
+        "id": 4154,
+        "uuid": "47249369-07a5-465f-865f-88c3827dd3fc",
+        "name": "dropcopy-recon-sit-adhoc",
+        "number": 1,
+        "status": "PASSED",
+        "mode": "DEFAULT",
+        "startTime": 1795694410331,
+        "endTime": 1795694640331,
+        "statistics": {
+          "executions": {
+            "total": 10,
+            "passed": 10
+          },
+          "defects": {}
+        },
+        "attributes": [
+          {
+            "key": "pf.cycle",
+            "value": "DC-ADHOC"
+          },
+          {
+            "key": "pf.run_type",
+            "value": "adhoc"
+          },
+          {
+            "key": "pf.seed_step",
+            "value": "adhoc"
+          },
+          {
+            "key": "pf.stream",
+            "value": "dropcopy-recon"
+          },
+          {
+            "key": "pf.env",
+            "value": "sit"
+          },
+          {
+            "key": "pf.business_date",
+            "value": "2026-11-26"
+          },
+          {
+            "key": "pf.scope",
+            "value": "full"
+          },
+          {
+            "key": "pf.seed_run",
+            "value": "exec-20261126-v1"
+          }
+        ]
+      }
+    }
+  ]
+}
