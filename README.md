@@ -1,6 +1,26 @@
-# ReportPortal Portfolio Overview — Discovery Pack
+# ReportPortal Quality Intelligence Suite (Portfolio Overview + Project Quality)
 
-Brief: `~/Downloads/ReportPortal_Portfolio_Overview_Agent_Feasibility_Brief.md` · Target: `http://rp-2607.localhost:18080/ui/` · Date: 2026-11-24
+> **Current Frozen Release:** **Quality Intelligence Suite V1.1** · Application **`0.5.6`** · Helm Chart **`rp-portfolio` `0.2.0`** · REMOTE Plugin Manifest **`0.5.6`** · Tested on **ReportPortal `26.0.7` (`5.15.6`)** · Locales: `en`, `zh-CN`, `zh-TW` (Hong Kong)
+>
+> **Authoritative Release & Deployment Entry Points:**
+> - **[CURRENT_RELEASE.md](CURRENT_RELEASE.md)** — Authoritative build, Helm deployment, REMOTE plugin registration, offline deployment requirements, verification, and rollback guide.
+> - **[RELEASE_MANIFEST.json](RELEASE_MANIFEST.json)** — Machine-readable release metadata for automated and offline deployment preparation.
+
+| Artifact | Value / Path |
+|---|---|
+| Product / Application Version | Quality Intelligence Suite V1.1 / `0.5.6` |
+| Release Tag / Branch | `v0.5.6` / `v1.1-product-craft` |
+| Container Image | `rp-portfolio:0.5.6` (`deploy/Dockerfile`, Node 22 Alpine) |
+| Helm Chart | [deploy/helm/rp-portfolio/](deploy/helm/rp-portfolio/Chart.yaml) (`version: 0.2.0`, `appVersion: "0.5.6"`) |
+| REMOTE Plugin Manifest | [deploy/rp-plugin/portfolio-remote-manifest.json](deploy/rp-plugin/portfolio-remote-manifest.json) (`version: "0.5.6"`, dynamic endpoint `GET /portfolio/rp-plugin-manifest.json`) |
+| Runtime Endpoints | UI `/portfolio/`, Health `/portfolio/healthz`, API `/portfolio/api/*`, Port `8090` |
+| Acceptance & QA Records | [V1.1 Final Summary](output/ui-polish/acceptance/), [Localization QA Acceptance](output/ui-polish/acceptance/LOCALIZATION_QUALITY_ACCEPTANCE.md), [Operations Manual](docs/PORTFOLIO_DASHBOARD_MANUAL.md) |
+
+---
+
+## Historical Discovery Pack (2026-11-24 Baseline)
+
+Brief: `ReportPortal_Portfolio_Overview_Agent_Feasibility_Brief.md` · Target: `http://rp-2607.localhost:18080/ui/` · Date: 2026-11-24
 
 **Outcome:** Recommend **Option B, staged towards B-hybrid**: a same-origin, read-only Portfolio BFF that uses each viewer's own RP session. **Option A-full is rejected at the security gate.** See [08_RECOMMENDATION.md](08_RECOMMENDATION.md).
 

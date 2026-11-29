@@ -1,0 +1,255 @@
+{
+  "schemaVersion": "1.0",
+  "releaseStatus": "frozen",
+  "releasedAtUtc": "2026-11-29T03:32:00Z",
+  "product": {
+    "name": "Quality Intelligence Suite",
+    "productVersion": "1.1",
+    "applicationVersion": "0.5.6",
+    "architecture": "Option B — independent read-only same-origin BFF + React SPA + ReportPortal REMOTE plugin",
+    "workspaces": [
+      {
+        "id": "portfolio",
+        "name": "Portfolio Overview",
+        "route": "/portfolio/",
+        "rpPluginSlug": "portfolio"
+      },
+      {
+        "id": "project-quality",
+        "name": "Project Quality Intelligence",
+        "route": "/portfolio/?app=project",
+        "rpPluginSlug": "project-quality"
+      }
+    ]
+  },
+  "source": {
+    "repositoryUrl": "https://github.com/NickYin0125/rp-portfolio-dashboard.git",
+    "branch": "v1.1-product-craft",
+    "remoteDefaultBranch": "v1.1-product-craft",
+    "releaseTag": "v0.5.6",
+    "commitShaNote": "Immutable commit SHA is recorded on annotated Git tag v0.5.6 rather than embedded inside the commit to avoid circular checksum mutation.",
+    "preservedReleaseTags": [
+      {
+        "tag": "v1.0.0",
+        "applicationVersion": "0.4.3",
+        "scope": "Frozen V1.0 baseline on local branch main (Helm rev 9)"
+      },
+      {
+        "tag": "v1.1.0",
+        "applicationVersion": "0.5.1",
+        "scope": "Initial V1.1 Product Craft acceptance baseline (Helm rev 11)"
+      }
+    ],
+    "packages": {
+      "ui": {
+        "path": "prototype/package.json",
+        "name": "rp-portfolio-overview",
+        "version": "0.5.6"
+      },
+      "bff": {
+        "path": "bff/package.json",
+        "name": "rp-portfolio-bff",
+        "version": "0.5.6"
+      }
+    }
+  },
+  "containerImage": {
+    "repository": "rp-portfolio",
+    "tag": "0.5.6",
+    "dockerfile": "deploy/Dockerfile",
+    "buildContext": ".",
+    "imageId": "sha256:f6209c0d27d818de78ac01919c710702c4ae12457bf53ed7a859d2b66cc38ea2",
+    "imageIdType": "docker-image-config-sha256",
+    "registryDigest": null,
+    "publishedToRegistry": false,
+    "availability": "local-docker-store-only",
+    "sizeBytes": 165222608,
+    "builtAtUtc": "2026-11-29T03:29:22Z",
+    "builtArchitectures": [
+      "linux/arm64"
+    ],
+    "architectureNote": "Verified local sandbox build is linux/arm64. Offline deployments targeting x86_64/amd64 Kubernetes nodes must rebuild with --platform linux/amd64 (or multi-arch buildx) from tag v0.5.6.",
+    "baseImage": {
+      "buildArg": "NODE_IMAGE",
+      "default": "public.ecr.aws/docker/library/node:22-alpine",
+      "verifiedDigest": "sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a"
+    },
+    "previousCandidateImagePreserved": {
+      "tag": "0.5.5",
+      "imageId": "sha256:88a624393066d417d6dc41c2e4d28ec1840f92eac8b9ecadabc62d84fb336ddc",
+      "reasonForPatchBump": "Synchronized bff/src/manifest.ts served REMOTE plugin version from 0.4.0 to 0.5.6 and package metadata without silently mutating existing rp-portfolio:0.5.5."
+    }
+  },
+  "helmChart": {
+    "path": "deploy/helm/rp-portfolio",
+    "name": "rp-portfolio",
+    "version": "0.2.0",
+    "appVersion": "0.5.6",
+    "defaultImageRepository": "rp-portfolio",
+    "defaultImageTag": "0.5.6",
+    "kubernetesResourcesCreated": [
+      "ConfigMap",
+      "Service",
+      "Deployment",
+      "Ingress"
+    ]
+  },
+  "remotePlugin": {
+    "manifestPath": "deploy/rp-plugin/portfolio-remote-manifest.json",
+    "dynamicManifestEndpoint": "/portfolio/rp-plugin-manifest.json",
+    "schema": "https://schema.reportportal.io/manifest.schema.json",
+    "manifestVersion": "1.0",
+    "pluginId": "portfolio-overview",
+    "pluginName": "Quality Intelligence",
+    "version": "0.5.6",
+    "pluginType": "REMOTE",
+    "projectPages": [
+      {
+        "slug": "portfolio",
+        "name": "Portfolio",
+        "title": "Portfolio",
+        "menuOrder": 0,
+        "url": "/portfolio/?embed=rp"
+      },
+      {
+        "slug": "project-quality",
+        "name": "Project Quality",
+        "title": "Project Quality Intelligence",
+        "menuOrder": 5,
+        "url": "/portfolio/?embed=rp&app=project"
+      }
+    ]
+  },
+  "reportPortalCompatibility": {
+    "testedProductVersion": "26.0.7",
+    "testedServiceApiVersion": "5.15.6",
+    "testedServiceUiVersion": "5.15.6",
+    "reportPortalCoreModified": false,
+    "compatibilityNote": "Tested and verified on ReportPortal 26.0.7 (service-api / service-ui 5.15.6). ReportPortal 6.x / 26.1+ has not been verified."
+  },
+  "runtime": {
+    "servicePort": 8090,
+    "serviceType": "ClusterIP",
+    "ingressPath": "/portfolio",
+    "ingressPathType": "Prefix",
+    "healthEndpoint": "/portfolio/healthz",
+    "healthExpectedResponse": {
+      "httpStatus": 200,
+      "body": {
+        "status": "ok"
+      }
+    },
+    "authenticationModel": {
+      "type": "delegated-viewer-bearer-token",
+      "tokenSource": "ReportPortal same-origin browser session (localStorage.token) forwarded via Authorization: Bearer",
+      "identityVerification": "Per-request GET /api/users against fixed internal RP_UPSTREAM_URL",
+      "authorizationEnforcement": "Strict intersection of viewer assignedProjects and configured streams (adminSeeAllProjects defaults to false)",
+      "failClosed": true,
+      "storedCredentialsRequired": false,
+      "httpMethodsAllowed": [
+        "GET",
+        "HEAD"
+      ],
+      "apiCacheHeaders": {
+        "cacheControl": "private, no-store",
+        "vary": "Authorization"
+      }
+    },
+    "dependencies": {
+      "externalDatabase": false,
+      "externalCache": false,
+      "requiredServices": [
+        "ReportPortal service-api reachable internally over HTTP/HTTPS (GET-only)",
+        "Kubernetes Ingress controller sharing exact same origin (scheme, host, port) as ReportPortal UI"
+      ],
+      "nodeRuntime": "Node.js 22 (Alpine Linux, non-root UID/GID 1000, readOnlyRootFilesystem: true)",
+      "productionNpmDependencies": {
+        "bff": [
+          "yaml"
+        ],
+        "ui": "Pre-compiled static SPA bundle served from /app/public (includes self-hosted Geist & Geist Mono fonts; zero external CDN requests)"
+      }
+    }
+  },
+  "supportedLocales": [
+    {
+      "code": "en",
+      "label": "English",
+      "intlFormat": "en-GB"
+    },
+    {
+      "code": "zh-CN",
+      "label": "简体中文",
+      "intlFormat": "zh-CN"
+    },
+    {
+      "code": "zh-TW",
+      "label": "繁體中文",
+      "intlFormat": "zh-HK",
+      "regionRegister": "Hong Kong FinTech Traditional Chinese"
+    }
+  ],
+  "localeStorageKey": "portfolio.locale",
+  "configurationFiles": {
+    "helmDefaultValues": "deploy/helm/rp-portfolio/values.yaml",
+    "helmMultiProjectExample": "deploy/helm/rp-portfolio/values.executive.yaml",
+    "helmSingleStreamExample": "deploy/helm/rp-portfolio/values.pilot.example.yaml",
+    "streamsConfigExample": "config/pilot-streams.example.yaml",
+    "remotePluginManifestTemplate": "deploy/rp-plugin/portfolio-remote-manifest.json"
+  },
+  "offlineDeployment": {
+    "requiredTransfers": [
+      "Git repository source at annotated tag v0.5.6 (includes Helm Chart deploy/helm/rp-portfolio and REMOTE manifest template)",
+      "Exported container image archive (docker save) built for target cluster CPU architecture (linux/amd64 or linux/arm64)",
+      "If building inside an air-gapped network instead of transferring a prebuilt image: mirrored Node 22 Alpine base image passed via --build-arg NODE_IMAGE=... plus pre-populated npm cache or vendor archive"
+    ],
+    "environmentSpecificValuesToReplace": [
+      "image.repository (private container registry path)",
+      "image.pullPolicy / imagePullSecrets (if private registry requires auth)",
+      "ingress.className (target cluster Ingress controller class)",
+      "ingress.host (production ReportPortal hostname — MUST be same origin as ReportPortal UI)",
+      "ingress.annotations (TLS/cert-manager/controller annotations if required)",
+      "upstream.url (internal Kubernetes DNS URL of ReportPortal service-api)",
+      "upstream.apiBasePath (match ReportPortal SERVER_SERVLET_CONTEXT_PATH, usually /api)",
+      "upstream.publicUiUrl (external same-origin ReportPortal UI base URL, e.g. https://rp.corp.internal/ui/)",
+      "portfolio.department and portfolio.streams[] (real authorized ReportPortal project keys, stream attributes, cadences, and thresholds)",
+      "REMOTE plugin manifest baseUrl (automatically generated when fetched from deployed GET /portfolio/rp-plugin-manifest.json; must replace http://rp-2607.localhost:18080 if using static template)"
+    ],
+    "zeroExternalNetworkRuntime": true,
+    "zeroCredentialsInConfig": true
+  },
+  "verification": {
+    "verifiedAtUtc": "2026-11-29T03:32:00Z",
+    "automatedSuites": {
+      "prototypeVitest": {
+        "files": 13,
+        "testsPassed": 155,
+        "testsTotal": 155
+      },
+      "bffVitest": {
+        "files": 5,
+        "testsPassed": 31,
+        "testsTotal": 31
+      },
+      "pythonLatestRules": {
+        "passed": 15,
+        "total": 15
+      },
+      "rubySeederSelfTest": "PASS",
+      "typecheck": "PASS",
+      "productionBuild": "PASS",
+      "helmLint": "PASS (default, executive, pilot values)"
+    },
+    "sandboxSmokeTest": {
+      "helmRevision": 16,
+      "podImage": "rp-portfolio:0.5.6",
+      "healthz": 200,
+      "manifestVersionMatch": true,
+      "registeredRpPluginId": 8,
+      "registeredRpPluginVersion": "0.5.6",
+      "portfolioEntryVerified": true,
+      "projectQualityEntryVerified": true,
+      "browserPageErrors": 0
+    }
+  }
+}

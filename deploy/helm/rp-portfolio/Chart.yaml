@@ -1,6 +1,6 @@
 apiVersion: v2
 name: rp-portfolio
-description: Independent read-only ReportPortal Portfolio Overview (UI + BFF) — Option B
+description: Independent read-only ReportPortal Quality Intelligence Suite (Portfolio Overview + Project Quality Intelligence, UI + BFF — Option B)
 type: application
-version: 0.1.0
-appVersion: "0.1.0"
+version: 0.2.0
+appVersion: "0.5.6"

@@ -1,8 +1,8 @@
 {
   "name": "rp-portfolio-bff",
   "private": true,
-  "version": "0.1.0",
-  "description": "ReportPortal Portfolio Overview — read-only same-origin Option B BFF",
+  "version": "0.5.6",
+  "description": "ReportPortal Quality Intelligence Suite (Portfolio Overview + Project Quality) — read-only same-origin Option B BFF",
   "type": "module",
   "scripts": {
     "build": "tsc --noEmit && esbuild src/index.ts --bundle --platform=node --target=node22 --format=esm --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\" --outfile=dist/index.mjs",

@@ -1,8 +1,9 @@
 replicaCount: 1
 
 image:
+  # Override with your private registry path (e.g. registry.corp.internal/qa/rp-portfolio) for offline/production deployments.
   repository: rp-portfolio
-  tag: "0.2.0"
+  tag: "0.5.6"
   pullPolicy: IfNotPresent
 
 service:
@@ -12,23 +13,25 @@ service:
 
 ingress:
   enabled: true
+  # Environment-specific: must match the Ingress controller serving ReportPortal.
   className: traefik
+  # Environment-specific: MUST match the ReportPortal UI host (same origin).
   host: rp-2607.localhost
   path: /portfolio
   annotations: {}
 
 upstream:
-  # Verified internal service on kind cluster rp2607 (SERVER_SERVLET_CONTEXT_PATH=/api).
+  # Environment-specific: internal ReportPortal service-api URL (SERVER_SERVLET_CONTEXT_PATH=/api).
   url: http://reportportal-api.reportportal.svc.cluster.local:8585
   apiBasePath: /api
-  # Externally usable same-origin ReportPortal UI base URL for native Launch links.
+  # Environment-specific: externally reachable same-origin ReportPortal UI base URL for native Launch links and REMOTE manifest baseUrl.
   publicUiUrl: http://rp-2607.localhost:18080/ui/
-  timeoutMs: 5000
+  timeoutMs: 8000
 
 bff:
-  # Empty-cache / cache-disabled first pass for the single-stream pilot.
+  # Per-viewer in-memory snapshot cache TTL (ms). 0 disables caching and queries ReportPortal fresh per request.
   cacheTtlMs: 0
-  scanPageSize: 50
+  scanPageSize: 100
   scanMaxPages: 10
   scanMaxMs: 12000
   adminSeeAllProjects: false

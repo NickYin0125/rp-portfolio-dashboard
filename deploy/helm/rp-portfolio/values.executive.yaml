@@ -1,8 +1,9 @@
-# Executive multi-project QA portfolio configuration across clearing, risk, and trading.
+# Sandbox reference multi-project QA portfolio configuration across clearing, risk, and trading.
+# Environment-specific values (image.repository, ingress.*, upstream.*, portfolio.streams[]) MUST be overridden for production/offline environments.
 # Keep all credentials out of values files.
 image:
   repository: rp-portfolio
-  tag: "0.2.0"
+  tag: "0.5.6"
   pullPolicy: IfNotPresent
 
 ingress:

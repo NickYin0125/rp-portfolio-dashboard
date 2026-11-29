@@ -1,8 +1,8 @@
-# Copy and fill in the authorized test project key before deploying.
+# Copy and replace all environment-specific fields (image.repository, ingress.*, upstream.*, portfolio.streams[].project) before deploying.
 # Keep all credentials out of values files.
 image:
   repository: rp-portfolio
-  tag: "0.2.0"
+  tag: "0.5.6"
   pullPolicy: IfNotPresent
 
 ingress:

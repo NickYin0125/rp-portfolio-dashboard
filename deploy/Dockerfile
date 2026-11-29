@@ -1,5 +1,6 @@
-# Multi-stage build for the independent ReportPortal Portfolio service (React UI + read-only BFF).
-# Build context: repository root (`/Users/nick/Documents/rp-portfolio-discovery`).
+# Multi-stage build for the independent ReportPortal Quality Intelligence Suite (React UI + read-only BFF).
+# Build context: repository root.
+# Offline/air-gapped builds can mirror the base image via: --build-arg NODE_IMAGE=<private-registry>/node:22-alpine
 
 ARG NODE_IMAGE=public.ecr.aws/docker/library/node:22-alpine
 

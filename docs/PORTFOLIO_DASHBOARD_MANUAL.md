@@ -1,6 +1,8 @@
 # ReportPortal Portfolio Dashboard 配置与使用说明书
 
-> 适用版本：**Portfolio Overview `v0.2.0`** · 适配 **ReportPortal `26.0.7`（`service-api` / `service-ui 5.15.6`）** · 架构模式：**Option B 同源只读独立服务 + ReportPortal `REMOTE` 侧边栏入口**
+> 适用版本：**Quality Intelligence Suite V1.1（应用 `v0.5.6` · Helm Chart `0.2.0` · REMOTE 插件 `0.5.6`）** · 适配 **ReportPortal `26.0.7`（`service-api` / `service-ui 5.15.6`）** · 架构模式：**Option B 同源只读独立服务 + ReportPortal `REMOTE` 侧边栏双入口（Portfolio + Project Quality）**
+>
+> 最新权威发版与离线部署清单请以根目录 [CURRENT_RELEASE.md](../CURRENT_RELEASE.md) 与 [RELEASE_MANIFEST.json](../RELEASE_MANIFEST.json) 为准。
 
 ---
 
@@ -170,7 +172,7 @@ export RP_ATTRIBUTES="pf.stream:ccd-regression,pf.env:sit,pf.run_type:adhoc,pf.s
 
 ### 4.1 报告流配置 `streams.yaml` 字段参考
 
-BFF 启动时由 [bff/src/config.ts](file:///Users/nick/Documents/rp-portfolio-discovery/bff/src/config.ts) 严格校验，任何非法配置或占位符都会导致启动失败（fail-fast）：
+BFF 启动时由 [bff/src/config.ts](../bff/src/config.ts) 严格校验，任何非法配置或占位符都会导致启动失败（fail-fast）：
 
 ```yaml
 department: Post-Trade & Risk Technology   # 必填：大盘顶部显示的部门名称
@@ -198,24 +200,24 @@ streams:
     scopeTolerance: 0.10                   # 可选：同口径用例总数容差（0~1），默认 0.10（±10%）
 ```
 
-可参考仓库中现成的多项目样例：[deploy/helm/rp-portfolio/values.executive.yaml](file:///Users/nick/Documents/rp-portfolio-discovery/deploy/helm/rp-portfolio/values.executive.yaml)。
+可参考仓库中现成的多项目样例：[deploy/helm/rp-portfolio/values.executive.yaml](../deploy/helm/rp-portfolio/values.executive.yaml)。
 
 ### 4.2 Helm Values 与 BFF 环境变量对照
 
-Chart 路径：[deploy/helm/rp-portfolio/](file:///Users/nick/Documents/rp-portfolio-discovery/deploy/helm/rp-portfolio/Chart.yaml)（仅创建独立 `ConfigMap`、`Service`、`Deployment`、`Ingress` 4 个资源，不触碰 ReportPortal 原有资源）：
+Chart 路径：[deploy/helm/rp-portfolio/](../deploy/helm/rp-portfolio/Chart.yaml)（仅创建独立 `ConfigMap`、`Service`、`Deployment`、`Ingress` 4 个资源，不触碰 ReportPortal 原有资源）：
 
 | Helm Value | 容器环境变量 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- |
-| `image.repository` / `tag` | — | `rp-portfolio` / `0.2.0` | 独立容器镜像（含 React 静态资源 + Node 22 BFF） |
+| `image.repository` / `tag` | — | `rp-portfolio` / `0.5.6` | 独立容器镜像（含 React 静态资源 + Node 22 BFF）；生产/离线环境请替换为私有镜像仓库 |
 | `ingress.className` | — | `traefik` | 须与 ReportPortal 所在 Ingress Controller 一致 |
 | `ingress.host` | — | `rp-2607.localhost` | 须与 ReportPortal UI **完全同源（同域名、同端口、同协议）** |
 | `ingress.path` | `PORTFOLIO_BASE_PATH` | `/portfolio` | Prefix 路径前缀；服务自动处理 `/portfolio` → `302 /portfolio/` |
 | `upstream.url` | `RP_UPSTREAM_URL` | `http://reportportal-api.reportportal.svc.cluster.local:8585` | 固定上游 ReportPortal API 集群内网地址 |
 | `upstream.apiBasePath` | `RP_API_BASE_PATH` | `/api` | 上游 API 上下文路径（对应 RP `SERVER_SERVLET_CONTEXT_PATH`） |
 | `upstream.publicUiUrl` | `RP_PUBLIC_UI_URL` | `http://rp-2607.localhost:18080/ui/` | 对外可访问的同源 RP UI 基地址，用于拼装原生 Launch 链接与插件清单 |
-| `upstream.timeoutMs` | `RP_TIMEOUT_MS` | `5000`（多流建议 `8000`） | 单次上游 HTTP GET 超时（毫秒） |
+| `upstream.timeoutMs` | `RP_TIMEOUT_MS` | `8000` | 单次上游 HTTP GET 超时（毫秒） |
 | `bff.cacheTtlMs` | `CACHE_TTL_MS` | `0` | 进程内按鉴权上下文隔离的快照缓存 TTL（毫秒）；`0` 为禁用缓存每次实查 |
-| `bff.scanPageSize` | `SCAN_PAGE_SIZE` | `50`（最大 `300`） | 单页拉取 Launch 数量 |
+| `bff.scanPageSize` | `SCAN_PAGE_SIZE` | `100`（最大 `300`） | 单页拉取 Launch 数量 |
 | `bff.scanMaxPages` | `SCAN_MAX_PAGES` | `10` | 单条流单次最大翻页上限 |
 | `bff.scanMaxMs` | `SCAN_MAX_MS` | `12000` | 单条流扫描总时间预算（毫秒） |
 | `bff.adminSeeAllProjects` | `ADMIN_SEE_ALL_PROJECTS` | `false` | `false` 表示管理员也按 `assignedProjects` 显式交集展示；`true` 则管理员可见全部已配置项目 |
@@ -225,11 +227,11 @@ Chart 路径：[deploy/helm/rp-portfolio/](file:///Users/nick/Documents/rp-portf
 ### 4.3 构建、部署、更新配置与回滚命令
 
 ```bash
-# 1. 构建镜像（仓库根目录执行；私有镜像仓库可通过 --build-arg NODE_IMAGE=... 覆盖基础镜像）
-docker build -f deploy/Dockerfile -t rp-portfolio:0.2.0 .
+# 1. 构建镜像（仓库根目录执行；离线/私有镜像仓库可通过 --build-arg NODE_IMAGE=... 覆盖基础镜像）
+docker build -f deploy/Dockerfile -t rp-portfolio:0.5.6 .
 
 # 2. 本地 kind 集群导入镜像（若无私有仓库）
-docker save rp-portfolio:0.2.0 \
+docker save rp-portfolio:0.5.6 \
   | docker exec -i rp2607-control-plane ctr -n k8s.io images import -
 
 # 3. 校验并安装 / 升级独立 Helm Release（修改 streams.yaml 后重复执行即可自动触发滚动更新）
@@ -251,21 +253,21 @@ helm uninstall rp-portfolio --namespace rp-portfolio
 
 ### 4.4 注册与卸载 ReportPortal 左侧栏 `REMOTE` 插件
 
-- **获取清单**：直接使用仓库文件 [deploy/rp-plugin/portfolio-remote-manifest.json](file:///Users/nick/Documents/rp-portfolio-discovery/deploy/rp-plugin/portfolio-remote-manifest.json)，或从任意已部署环境动态下载 `GET http://<rp-host>/portfolio/rp-plugin-manifest.json`（自动匹配当前域名端口）。
-- **注册方式 A（Admin UI）**：用 ReportPortal `ADMINISTRATOR` 账号登录 → 左下角 **Administrate → Plugins → Upload** → 选择清单 JSON 文件上传，立即生效。
+- **获取清单**：优先从已部署环境动态下载 `GET http://<rp-host>/portfolio/rp-plugin-manifest.json`（自动匹配当前域名端口且版本为 `0.5.6`），或修改仓库模板 [deploy/rp-plugin/portfolio-remote-manifest.json](../deploy/rp-plugin/portfolio-remote-manifest.json) 中的 `baseUrl`。
+- **注册方式 A（Admin UI）**：用 ReportPortal `ADMINISTRATOR` 账号登录 → 左下角 **Administrate → Plugins → Upload** → 选择清单 JSON 文件上传，立即生效（同时注册 **Portfolio** 与 **Project Quality** 两个侧边栏入口）。
 - **注册方式 B（API）**：
   ```bash
   curl -sS -X POST "http://<rp-host>/api/v1/plugin" \
     -H "Authorization: Bearer <RP_ADMIN_TOKEN>" \
     -F "file=@deploy/rp-plugin/portfolio-remote-manifest.json;type=application/json"
   ```
-- **卸载插件**：在 ReportPortal **Administrate → Plugins** 找到 `Portfolio Overview` 卸载（或 `DELETE /api/v1/plugin/{id}`），不影响独立访问 `/portfolio/`。
+- **卸载插件**：在 ReportPortal **Administrate → Plugins** 找到 `Quality Intelligence`（`id: portfolio-overview`）卸载（或 `DELETE /api/v1/plugin/{id}`），不影响独立访问 `/portfolio/`。
 
 ### 4.5 可选：离线/测试环境一键构造演示数据
 
 仓库内置两个基于 Ruby SDK `2.0.2` 的安全造数脚本（默认 dry-run，绝不回显或保存密钥）：
-- 单流冒烟造数器：[seeder/seed_pilot_stream.rb](file:///Users/nick/Documents/rp-portfolio-discovery/seeder/seed_pilot_stream.rb)
-- 多项目多流高管大盘造数器：[seeder/seed_executive_demo.rb](file:///Users/nick/Documents/rp-portfolio-discovery/seeder/seed_executive_demo.rb)
+- 单流冒烟造数器：[seeder/seed_pilot_stream.rb](../seeder/seed_pilot_stream.rb)
+- 多项目多流高管大盘造数器：[seeder/seed_executive_demo.rb](../seeder/seed_executive_demo.rb)
 
 ```bash
 export RP_ENDPOINT="http://rp-2607.localhost:18080"
