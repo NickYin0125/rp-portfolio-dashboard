@@ -1,0 +1,2142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quality Intelligence Suite V1.1 — Comparative Visual Craft Acceptance Lab (V1.0 0.4.3 vs V1.1 0.5.1)</title>
+  <style>
+    :root {
+      --bg: #f6f6f3;
+      --surface: #ffffff;
+      --surface-2: #fafaf8;
+      --sunken: #efefe9;
+      --ink: #111c29;
+      --ink-2: #465668;
+      --ink-3: #5d6e81;
+      --line: rgba(21, 35, 52, 0.095);
+      --line-2: rgba(21, 35, 52, 0.16);
+      --line-strong: rgba(21, 35, 52, 0.28);
+      --slate: #284d75;
+      --slate-bg: #eef4fa;
+      --slate-line: rgba(40, 77, 117, 0.25);
+      --pass: #1f6246;
+      --pass-bg: #ecf7f1;
+      --pass-line: rgba(31, 98, 70, 0.24);
+      --critical: #a33730;
+      --critical-bg: #fdf1f0;
+      --critical-line: rgba(163, 55, 48, 0.24);
+      --attention: #805212;
+      --attention-bg: #fdf6ea;
+      --attention-line: rgba(128, 82, 18, 0.24);
+      --btn-bg: #172638;
+      --btn-fg: #ffffff;
+      --radius: 10px;
+      --radius-sm: 7px;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+      --shadow-sm: 0 1px 2px rgba(17, 28, 41, 0.04);
+      --shadow-md: 0 8px 24px rgba(17, 28, 41, 0.09);
+      --shadow-lg: 0 24px 64px rgba(10, 18, 28, 0.42);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13.5px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    button:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 2px solid var(--slate);
+      outline-offset: 2px;
+    }
+
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    /* Top Executive Header */
+    .lab-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line-2);
+      padding: 11px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: #172638;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.25;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--ink-2);
+      margin: 1px 0 0;
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--line-2);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+    .pill--pass {
+      background: var(--pass-bg);
+      color: var(--pass);
+      border-color: var(--pass-line);
+    }
+    .pill--slate {
+      background: var(--slate-bg);
+      color: var(--slate);
+      border-color: var(--slate-line);
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .hdr-btn {
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-2);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 560;
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .hdr-btn:hover { background: var(--sunken); border-color: var(--line-strong); }
+    .hdr-btn.active {
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      border-color: var(--btn-bg);
+    }
+
+    /* Main Shell */
+    .lab-shell {
+      display: grid;
+      grid-template-columns: 276px minmax(0, 1fr);
+      min-height: calc(100vh - 58px);
+    }
+    @media (max-width: 1080px) {
+      .lab-shell { grid-template-columns: 1fr; }
+      .lab-sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line-2); }
+    }
+
+    /* Left Group Sidebar */
+    .lab-sidebar {
+      position: sticky;
+      top: 58px;
+      height: calc(100vh - 58px);
+      overflow-y: auto;
+      background: var(--surface);
+      border-right: 1px solid var(--line);
+      padding: 14px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sidebar-section-label {
+      font-size: 11px;
+      font-weight: 620;
+      color: var(--ink-3);
+      padding: 4px 10px 6px;
+      letter-spacing: 0.015em;
+    }
+    .group-nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 9px 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: background 130ms ease, border-color 130ms ease;
+    }
+    .group-nav-btn:hover { background: var(--surface-2); border-color: var(--line); }
+    .group-nav-btn.active {
+      background: var(--slate-bg);
+      border-color: var(--slate-line);
+    }
+    .group-nav-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .group-nav-num {
+      font-size: 10.5px;
+      font-weight: 650;
+      color: var(--slate);
+      font-family: var(--mono);
+    }
+    .group-nav-count {
+      font-size: 10.5px;
+      color: var(--ink-3);
+      font-family: var(--mono);
+    }
+    .group-nav-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .group-nav-tags {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .mini-tag {
+      font-size: 10px;
+      font-family: var(--mono);
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--sunken);
+      color: var(--ink-2);
+      border: 1px solid var(--line);
+    }
+    .group-nav-btn.active .mini-tag {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--slate);
+      border-color: var(--slate-line);
+    }
+
+    .sidebar-meta-card {
+      margin-top: 10px;
+      padding: 11px 11px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 11.5px;
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sidebar-meta-card strong { color: var(--ink); font-weight: 620; }
+    .sidebar-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    /* Main Content Canvas */
+    .lab-main {
+      padding: 18px 22px 44px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Collapsible Executive Scorecard Panel */
+    .scorecard-panel {
+      background: var(--surface);
+      border: 1px solid var(--line-2);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 16px 18px;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .scorecard-panel.open { display: flex; }
+    .scorecard-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+    }
+    .score-hero-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 900px) {
+      .score-hero-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    .score-kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .score-kpi-label { font-size: 11px; color: var(--ink-2); font-weight: 560; }
+    .score-kpi-val {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-top: 2px;
+      color: var(--ink);
+    }
+    .score-kpi-sub { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+    .score-kpi--pass .score-kpi-val { color: var(--pass); }
+
+    .rubric-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .rubric-table th, .rubric-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    .rubric-table th {
+      font-size: 11px;
+      font-weight: 620;
+      color: var(--ink-2);
+      background: var(--surface-2);
+    }
+    .rubric-table td.num, .rubric-table th.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+    .delta-pos { color: var(--pass); font-weight: 650; }
+    .pl-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 7px;
+    }
+    .pl-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11.5px;
+    }
+    .pl-chip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pl-chip-id { font-family: var(--mono); font-weight: 650; color: var(--slate); }
+    .pl-chip-name { color: var(--ink); line-height: 1.32; }
+    .pl-chip-status {
+      font-size: 10.5px;
+      font-weight: 620;
+      color: var(--pass);
+      white-space: nowrap;
+    }
+
+    /* Provenance / Honest Capture Context Banner */
+    .context-banner {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+    .ctx-pair {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .ctx-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      font-family: var(--mono);
+    }
+    .ctx-badge--v10 { background: var(--sunken); color: var(--ink-2); border: 1px solid var(--line-2); }
+    .ctx-badge--v11 { background: var(--pass-bg); color: var(--pass); border: 1px solid var(--pass-line); }
+    .ctx-note {
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+
+    /* Group Header & Toolbar */
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--line-2);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .stage-top {
+      padding: 15px 18px 13px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .stage-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .stage-eyebrow {
+      font-size: 11px;
+      font-weight: 620;
+      color: var(--slate);
+      font-family: var(--mono);
+      margin-bottom: 2px;
+    }
+    .stage-title {
+      font-size: 18px;
+      font-weight: 680;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink);
+    }
+    .stage-summary {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin: 4px 0 0;
+      max-width: 820px;
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+    .control-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ctrl-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-3);
+      margin-right: 2px;
+    }
+    .seg-group {
+      display: inline-flex;
+      background: var(--sunken);
+      border: 1px solid var(--line-2);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 560;
+      padding: 4px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 120ms ease, color 120ms ease, box-shadow 120ms ease;
+      white-space: nowrap;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 640;
+      box-shadow: 0 1px 2px rgba(17, 28, 41, 0.1);
+    }
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--line-2);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 580;
+      cursor: pointer;
+    }
+    .toggle-btn:hover { background: var(--surface-2); color: var(--ink); }
+    .toggle-btn.active {
+      background: var(--slate-bg);
+      color: var(--slate);
+      border-color: var(--slate-line);
+    }
+    .kbd {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: var(--sunken);
+      border: 1px solid var(--line-2);
+      color: var(--ink-2);
+    }
+
+    /* Scene Capture Context Strip */
+    .scene-context-strip {
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--line);
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+    .scene-kv {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .scene-kv span strong { color: var(--ink); font-weight: 600; }
+
+    /* Comparison Viewport */
+    .compare-stage {
+      padding: 16px 18px 18px;
+      background: #f1f2ee;
+    }
+    .side-by-side-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+    @media (max-width: 1180px) {
+      .side-by-side-grid { grid-template-columns: 1fr; }
+    }
+    .single-toggle-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toggle-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--line-2);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .shot-frame {
+      background: var(--surface);
+      border: 1px solid var(--line-2);
+      border-radius: 9px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .shot-frame--v11 {
+      border-color: var(--slate-line);
+    }
+    .shot-head {
+      padding: 8px 12px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .shot-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .ver-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 680;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .ver-pill--v10 { background: var(--sunken); color: var(--ink-2); border: 1px solid var(--line-2); }
+    .ver-pill--v11 { background: var(--pass-bg); color: var(--pass); border: 1px solid var(--pass-line); }
+    .shot-label { font-size: 12px; font-weight: 600; color: var(--ink); }
+    .shot-sub { font-size: 11px; color: var(--ink-3); font-family: var(--mono); }
+    .zoom-btn {
+      border: 1px solid var(--line-2);
+      background: var(--surface);
+      color: var(--ink-2);
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .zoom-btn:hover { background: var(--sunken); color: var(--ink); }
+
+    .shot-img-wrap {
+      position: relative;
+      background: #141920;
+      cursor: zoom-in;
+      line-height: 0;
+      overflow: hidden;
+    }
+    .shot-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Optional Toggleable Callout Pins on V1.1 Image */
+    .callout-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+    }
+    .callout-layer.visible { display: block; }
+    .callout-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #172638;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 10px rgba(10, 18, 28, 0.45);
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 130ms ease, background 130ms ease;
+    }
+    .callout-pin:hover, .callout-pin.highlight {
+      transform: translate(-50%, -50%) scale(1.14);
+      background: #a33730;
+    }
+
+    /* Callouts & Telemetry Footer */
+    .analysis-grid {
+      padding: 14px 18px 18px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
+      gap: 16px;
+    }
+    @media (max-width: 960px) {
+      .analysis-grid { grid-template-columns: 1fr; }
+    }
+    .analysis-heading {
+      font-size: 11.5px;
+      font-weight: 650;
+      color: var(--ink-2);
+      margin: 0 0 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .callout-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .callout-item {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: 9px;
+      align-items: start;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      transition: border-color 120ms ease, background 120ms ease;
+    }
+    .callout-item.highlight {
+      border-color: var(--slate);
+      background: var(--slate-bg);
+    }
+    .callout-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #172638;
+      color: #ffffff;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+    .callout-title {
+      font-size: 12.5px;
+      font-weight: 630;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .callout-desc {
+      font-size: 12px;
+      color: var(--ink-2);
+      margin-top: 2px;
+    }
+    .code-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 620;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--slate-bg);
+      color: var(--slate);
+      border: 1px solid var(--slate-line);
+    }
+
+    .telemetry-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    .metric-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .metric-k { color: var(--ink-2); }
+    .metric-v { font-family: var(--mono); font-size: 11.5px; text-align: right; color: var(--ink); }
+    .metric-v .old { color: var(--ink-3); text-decoration: line-through; margin-right: 5px; }
+    .metric-v .new { color: var(--pass); font-weight: 650; }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(11, 16, 23, 0.88);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lb-bar {
+      background: #111822;
+      color: #e8eef5;
+      border-bottom: 1px solid rgba(218, 232, 248, 0.12);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .lb-title { font-size: 13px; font-weight: 620; }
+    .lb-sub { font-size: 11.5px; color: #9db0c4; font-family: var(--mono); margin-left: 8px; }
+    .lb-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lb-btn {
+      border: 1px solid rgba(218, 232, 248, 0.22);
+      background: #1b2636;
+      color: #e8eef5;
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lb-btn:hover { background: #26364c; }
+    .lb-btn.active { background: #2e5684; border-color: #6b9bd1; color: #ffffff; }
+    .lb-body {
+      flex: 1;
+      overflow: auto;
+      padding: 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .lb-body img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: var(--shadow-lg);
+      background: #141920;
+    }
+    .lb-body.actual-size img {
+      max-width: none;
+      width: auto;
+    }
+
+    .footer-note {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 4px 2px;
+    }
+  </style>
+</head>
+<body>
+  <header class="lab-header">
+    <div class="brand-block">
+      <div class="brand-mark" aria-hidden="true">QI</div>
+      <div>
+        <h1 class="brand-title">Quality Intelligence Suite — V1.1 Comparative Visual Craft Lab</h1>
+        <p class="brand-sub">Independent Before / After Acceptance Review · Live ReportPortal 5.15.6 Sandbox · 27 Matched Full-Resolution Captures</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span class="pill pill--slate tnum">V1.0 73.0 → V1.1 <strong>98.0 / 100</strong> (+25.0)</span>
+      <span class="pill pill--pass"><span class="pill-dot"></span>Gate Verdict: PASS (0 P0–P3)</span>
+      <button type="button" class="hdr-btn" id="btn-toggle-scorecard" aria-expanded="false">Rubric &amp; PL Matrix</button>
+    </div>
+  </header>
+
+  <div class="lab-shell">
+    <aside class="lab-sidebar" aria-label="Comparison Groups">
+      <div class="sidebar-section-label">10 Mandatory Comparison Groups</div>
+      <div id="group-nav-list"></div>
+
+      <div class="sidebar-meta-card">
+        <strong>Controlled Capture Provenance</strong>
+        <div class="sidebar-meta-row">
+          <span>V1.0 Frozen Baseline</span>
+          <span class="mono">0.4.3 · Rev 9</span>
+        </div>
+        <div class="sidebar-meta-row">
+          <span>V1.0 Git / Tag</span>
+          <span class="mono">542298a · v1.0.0</span>
+        </div>
+        <div class="sidebar-meta-row">
+          <span>V1.1 Final Candidate</span>
+          <span class="mono">0.5.1 · Rev 11</span>
+        </div>
+        <div class="sidebar-meta-row">
+          <span>Matched PNG Pairs</span>
+          <span class="mono">27 / 27 (1:1)</span>
+        </div>
+        <div class="sidebar-meta-row">
+          <span>Console / Contrast Fails</span>
+          <span class="mono">0 / 0 (All 27)</span>
+        </div>
+      </div>
+
+      <div class="sidebar-meta-card">
+        <strong>Keyboard Shortcuts</strong>
+        <div class="sidebar-meta-row"><span>Side-by-Side / Toggle</span><span><span class="kbd">S</span> / <span class="kbd">B</span></span></div>
+        <div class="sidebar-meta-row"><span>Flip V1.0 ↔ V1.1</span><span><span class="kbd">←</span> / <span class="kbd">→</span></span></div>
+        <div class="sidebar-meta-row"><span>Toggle Callout Pins</span><span><span class="kbd">A</span></span></div>
+        <div class="sidebar-meta-row"><span>Zoom Lightbox / Close</span><span><span class="kbd">Z</span> / <span class="kbd">Esc</span></span></div>
+      </div>
+    </aside>
+
+    <main class="lab-main">
+      <!-- Collapsible Executive Scorecard & PL Matrix -->
+      <section class="scorecard-panel" id="scorecard-panel" aria-label="Product Craft Rubric Scorecard">
+        <div class="scorecard-head">
+          <div>
+            <div class="stage-eyebrow">INDEPENDENT VISUAL &amp; UX ACCEPTANCE SCORECARD</div>
+            <h2 class="stage-title">Frozen V1.0 (rp-portfolio:0.4.3) vs Final V1.1 (rp-portfolio:0.5.1)</h2>
+            <p class="stage-summary">Locked 6-dimension Product Craft rubric scored independently by Agent C before V1.1 code was written (73.0 / 100), re-scored on Phase 4 candidate 0.5.0 (95.5 / 100), and finalized after independent Phase 5 closure of VC-UX-01 &amp; VC-UX-02 on 0.5.1 (98.0 / 100).</p>
+          </div>
+          <button type="button" class="hdr-btn" id="btn-close-scorecard">Hide Scorecard</button>
+        </div>
+
+        <div class="score-hero-row">
+          <div class="score-kpi">
+            <div class="score-kpi-label">Frozen V1.0 Baseline (0.4.3)</div>
+            <div class="score-kpi-val tnum">73.0 <span style="font-size:13px;font-weight:500;color:var(--ink-3)">/ 100</span></div>
+            <div class="score-kpi-sub">Helm Rev 9 · git 542298a</div>
+          </div>
+          <div class="score-kpi score-kpi--pass">
+            <div class="score-kpi-label">Final V1.1 Retested (0.5.1)</div>
+            <div class="score-kpi-val tnum">98.0 <span style="font-size:13px;font-weight:500;color:var(--ink-2)">/ 100</span></div>
+            <div class="score-kpi-sub">Helm Rev 11 · +25.0 pts uplift</div>
+          </div>
+          <div class="score-kpi">
+            <div class="score-kpi-label">Deterministic Hygiene (27 Shots)</div>
+            <div class="score-kpi-val tnum">0 / 0 / 0</div>
+            <div class="score-kpi-sub">Console errs · AA fails · Clipped cols</div>
+          </div>
+          <div class="score-kpi score-kpi--pass">
+            <div class="score-kpi-label">Phase 5 Defect Closure</div>
+            <div class="score-kpi-val tnum">PASS</div>
+            <div class="score-kpi-sub">VC-UX-01 &amp; VC-UX-02 verified closed</div>
+          </div>
+        </div>
+
+        <table class="rubric-table">
+          <thead>
+            <tr>
+              <th>Product Craft Dimension</th>
+              <th class="num">Weight</th>
+              <th class="num">V1.0 (0.4.3)</th>
+              <th class="num">V1.1 (0.5.0)</th>
+              <th class="num">V1.1 (0.5.1)</th>
+              <th class="num">Net Delta</th>
+              <th>Primary Verified Uplift</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Visual Sophistication &amp; Aesthetic Quality</strong></td>
+              <td class="num">25</td>
+              <td class="num">18.5</td>
+              <td class="num">24.0</td>
+              <td class="num"><strong>24.5</strong></td>
+              <td class="num delta-pos">+6.0</td>
+              <td>Hairline elevation, obsidian-slate Dark mode, slate-cobalt CTAs (7.02:1), terracotta critical bar, dot-led badges</td>
+            </tr>
+            <tr>
+              <td><strong>2. Typography &amp; Information Hierarchy</strong></td>
+              <td class="num">20</td>
+              <td class="num">14.5</td>
+              <td class="num">19.0</td>
+              <td class="num"><strong>19.5</strong></td>
+              <td class="num delta-pos">+5.0</td>
+              <td>325→0 duplicate scenario titles, full Compact testCaseId, PL-02 Overdue freshness, PL-03 Compare scope clarity</td>
+            </tr>
+            <tr>
+              <td><strong>3. Analytical Table &amp; Chart Craftsmanship</strong></td>
+              <td class="num">20</td>
+              <td class="num">14.0</td>
+              <td class="num">19.5</td>
+              <td class="num"><strong>19.5</strong></td>
+              <td class="num delta-pos">+5.5</td>
+              <td>0px overflow at 1140px Failures &amp; 4 Stability widths, Compact 42.5px vs Comfortable 71.7px, non-occluding tooltip, orthogonal diagnostic lane</td>
+            </tr>
+            <tr>
+              <td><strong>4. Spatial Composition &amp; Density</strong></td>
+              <td class="num">15</td>
+              <td class="num">11.5</td>
+              <td class="num">14.5</td>
+              <td class="num"><strong>14.5</strong></td>
+              <td class="num delta-pos">+3.0</td>
+              <td>Balanced Portfolio Next-in-Priority footer, 91.2→59.1px Stability rows, structured Inspector metadata &amp; 8-col cohort grid, crisp 3-line drawer footer</td>
+            </tr>
+            <tr>
+              <td><strong>5. Cross-Product Consistency</strong></td>
+              <td class="num">10</td>
+              <td class="num">7.0</td>
+              <td class="num">9.5</td>
+              <td class="num"><strong>10.0</strong></td>
+              <td class="num delta-pos">+3.0</td>
+              <td>Unified custom-chevron selectors, 10px radii, quiet header subtitle, PL-01 stream-aware handoff with → arrows across en/zh-CN/zh-TW</td>
+            </tr>
+            <tr>
+              <td><strong>6. Interaction Refinement &amp; Accessibility</strong></td>
+              <td class="num">10</td>
+              <td class="num">7.5</td>
+              <td class="num">9.0</td>
+              <td class="num"><strong>10.0</strong></td>
+              <td class="num delta-pos">+2.5</td>
+              <td>0 WCAG AA contrast fails (VC-UX-01 closed at 5.77:1), localized 9-cell matrix aria-labels, Inspector compare cue &amp; Copy snippet, L3 matrix skeleton, PL-11 smart defaults</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div>
+          <div class="analysis-heading">PL-01 through PL-11 Independent Verification Classification (11 / 11 Materially Improved)</div>
+          <div class="pl-grid" id="pl-matrix-grid"></div>
+        </div>
+      </section>
+
+      <!-- Honest Capture Provenance & Timestamp Delta Strip -->
+      <div class="context-banner">
+        <div class="ctx-pair">
+          <span class="ctx-badge ctx-badge--v10">V1.0 · 0.4.3 · Rev 9 · 542298a · 2026-11-28T14:57Z</span>
+          <span style="color:var(--ink-3);font-weight:700">vs</span>
+          <span class="ctx-badge ctx-badge--v11">V1.1 · 0.5.1 · Rev 11 · v1.1-product-craft · 2026-11-28T16:31Z</span>
+        </div>
+        <div class="ctx-note">
+          <strong>Strict Read-Only Parity:</strong> Zero ReportPortal data mutated between captures (identical 7/10 streams, 95.6% pass rate, 160 cases, #4208/#4216/#4132/#4162). Only the wall-clock <em>Captured</em> header timestamp advanced ~94 min across midnight UTC+8.
+        </div>
+      </div>
+
+      <!-- Active Comparison Stage -->
+      <section class="stage-card" aria-live="polite">
+        <div class="stage-top">
+          <div class="stage-title-row">
+            <div>
+              <div class="stage-eyebrow" id="stage-eyebrow">GROUP 01 / 10</div>
+              <h2 class="stage-title" id="stage-title">Portfolio Overview</h2>
+              <p class="stage-summary" id="stage-summary"></p>
+            </div>
+            <div class="control-cluster">
+              <div class="seg-group" role="group" aria-label="Comparison view mode">
+                <button type="button" class="seg-btn active" id="mode-side" data-mode="side">Side-by-Side</button>
+                <button type="button" class="seg-btn" id="mode-toggle" data-mode="toggle">Before / After Toggle</button>
+              </div>
+              <button type="button" class="toggle-btn active" id="btn-annotations" aria-pressed="true">
+                Callout Pins <span class="kbd">A</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="controls-bar">
+            <div class="control-cluster" id="variant-controls"></div>
+            <div class="control-cluster">
+              <button type="button" class="hdr-btn" id="btn-prev-group">← Prev Group</button>
+              <button type="button" class="hdr-btn" id="btn-next-group">Next Group →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="scene-context-strip" id="scene-context-strip"></div>
+
+        <div class="compare-stage" id="compare-stage"></div>
+
+        <div class="analysis-grid">
+          <div>
+            <div class="analysis-heading">
+              <span>Verified Craft &amp; Semantic Refinements (Click or Hover to Highlight Pin)</span>
+              <span class="mono" style="font-size:10.5px;color:var(--ink-3)" id="callout-tags-summary"></span>
+            </div>
+            <ul class="callout-list" id="callout-list"></ul>
+          </div>
+          <div>
+            <div class="analysis-heading">Deterministic V1.0 → V1.1 Telemetry</div>
+            <div class="telemetry-box" id="telemetry-box"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-note">
+        <span>Independent Acceptance Artifact · Prepared by Agent C · Original <code>output/ui-polish/visual-craft-lab.html</code> and <code>evidence/v1_0/</code> preserved untouched.</span>
+        <span>Offline-ready (`file://`, zero CDN dependencies) · Images loaded directly from <code>./evidence/v1_0/</code> and <code>./evidence/v1_1/</code>.</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- Full-Resolution Zoom / Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+    <div class="lb-bar">
+      <div>
+        <span class="lb-title" id="lb-title">Full-Resolution Inspection</span>
+        <span class="lb-sub" id="lb-sub"></span>
+      </div>
+      <div class="lb-actions">
+        <button type="button" class="lb-btn" id="lb-v10">V1.0 Baseline (0.4.3)</button>
+        <button type="button" class="lb-btn active" id="lb-v11">V1.1 Final (0.5.1)</button>
+        <button type="button" class="lb-btn" id="lb-zoom-toggle">1:1 Actual Pixels</button>
+        <button type="button" class="lb-btn" id="lb-close">Close (Esc)</button>
+      </div>
+    </div>
+    <div class="lb-body" id="lb-body">
+      <img id="lb-img" alt="Full-resolution screenshot inspection" />
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const PL_ITEMS = [
+        { id: 'PL-01', name: 'Stream-aware Navigation (CP-01)', status: 'Materially improved' },
+        { id: 'PL-02', name: 'Evidence Freshness Labeling (CP-02)', status: 'Materially improved' },
+        { id: 'PL-03', name: 'Analytical Scope Labeling (CP-03)', status: 'Materially improved' },
+        { id: 'PL-04', name: 'Typography & Numeric Hierarchy', status: 'Materially improved' },
+        { id: 'PL-05', name: 'Scenario Row Refinement (CP-07)', status: 'Materially improved' },
+        { id: 'PL-06', name: 'Analytical Table Layout (CP-06)', status: 'Materially improved' },
+        { id: 'PL-07', name: 'Unified Chart Visual Language (CP-05)', status: 'Materially improved' },
+        { id: 'PL-08', name: 'History & Matrix Interaction (CP-04/09)', status: 'Materially improved' },
+        { id: 'PL-09', name: 'Micro-interactions & State Feedback', status: 'Materially improved' },
+        { id: 'PL-10', name: 'Cross-product Design Consistency', status: 'Materially improved' },
+        { id: 'PL-11', name: 'Meaningful Default Selection (CP-08)', status: 'Materially improved' },
+      ];
+
+      const GROUPS = [
+        {
+          id: 'g1-portfolio',
+          num: '01',
+          title: 'Portfolio Overview',
+          navTags: ['VC-01', 'VC-02', 'PL-04', 'PL-10'],
+          summary: 'Calm executive composition across Light, Dark, and narrow 1024px viewports: hairline surface stepping, calibrated numeral tracking, semantic terracotta accent on Critical follow-up, balanced Next-in-Priority footer, and restful slate-cobalt Dark CTAs — while preserving 7 of 10 Reporting Confidence primacy.',
+          variants: [
+            {
+              key: 'light-1440',
+              label: 'Light · 1440×900',
+              theme: 'Light',
+              density: 'Executive',
+              file: 'v10_01_portfolio_light_1440.png',
+              context: 'Embedded #clearing/plugin/portfolio · 1384px iframe · 3 projects / 10 streams (7 counted)',
+              callouts: [
+                { n: 1, x: 18, y: 29, tags: ['VC-01', 'PL-04'], title: 'Hairline Elevation & Open Display Tracking', desc: 'Translucent stone hairlines replace wireframe strokes while opening 7 of 10 and 95.6% tracking for crisp tabular legibility.' },
+                { n: 2, x: 14, y: 63, tags: ['VC-02'], title: 'Terracotta Semantic Lead-Card Anchor', desc: 'Critical FIRST FOLLOW-UP card gains a restrained 3px terracotta left anchor and calmer quiet drill links.' },
+                { n: 3, x: 65, y: 72, tags: ['VC-02', 'PL-10'], title: 'Balanced Next-in-Priority Footer', desc: 'Dead vertical void below trading card is balanced by a calm "1 other project on track · clearing" summary footer.' },
+              ],
+              telemetry: [
+                { k: 'Doc horizontal overflow', old: '0px', val: '0px (preserved)' },
+                { k: 'WCAG AA contrast fails', old: '0', val: '0' },
+                { k: 'Reporting Confidence order', old: '7 of 10 · 160 cases', val: '100% preserved' },
+                { k: 'Panel corner radius', old: '11px vs 9px', val: 'Unified 10px' },
+              ],
+            },
+            {
+              key: 'dark-1440',
+              label: 'Dark · 1440×900',
+              theme: 'Dark',
+              density: 'Executive',
+              file: 'v10_02_portfolio_dark_1440.png',
+              context: 'Embedded #clearing/plugin/portfolio · Dark theme · 1384px iframe',
+              callouts: [
+                { n: 1, x: 13, y: 71, tags: ['VC-01', 'VC-08'], title: 'Glare-Free Slate-Cobalt Primary CTA', desc: 'Primary "Project details" shifts from glaring white rgb(232,238,245) (15.7:1 halation) to restful slate-cobalt rgb(46,86,132) at 7.02:1 contrast.' },
+                { n: 2, x: 46, y: 31, tags: ['VC-01'], title: 'Obsidian-Slate 4-Step Surface Elevation', desc: 'Bright #35465c wireframe borders soften into calibrated 7.5% translucent hairlines with subtle specular depth.' },
+                { n: 3, x: 64, y: 72, tags: ['VC-02'], title: 'Tuned Semantic Tints & On-Track Summary', desc: '11–12% translucent status washes keep hatching and "1 other project on track · clearing" legible without glow.' },
+              ],
+              telemetry: [
+                { k: 'Dark .btn--primary bg', old: 'rgb(232,238,245)', val: 'rgb(46,86,132)' },
+                { k: 'Dark .btn--primary contrast', old: '15.7:1 (glare)', val: '7.02:1 (AAA/AA)' },
+                { k: 'WCAG AA contrast fails', old: '0', val: '0' },
+                { k: 'Hatching visibility', old: 'Preserved', val: 'Preserved in Dark' },
+              ],
+            },
+            {
+              key: 'narrow-1024',
+              label: 'Light · Narrow 1024×900',
+              theme: 'Light',
+              density: 'Executive',
+              file: 'v10_03_portfolio_narrow_1024.png',
+              context: 'Embedded #clearing/plugin/portfolio · 1024×900 (~968px iframe)',
+              callouts: [
+                { n: 1, x: 50, y: 18, tags: ['VC-04'], title: 'Zero Topbar or Scope Bar Collision', desc: 'Custom-chevron scope filters and topbar tools stay single-line with 0px horizontal overflow at 968px iframe width.' },
+                { n: 2, x: 48, y: 63, tags: ['VC-02'], title: 'Intact Two-Card Management Attention Split', desc: 'Terracotta Critical anchor and Next-in-Priority footer remain harmoniously proportioned without awkward stacking.' },
+              ],
+              telemetry: [
+                { k: 'Iframe innerWidth', old: '968px', val: '968px' },
+                { k: 'Doc horizontal overflow', old: '0px', val: '0px' },
+                { k: 'Topbar collisions', old: '0', val: '0' },
+                { k: 'WCAG AA contrast fails', old: '0', val: '0' },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'g2-overview',
+          num: '02',
+          title: 'Project Overview & Freshness',
+          navTags: ['PL-02', 'PL-11', 'VC-04', 'VC-UX-01'],
+          summary: 'Semantic freshness honesty on Overdue streams (PL-02/CP-02), meaningful What Changed auto-selection (PL-11/CP-08), custom-chevron unified Context Ribbon with verified 5.77:1 label contrast (VC-UX-01 closed), and graceful Suite Path fallback for metadata-poor scopes.',
+          variants: [
+            {
+              key: 'risk-light',
+              label: 'Risk VaR · Light',
+              theme: 'Light',
+              density: 'Compact',
+              file: 'v10_05_overview_risk_var_light.png',
+              context: 'Embedded #risk/plugin/project-quality · VaR engine regression · SIT (#4208 vs #4207)',
+              callouts: [
+                { n: 1, x: 26, y: 8, tags: ['VC-04', 'VC-UX-01'], title: 'Unified Custom-Chevron Ribbon & Verified Label Contrast', desc: 'Native OS carets replaced by crisp custom chevrons; Scope/Window/Group by labels verified at 5.77:1 WCAG AA (VC-UX-01 closed).' },
+                { n: 2, x: 74, y: 75, tags: ['PL-11', 'CP-08'], title: 'Meaningful Default Selection in What Changed', desc: 'Auto-selects Reintroduced (3) instead of landing on empty Passed → Failed (0), surfacing actionable signals immediately.' },
+                { n: 3, x: 24, y: 27, tags: ['PL-10'], title: 'Quiet Quality Intelligence Subtitle & Hairline Signal Strip', desc: 'Boxed pill removed from header; 4-cell pinned snapshot retains 84.0% (#4208) with zero competing wireframe borders.' },
+              ],
+              telemetry: [
+                { k: 'What Changed initial tab', old: 'Passed → Failed (0)', val: 'Reintroduced (3)' },
+                { k: '.pj-ctx-label Light contrast', old: '4.28:1 (0.5.0)', val: '5.77:1 (AA Pass)' },
+                { k: 'Native OS <select> carets', old: 'Browser default', val: 'Custom SVG chevron' },
+                { k: 'WCAG AA contrast fails', old: '0 (3 in 0.5.0)', val: '0' },
+              ],
+            },
+            {
+              key: 'risk-dark',
+              label: 'Risk VaR · Dark',
+              theme: 'Dark',
+              density: 'Compact',
+              file: 'v10_06_overview_risk_var_dark.png',
+              context: 'Embedded #risk/plugin/project-quality · Dark theme · VaR engine regression · SIT',
+              callouts: [
+                { n: 1, x: 74, y: 75, tags: ['PL-11', 'VC-01'], title: 'Calibrated Active Tab Pill in Dark Mode', desc: 'Active Reintroduced (3) pill uses restful slate-cobalt elevation instead of glaring inverted white.' },
+                { n: 2, x: 48, y: 45, tags: ['VC-05'], title: 'Crisp Dark Timeline & Area Wash', desc: '2px pass-rate curve, 90% threshold dashed rule, and muted crimson failure bars sit cleanly on obsidian-slate cards.' },
+              ],
+              telemetry: [
+                { k: 'WCAG AA contrast fails', old: '0', val: '0' },
+                { k: 'Doc horizontal overflow', old: '0px', val: '0px' },
+                { k: 'What Changed default', old: 'Empty (0)', val: 'Reintroduced (3)' },
+              ],
+            },
+            {
+              key: 'margin-overdue',
+              label: 'Overdue Freshness (PL-02)',
+              theme: 'Light',
+              density: 'Compact',
+              file: 'v10_07_overview_risk_margin_overdue.png',
+              context: 'Embedded #risk · Margin calc smoke · Staging · 4/6 expected (Overdue, #4132)',
+              callouts: [
+                { n: 1, x: 45, y: 18, tags: ['PL-02', 'CP-02'], title: 'Honest "Last Qualified Quality" + Overdue Pill', desc: 'Replaces misleading "CURRENT QUALIFIED QUALITY" on stale data with "LAST QUALIFIED QUALITY", amber Overdue pill, and "100.0% on #4132".' },
+                { n: 2, x: 85, y: 36, tags: ['PL-02'], title: 'Timeline "L Last qualified" Marker & Legend', desc: 'Rightmost anchor #4132 switches from C (Current) to L (Last qualified), visually reinforcing freshness state.' },
+                { n: 3, x: 75, y: 82, tags: ['PL-11'], title: 'Contextual All-Zero Empty State Copy', desc: 'When all What Changed buckets are 0, displays clear explanation: "No scenario changes or risk signals detected between #4132 and #4131."' },
+              ],
+              telemetry: [
+                { k: 'KPI Card 2 eyebrow', old: 'CURRENT QUALIFIED QUALITY', val: 'LAST QUALIFIED QUALITY' },
+                { k: 'Freshness badge', old: 'Pinned #4132 only', val: '• Overdue + on #4132' },
+                { k: 'Timeline anchor marker', old: 'C Current', val: 'L Last qualified' },
+                { k: 'Localized in zh-CN/zh-TW', old: 'N/A', val: '上次合格质量/質素 · 逾期' },
+              ],
+            },
+            {
+              key: 'clearing-ncd',
+              label: 'Suite Path Fallback (Clearing)',
+              theme: 'Light',
+              density: 'Compact',
+              file: 'v10_08_overview_clearing_ncd_metapoor.png',
+              context: 'Embedded #clearing · NCD settlement · UAT · Metadata-poor Suite Path fallback',
+              callouts: [
+                { n: 1, x: 77, y: 74, tags: ['PL-11', 'CP-08'], title: 'Auto-Selected Recovered (1) Bucket', desc: 'What Changed skips empty Passed → Failed (0) and surfaces the 1 Recovered scenario immediately.' },
+                { n: 2, x: 25, y: 80, tags: ['VC-04'], title: 'Calm Metadata-Poor Fallback Banner', desc: 'Suite Path (100%) fallback preserves analytical transparency with refined hairline styling and zero row bloat.' },
+              ],
+              telemetry: [
+                { k: 'What Changed initial tab', old: 'Passed → Failed (0)', val: 'Recovered (1)' },
+                { k: 'Suite Path row height', old: '48.8px', val: '43.1px' },
+                { k: 'Duplicate titles', old: '0', val: '0' },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'g3-timeline',
+          num: '03',
+          title: 'Timeline & Diagnostic Lane',
+          navTags: ['PL-07', 'VC-05', 'CP-05'],
+          summary: 'Eliminates crossing crimson wire spaghetti on multi-interrupted streams (trading FIX gateway), introduces edge-aware non-occluding hover tooltips with vertical crosshair on #4208, and preserves 400-run adaptive dense timeline stability with zero X-axis label collisions.',
+          variants: [
+            {
+              key: 'trading-diag',
+              label: 'Diagnostic Lane · Trading FIX',
+              theme: 'Light',
+              density: 'Compact',
+              file: 'v10_19_timeline_trading_fix_diagnostic.png',
+              context: 'Embedded #trading · FIX gateway conformance · UAT · 1 gap + 4 interrupted runs',
+              callouts: [
+                { n: 1, x: 54, y: 67, tags: ['PL-07', 'VC-05'], title: 'Chronological Dot-Rail Replaces Crossing Wires', desc: 'Four crossing diagonal crimson dashed stems over track text are eliminated in favor of clean chronological axis dots + on-hover/focus orthogonal L-connector.' },
+                { n: 2, x: 43, y: 18, tags: ['PL-02'], title: 'CURRENT EXECUTION INCOMPLETE + L Marker', desc: 'Explicitly marks #4216 as incomplete while keeping #4215 labeled L (Last qualified) outside interrupted runs.' },
+                { n: 3, x: 54, y: 58, tags: ['VC-05'], title: 'Hatching & Exclusion Integrity Preserved', desc: 'Amber gap band (24 Nov) and rose-hatched interrupted pills stay visually separated from the 100% qualified trendline.' },
+              ],
+              telemetry: [
+                { k: 'Crossing diagonal stems', old: '4 overlapping stems', val: '0 (dot rail + orthogonal)' },
+                { k: 'Track label obstruction', old: 'Obstructed by lines', val: 'Completely clear' },
+                { k: 'Interrupted in pass-rate denom', old: 'Excluded', val: 'Excluded (preserved)' },
+              ],
+            },
+            {
+              key: 'risk-hover',
+              label: 'Hover Tooltip · #4208 Current',
+              theme: 'Light',
+              density: 'Compact',
+              file: 'v10_20_timeline_risk_hover_current.png',
+              context: 'Embedded #risk · VaR engine regression · Hovering rightmost Current node #4208',
+              callouts: [
+                { n: 1, x: 80, y: 52, tags: ['PL-07', 'VC-05'], title: 'Edge-Aware Left-Flipped Light Popover', desc: 'Hovering rightmost #4208 flips the surface-matched popover cleanly to the left with series color dots and tabular metrics.' },
+                { n: 2, x: 91, y: 46, tags: ['PL-07'], title: 'Zero Occlusion on C Badge & Anchor Point', desc: 'Vertical dashed crosshair aligns precisely on #4208 while keeping both the C badge and data node 100% unobstructed.' },
+              ],
+              telemetry: [
+                { k: 'occludesCurrentBadge', old: 'true (blocked C)', val: 'false' },
+                { k: 'occludesCurrentNode', old: 'true (covered dot)', val: 'false' },
+                { k: 'Hover alignment guide', old: 'None', val: 'Vertical dashed crosshair' },
+                { k: 'Clearing 5r window scope (CP-05)', old: 'Checked', val: '5 exact slots, 0 stale gaps' },
+              ],
+            },
+            {
+              key: 'superadmin-dense',
+              label: '400-Run Dense · 30d',
+              theme: 'Light',
+              density: 'Compact',
+              file: 'v10_21_timeline_superadmin_30d_dense.png',
+              context: 'Standalone #superadmin_personal · Last 30 days · 400 qualified runs',
+              callouts: [
+                { n: 1, x: 50, y: 46, tags: ['PL-07'], title: 'Adaptive 400-Run Dense Geometry Preserved', desc: 'Full 400-run series renders smoothly with 0 X-axis label collisions and refined hairline chrome.' },
+                { n: 2, x: 46, y: 74, tags: ['PL-04'], title: 'Closed V1.0 UX-14a Baseline Nit', desc: 'Anchor subtitle cleanly reads "Anchor #4090 · no comparable baseline" with zero awkward punctuation.' },
+              ],
+              telemetry: [
+                { k: 'Rendered timeline slots', old: '400 runs', val: '400 runs' },
+                { k: 'X-axis label collisions', old: '0', val: '0' },
+                { k: 'Doc overflow / AA fails', old: '0px / 0', val: '0px / 0' },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'g4-matrix',
+          num: '04',
+          title: 'Component Health Matrix & L3 State',
+          navTags: ['VC-06', 'PL-09', 'VC-09'],
+          summary: 'Perceptually smooth 5-step terracotta heatmap ramp, crisp 1.5px cutout selection ring, clean 0% hairline cells, and geometry-matched L3 History Matrix loading skeleton with real progress bar and Cancel control (verified via delayed network replay).',
+          variants: [
+            {
+              key: 'matrix-light',
+              label: 'History Matrix · Light',
+              theme: 'Light',
+              density: 'Compact',
+              file: 'v10_22_matrix_risk_history_light.png',
+              context: 'Embedded #risk · VaR engine regression · Component Quality Breakdown → History (12 runs)',
+              callouts: [
+                { n: 1, x: 38, y: 40, tags: ['VC-06'], title: '5-Step Perceptual Terracotta Ramp', desc: 'Abrupt hue jumps are smoothed into a calibrated sequential failure-share ramp while 0% passing cells recede softly.' },
+                { n: 2, x: 56, y: 46, tags: ['VC-06'], title: 'Cutout Selection Frame & Honest Legend', desc: 'Heavy black borders yield to crisp 1.5px slate cutout selection rings alongside the "visual scale, not threshold" legend.' },
+                { n: 3, x: 40, y: 20, tags: ['PL-09', 'VC-09'], title: 'Geometry-Matched L3 Skeleton Verified', desc: 'Async cohort loading renders a matrix-shaped shimmer grid + header hairline progress bar + Cancel button (zero layout jump).' },
+              ],
+              telemetry: [
+                { k: 'L3 geometry skeleton', old: 'Generic gray bars', val: 'Matrix grid + progress bar' },
+                { k: 'Cancel control preserved', old: 'Yes', val: 'Yes (verified live)' },
+                { k: 'WCAG AA contrast fails', old: '0', val: '0' },
+              ],
+            },
+            {
+              key: 'matrix-dark',
+              label: 'History Matrix · Dark',
+              theme: 'Dark',
+              density: 'Compact',
+              file: 'v10_23_matrix_risk_history_dark.png',
+              context: 'Embedded #risk · VaR engine regression · Component Quality Breakdown → History (Dark)',
+              callouts: [
+                { n: 1, x: 38, y: 40, tags: ['VC-06', 'VC-01'], title: 'Dark-Calibrated Heatmap Luminance', desc: 'Failure-share cells remain instantly distinguishable against obsidian-slate cards without oversaturated neon red.' },
+                { n: 2, x: 55, y: 20, tags: ['VC-04'], title: 'Harmonized Segmented Toggle & Controls', desc: 'Summary / History segmented control and 12/20/30 run selectors share unified elevation and hairline framing.' },
+              ],
+              telemetry: [
+                { k: 'Dark contrast failures', old: '0', val: '0' },
+                { k: 'Doc horizontal overflow', old: '0px', val: '0px' },
+                { k: 'Visual scale caption', old: 'Preserved', val: 'Preserved' },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'g5-failures',
+          num: '05',
+          title: 'Failures Explorer (Density & Narrow 1080px)',
+          navTags: ['PL-05', 'PL-06', 'VC-03', 'VC-07', 'VC-UX-02'],
+          summary: 'Transformational engineering table craft: eliminates 100% of duplicate scenario titles (27/28 → 0; L14 50/50 → 0), creates genuine Compact (42.5px) vs Comfortable (71.7px, +69%) density tiers, retains full canonical testCaseId on desktop (VC-UX-02 closed), fixes +60px narrow-width clipping at 1140px (0 clipped columns), balances Defect Triage into a 2-column % legend, and gives History Strip Current cell a crisp divider.',
+          variants: [
+            {
+              key: 'compact-light',
+              label: 'Compact · Light',
+              theme: 'Light',
+              density: 'Compact',
+              file: 'v10_09_failures_nick_compact_light.png',
+              context: 'Embedded #nick_personal · Failures Light Compact · 1440×900 (1384px iframe)',
+              callouts: [
+                { n: 1, x: 34, y: 51, tags: ['PL-05', 'VC-UX-02'], title: 'Zero Duplicate Titles & Full Canonical testCaseId', desc: 'Duplicate title lines dropped from 27/28 to 0. Compact rows pack full eng-val-newreg-02 (107/107px, untruncated) + inline error excerpt on 1 scannable sub-line (42.5px row height).' },
+                { n: 2, x: 53, y: 51, tags: ['VC-03'], title: 'Dot-Led Lifecycle Pills & Quieted RP ↗', desc: 'Removes 4 competing borders per row; lifecycle pills use calm dot-and-tint styling and RP ↗ stays quiet until hovered.' },
+                { n: 3, x: 84, y: 51, tags: ['VC-07'], title: 'History Strip Current Divider & Breather', desc: 'Dedicated hairline divider separates historical runs from the rightmost Current anchor cell — zero outline collision with cell #7.' },
+                { n: 4, x: 78, y: 27, tags: ['VC-06'], title: 'Balanced 2-Column Defect Triage Legend', desc: 'Eliminates empty vertical void beside Failures by Component using crisp 2-column subtype cards with exact % shares.' },
+              ],
+              telemetry: [
+                { k: 'Duplicate title rows', old: '27 / 28', val: '0 / 28' },
+                { k: 'Compact row height', old: '62.1px', val: '42.5px (-32%)' },
+                { k: 'testCaseId truncation (1440px)', old: 'Truncated (0.5.0)', val: '0% (107/107px full)' },
+                { k: 'WCAG AA contrast fails', old: '0 (3 in 0.5.0)', val: '0' },
+              ],
+            },
+            {
+              key: 'comfortable-light',
+              label: 'Comfortable · Light',
+              theme: 'Light',
+              density: 'Comfortable',
+              file: 'v10_10_failures_nick_comfortable_light.png',
+              context: 'Embedded #nick_personal · Failures Light Comfortable · 1440×900 (1384px iframe)',
+              callouts: [
+                { n: 1, x: 35, y: 55, tags: ['PL-05', 'VC-03'], title: 'Genuine 3-Line Comfortable Readability (+69%)', desc: 'Comfortable expands scenario title, canonical testCaseId, and full wrapped error message cleanly to 71.7px (+29.2px vs Compact 42.5px, compared to V1.0’s tiny 6px gap).' },
+                { n: 2, x: 34, y: 42, tags: ['PL-05'], title: 'Consistent Zero-Duplication Architecture', desc: 'Both Compact and Comfortable omit redundant identical raw titles while retaining full technical identifiers.' },
+              ],
+              telemetry: [
+                { k: 'Comfortable row height', old: '68.1px', val: '71.7px' },
+                { k: 'Compact→Comfortable delta', old: '+6.0px (+10%)', val: '+29.2px (+69%)' },
+                { k: 'Duplicate title rows', old: '27 / 28', val: '0 / 28' },
+              ],
+            },
+            {
+              key: 'compact-dark',
+              label: 'Compact · Dark',
+              theme: 'Dark',
+              density: 'Compact',
+              file: 'v10_11_failures_nick_compact_dark.png',
+              context: 'Embedded #nick_personal · Failures Dark Compact · 1440×900 (1384px iframe)',
+              callouts: [
+                { n: 1, x: 52, y: 54, tags: ['VC-01', 'VC-03'], title: 'Wireframe Box-Grid Eliminated in Dark Mode', desc: 'V1.0 stacked 9 nested solid #35465c frames; V1.1 uses translucent hairlines, dot-led lifecycle washes, and crisp obsidian stepping.' },
+                { n: 2, x: 32, y: 52, tags: ['VC-UX-02'], title: 'Full Monospace testCaseId & Crisp Contrast', desc: 'All eng-val-* identifiers render 100% untruncated with 0 WCAG AA contrast failures across the entire Dark workspace.' },
+              ],
+              telemetry: [
+                { k: 'Dark AA contrast fails', old: '0', val: '0' },
+                { k: 'Compact row height', old: '62.1px', val: '42.5px' },
+                { k: 'testCaseId untruncated', old: 'Dup title noise', val: '100% full (107/107px)' },
+              ],
+            },
+            {
+              key: 'narrow-1140',
+              label: 'Narrow 1140×900 (1084px)',
+              theme: 'Light',
+              density: 'Compact',
+              file: 'v10_12_failures_nick_narrow_1140.png',
+              context: 'Embedded #nick_personal · Failures Light Compact · 1140×900 (1084px active iframe)',
+              callouts: [
+                { n: 1, x: 93, y: 55, tags: ['PL-06', 'VC-03'], title: 'Zero Clipped Columns at 1084px Iframe Width', desc: 'V1.0 overflowed by +60px (850/910px), clipping Duration and RP off-edge. V1.1 fits all 8 columns inside 868/868px (0px overflow).' },
+                { n: 2, x: 30, y: 55, tags: ['VC-UX-02'], title: 'Graceful Narrow-Width Budget Trade-off', desc: 'Compact testCaseId gracefully yields at narrow widths (84px) strictly to keep Duration and RP ↗ completely visible without horizontal scroll.' },
+              ],
+              telemetry: [
+                { k: 'Table scrollW / clientW', old: '910 / 850px (+60px)', val: '868 / 868px (0px)' },
+                { k: 'Clipped columns', old: 'Duration, RP (2)', val: 'None (0)' },
+                { k: 'CJK 1140px clipped cols', old: 'N/A', val: '0 (zh-CN & zh-TW)' },
+              ],
+            },
+            {
+              key: 'l14-paginated',
+              label: 'L14 2,000-Row Paginated',
+              theme: 'Light',
+              density: 'Compact',
+              file: 'v10_13_failures_nick_l14_paginated.png',
+              context: 'Embedded #nick_personal · scale-2000 · All (2,000) paginated table',
+              callouts: [
+                { n: 1, x: 34, y: 45, tags: ['PL-05'], title: '50/50 Visible Paginated Rows Deduplicated', desc: 'Every visible row in the 2,000-case dataset drops redundant raw title duplication while keeping exact testCaseId and pagination speed.' },
+                { n: 2, x: 58, y: 92, tags: ['VC-04'], title: 'Custom-Chevron Pagination Controls Preserved', desc: 'Page-independent global facets and 2,000-row pagination bar retain full functionality with unified custom-chevron page-size controls.' },
+              ],
+              telemetry: [
+                { k: 'Duplicate titles on page', old: '50 / 50', val: '0 / 50' },
+                { k: 'Row height (2,000 scope)', old: '62.1px', val: '42.5px' },
+                { k: 'Pagination & global facets', old: 'Working', val: '100% preserved' },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'g6-compare',
+          num: '06',
+          title: 'Compare Workspace (CP-03 & CP-09)',
+          navTags: ['PL-03', 'PL-08', 'VC-06', 'CP-03', 'CP-09'],
+          summary: 'Resolves filtered-scope analytical ambiguity (CP-03) by explicitly distinguishing unfiltered execution-pair confidence (25 exact matches) from the filtered 3×3 matrix (6 of 25 · 19 rows hidden), elevates matrix cells to 46px with semantic labels and recessed dashed zeros, and adds full localized aria-labels + aria-pressed to all 9 cells (CP-09).',
+          variants: [
+            {
+              key: 'risk-filtered',
+              label: 'Filtered Matrix · Risk (CP-03/09)',
+              theme: 'Light',
+              density: 'Compact',
+              file: 'v10_16_compare_risk_filtered_matrix.png',
+              context: 'Embedded #risk · Compare #4119 → #4208 · Shared filter component: monte-carlo · Passed → Failed selected',
+              callouts: [
+                { n: 1, x: 74, y: 30, tags: ['PL-03', 'CP-03'], title: 'Explicit "Execution pair · unfiltered" Scope Tag', desc: 'Comparison Confidence clarifies that "25 exact unique matches" reflects the full unfiltered execution pair.' },
+                { n: 2, x: 25, y: 42, tags: ['PL-03', 'CP-03'], title: 'Active Filter Scope & Ratio Beside 3×3 Matrix', desc: 'Matrix header immediately explains "(6 of 25 exact matches)" + "[Filtered] Component: monte-carlo (19 rows hidden by shared filter)".' },
+                { n: 3, x: 34, y: 49, tags: ['VC-06', 'CP-09'], title: '46px Semantic Matrix Cells + Full A11y Labels', desc: 'Cells display Stable / Regression micro-labels, dashed ghost zeros, and full localized aria-labels ("Baseline Passed to candidate Failed, 2 scenarios") + aria-pressed.' },
+              ],
+              telemetry: [
+                { k: 'Pair vs Matrix scope cue', old: 'Unlabeled (25 vs 6)', val: 'Unfiltered vs 6 of 25' },
+                { k: '3×3 cell aria-label (CP-09)', old: 'null (reads "2")', val: 'Full localized transition' },
+                { k: 'Matrix cell height', old: '30px thin strips', val: '46px + semantic labels' },
+                { k: 'Duplicate diff row titles', old: '2', val: '0' },
+              ],
+            },
+            {
+              key: 'nick-light',
+              label: 'Unfiltered · Light (#4161→#4162)',
+              theme: 'Light',
+              density: 'Compact',
+              file: 'v10_14_compare_nick_light.png',
+              context: 'Embedded #nick_personal · Compare #4161 → #4162 · Light · 484 exact matches',
+              callouts: [
+                { n: 1, x: 31, y: 49, tags: ['VC-06'], title: 'Perceptual Salience on Regressions vs Zeros', desc: 'Non-zero transitions (Passed → Failed, Failed → Passed) stand out crisply while zero cells recede into subtle dashed ghosts.' },
+                { n: 2, x: 28, y: 76, tags: ['PL-05'], title: 'Zero Duplicate Titles Across 35 Diff Rows', desc: 'Every diff row eliminates repeated title strings and displays clean dot-led status pills + tabular duration delta.' },
+              ],
+              telemetry: [
+                { k: 'Duplicate diff titles', old: '35', val: '0' },
+                { k: 'Diff row height', old: '56.1px', val: '43.5px' },
+                { k: 'Exact match / exclusion ledger', old: '484 + outside ledger', val: '100% preserved' },
+              ],
+            },
+            {
+              key: 'nick-dark',
+              label: 'Unfiltered · Dark (#4161→#4162)',
+              theme: 'Dark',
+              density: 'Compact',
+              file: 'v10_15_compare_nick_dark.png',
+              context: 'Embedded #nick_personal · Compare #4161 → #4162 · Dark',
+              callouts: [
+                { n: 1, x: 34, y: 49, tags: ['VC-01', 'VC-06'], title: 'Restful Obsidian Matrix Elevation', desc: 'Active transitions use soft translucent crimson/sage/slate washes without harsh dark wireframe borders.' },
+                { n: 2, x: 34, y: 18, tags: ['VC-04'], title: 'Custom-Chevron Baseline/Candidate Pickers', desc: 'Launch pickers share unified selector grammar across Light and Dark modes.' },
+              ],
+              telemetry: [
+                { k: 'Dark AA contrast fails', old: '0', val: '0' },
+                { k: 'Duplicate diff titles', old: '35', val: '0' },
+                { k: 'Doc horizontal overflow', old: '0px', val: '0px' },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'g7-stability',
+          num: '07',
+          title: 'Stability & Timing (Shift Visibility)',
+          navTags: ['PL-06', 'PL-05', 'CP-06'],
+          summary: 'Guarantees Timing Regressions Shift column (+107%) remains 100% visible with 0px horizontal overflow across all four tested widths (1440, 1280, 1140, 1024px), eliminates duplicate scenario titles, and cuts bloated 5-line Flaky rows from 91.2px to 59.1px.',
+          variants: [
+            {
+              key: 'risk-light',
+              label: 'Risk VaR · Light',
+              theme: 'Light',
+              density: 'Compact',
+              file: 'v10_17_stability_risk_light.png',
+              context: 'Embedded #risk · Stability & Timing · Light · 1440×900 (also verified at 1280 / 1140 / 1024px)',
+              callouts: [
+                { n: 1, x: 93, y: 54, tags: ['PL-06', 'CP-06'], title: 'Timing Shift (+107%) Visible Across All 4 Widths', desc: 'Responsive flex-budget and breakpoint stacking keep Shift fully visible with 0px table overflow at 1440, 1280, 1140, and 1024px.' },
+                { n: 2, x: 25, y: 57, tags: ['PL-05'], title: '35% Leaner Flaky Scenario Rows (91.2 → 59.1px)', desc: 'Removing duplicate scenario titles collapses bloated 5-line rows into crisp scannable entries with aligned History Strips.' },
+              ],
+              telemetry: [
+                { k: 'Risk Stability row height', old: '91.2px', val: '59.1px (-35%)' },
+                { k: 'Duplicate titles (risk)', old: '8', val: '0' },
+                { k: 'Timing overflow @1440/1280/1140/1024', old: 'Clipped at narrow', val: '0px across all 4' },
+                { k: 'Shift (+107%) visible', old: 'Narrow risk', val: 'true across all 4' },
+              ],
+            },
+            {
+              key: 'nick-dark',
+              label: 'nick_personal · Dark',
+              theme: 'Dark',
+              density: 'Compact',
+              file: 'v10_18_stability_nick_dark.png',
+              context: 'Embedded #nick_personal · Stability & Timing · Dark · 1440×900',
+              callouts: [
+                { n: 1, x: 50, y: 31, tags: ['VC-05'], title: 'Unified Wall-Clock Duration Chart Grammar', desc: 'Consistent 2px stroke, soft obsidian wash, and crisp tabular summary metrics match Overview Timeline.' },
+                { n: 2, x: 75, y: 65, tags: ['PL-05', 'VC-01'], title: '25 Duplicate Titles Eliminated in Dark Stability', desc: 'Compact 43.5px rows and translucent hairlines make dual-pane Flaky + Timing comparison effortless in Dark mode.' },
+              ],
+              telemetry: [
+                { k: 'Duplicate titles (nick)', old: '25', val: '0' },
+                { k: 'Dark AA contrast fails', old: '0', val: '0' },
+                { k: 'Row height (nick Stability)', old: '56.1px', val: '43.5px' },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'g8-inspector',
+          num: '08',
+          title: 'Evidence Inspector (CP-04 & Copy)',
+          navTags: ['PL-08', 'VC-08', 'CP-04'],
+          summary: 'Deduplicates the drawer header title, organizes testCaseId / codeRef / hash into structured chips, aligns Cohort Execution History into an orphan-free 8-column grid with explicit "Select any prior run below to compare it against #4208" guidance (CP-04), adds Copy snippet, and syntax-tints [ERROR] logs.',
+          variants: [
+            {
+              key: 'inspector-light',
+              label: 'Inspector · Light',
+              theme: 'Light',
+              density: 'Compact',
+              file: 'v10_24_inspector_risk_light.png',
+              context: 'Embedded #risk · Persistent Monte Carlo scenario · Cohort History & Execution Logs (Light)',
+              callouts: [
+                { n: 1, x: 76, y: 11, tags: ['VC-08', 'PL-05'], title: 'Single Title + Structured Monospace Metadata Chips', desc: 'Title renders once instead of twice; testCaseId, codeRef, and hash sit in clean, scannable flex chips.' },
+                { n: 2, x: 78, y: 63, tags: ['PL-08', 'CP-04'], title: 'Explicit Cohort Compare Cue & 8-Col Grid', desc: 'Adds "Select any prior run below to compare it against #4208." + contextual tile aria-labels; clicking #4119 navigates cleanly to Compare #4119 → #4208.' },
+                { n: 3, x: 84, y: 78, tags: ['VC-08'], title: 'Clean Execution Logs Header, Copy Snippet & Syntax Tint', desc: 'Resolves awkward header wrapping, adds working Copy snippet micro-button, and syntax-tints [ERROR] timestamps.' },
+              ],
+              telemetry: [
+                { k: 'Title occurrences in header', old: '2 (duplicated)', val: '1' },
+                { k: 'Cohort Compare action cue', old: 'None (hidden)', val: 'Explicit + tile aria-label' },
+                { k: 'Copy snippet affordance', old: 'Missing', val: 'Present & working' },
+                { k: 'Cohort grid columns', old: '7-col (orphan #8)', val: '8-col balanced grid' },
+              ],
+            },
+            {
+              key: 'inspector-dark',
+              label: 'Inspector · Dark',
+              theme: 'Dark',
+              density: 'Compact',
+              file: 'v10_25_inspector_risk_dark.png',
+              context: 'Embedded #risk · Evidence Inspector · Dark theme',
+              callouts: [
+                { n: 1, x: 72, y: 91, tags: ['VC-01', 'VC-08'], title: 'Slate-Cobalt Primary Action in Dark Drawer', desc: '"Open Item in ReportPortal ↗" shifts from harsh white box to comfortable slate-cobalt CTA (7.02:1).' },
+                { n: 2, x: 78, y: 64, tags: ['PL-08', 'CP-04'], title: 'High-Legibility Dark Cohort Tiles & Syntax Logs', desc: 'PASS/FAIL cohort tiles, active #4208 outline, and [ERROR] tinting maintain 0 WCAG AA contrast failures.' },
+              ],
+              telemetry: [
+                { k: 'Dark AA contrast fails', old: '0', val: '0' },
+                { k: 'Dark primary CTA', old: 'Glaring white', val: 'Slate-cobalt (7.02:1)' },
+                { k: '#4119 tile → Compare', old: 'Discoverable only by guess', val: 'Cued & verified live' },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'g9-drawer-controls',
+          num: '09',
+          title: 'Project Details Drawer & Shared Controls',
+          navTags: ['PL-01', 'PL-05', 'PL-10', 'CP-01', 'VC-UX-02'],
+          summary: 'Closes the critical Portfolio-to-Project stream handoff gap (PL-01/CP-01): Trading drawer links directly into "Investigate FIX gateway conformance · UAT →" (and localized zh-CN/zh-TW equivalents) with clean right-pinned "Esc to close" (VC-UX-02 closed), while View Settings popover aligns copy honestly with Compact (42.5px) vs Comfortable (71.7px).',
+          variants: [
+            {
+              key: 'trading-drawer',
+              label: 'Trading Drawer · PL-01',
+              theme: 'Light',
+              density: 'Executive',
+              file: 'v10_04_portfolio_trading_drawer.png',
+              context: 'Embedded #clearing/plugin/portfolio · Trading Project Details Drawer open',
+              callouts: [
+                { n: 1, x: 92, y: 56, tags: ['PL-01', 'CP-01'], title: 'Per-Stream "Investigate" Deep Links', desc: 'Primary signal card and stream rows carry direct stream-scoped Investigate links into Project Quality Intelligence.' },
+                { n: 2, x: 80, y: 94, tags: ['PL-01', 'VC-UX-02'], title: 'Named Stream Link + → Arrow + Right-Pinned Esc', desc: '"Investigate FIX gateway conformance · UAT →" lands directly on the interrupted FIX stream (not default OMS); "Esc to close" aligns cleanly on the bottom baseline (0 orphan line).' },
+                { n: 3, x: 84, y: 31, tags: ['VC-08'], title: 'Calmer Drawer Surface & Hairline Rhythm', desc: 'Recommended Follow-Up card uses refined tonal stepping without heavy boxed divider noise.' },
+              ],
+              telemetry: [
+                { k: 'Drawer primary stream link', old: 'Generic Project Quality', val: 'Investigate FIX gateway… →' },
+                { k: 'Landing scope after click', old: 'Healthy OMS default', val: 'stream:fix-gateway-conformance-uat' },
+                { k: 'Footer Esc alignment', old: 'Orphan 4th line (0.5.0)', val: 'Baseline-aligned right (87px foot)' },
+                { k: 'zh-CN / zh-TW → arrow', old: 'N/A', val: '调查/調查 FIX… → (verified)' },
+              ],
+            },
+            {
+              key: 'viewsettings-light',
+              label: 'View Settings · Light',
+              theme: 'Light',
+              density: 'Compact',
+              file: 'v10_26_viewsettings_nick_light.png',
+              context: 'Embedded #nick_personal · Failures · View Settings popover open (Light)',
+              callouts: [
+                { n: 1, x: 85, y: 24, tags: ['PL-05', 'PL-10'], title: 'Honest Density Tier Descriptions', desc: 'Retires misleading V1.0 "30px / 38px" claims in favor of accurate Compact (single-line excerpt) vs Comfortable (expanded detail) cards.' },
+                { n: 2, x: 85, y: 39, tags: ['VC-04'], title: 'Unified Popover Elevation & Controls', desc: 'Popover shadow, 10px radius, and hairline dividers harmonize across Portfolio and Project workspaces.' },
+              ],
+              telemetry: [
+                { k: 'View Settings copy accuracy', old: 'Claimed 30px / 38px', val: 'Accurate single vs expanded' },
+                { k: 'Non-consuming dismissal', old: 'Preserved', val: 'Preserved' },
+                { k: 'WCAG AA contrast fails', old: '0', val: '0' },
+              ],
+            },
+            {
+              key: 'viewsettings-dark',
+              label: 'View Settings · Dark',
+              theme: 'Dark',
+              density: 'Compact',
+              file: 'v10_27_viewsettings_nick_dark.png',
+              context: 'Embedded #nick_personal · Failures · View Settings popover open (Dark)',
+              callouts: [
+                { n: 1, x: 85, y: 26, tags: ['VC-01', 'VC-04'], title: 'Elevated Obsidian Popover with Active Ring', desc: 'Selected Compact card is framed clearly on elevated #161f2c surface without harsh bright borders.' },
+              ],
+              telemetry: [
+                { k: 'Dark AA contrast fails', old: '0', val: '0' },
+                { k: 'Popover clipping', old: '0px', val: '0px' },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'g10-dark-contrast',
+          num: '10',
+          title: 'Dark Mode Contrast & Primary Actions',
+          navTags: ['VC-01', 'VC-08', 'PL-10'],
+          summary: 'Dedicated Dark Mode ergonomics audit across Portfolio, Failure Explorer, Compare, and Evidence Inspector: replaces blinding white primary buttons (15.7:1 halation) with slate-cobalt (#2e5684, 7.02:1), swaps wireframe #35465c boxes for obsidian-slate surface stepping + 7.5% translucent hairlines, and verifies 0 WCAG AA contrast failures across every Dark capture.',
+          variants: [
+            {
+              key: 'dark-portfolio',
+              label: 'Portfolio CTAs · Dark',
+              theme: 'Dark',
+              density: 'Executive',
+              file: 'v10_02_portfolio_dark_1440.png',
+              context: 'Dark Mode Focus · Portfolio Overview primary CTA & card elevation',
+              callouts: [
+                { n: 1, x: 13, y: 71, tags: ['VC-01'], title: 'Primary Button Glare Eliminated', desc: '15.7:1 white rectangle replaced by calm slate-cobalt rgb(46,86,132) with crisp #f3f7fc label (7.02:1 AAA/AA).' },
+                { n: 2, x: 35, y: 27, tags: ['VC-01'], title: 'Multi-Hour Eye Comfort Stepping', desc: 'Canvas #0b1017 → Card #111822 → Inset #161f2c separates sections cleanly via tone rather than loud borders.' },
+              ],
+              telemetry: [
+                { k: 'Primary CTA contrast', old: '15.7:1 white glare', val: '7.02:1 slate-cobalt' },
+                { k: 'Dark border opacity', old: 'Opaque #35465c', val: '7.5% translucent hairline' },
+                { k: 'WCAG AA contrast fails', old: '0', val: '0' },
+              ],
+            },
+            {
+              key: 'dark-failures',
+              label: 'Failures Table · Dark',
+              theme: 'Dark',
+              density: 'Compact',
+              file: 'v10_11_failures_nick_compact_dark.png',
+              context: 'Dark Mode Focus · Failure Explorer nested surface reduction & badge craft',
+              callouts: [
+                { n: 1, x: 53, y: 54, tags: ['VC-01', 'VC-03'], title: 'Zero Wireframe Clutter on Dense Tables', desc: 'Soft hairlines and translucent dot-led lifecycle washes eliminate dark-mode border noise across 28 rows.' },
+                { n: 2, x: 78, y: 26, tags: ['VC-06'], title: 'Balanced Dark Defect Triage Cards', desc: '2-column triage legend holds crisp contrast for TI, PB, DF, EI, SI, ND, AB chips.' },
+              ],
+              telemetry: [
+                { k: 'Dark AA contrast fails', old: '0', val: '0' },
+                { k: 'Compact row height', old: '62.1px', val: '42.5px' },
+                { k: 'Duplicate titles', old: '27', val: '0' },
+              ],
+            },
+            {
+              key: 'dark-compare',
+              label: 'Compare Matrix · Dark',
+              theme: 'Dark',
+              density: 'Compact',
+              file: 'v10_15_compare_nick_dark.png',
+              context: 'Dark Mode Focus · 3×3 Transition Matrix luminance & ghost zeros',
+              callouts: [
+                { n: 1, x: 34, y: 49, tags: ['VC-06', 'VC-01'], title: 'Muted Ghost Zeros vs Active Transitions', desc: 'Zero cells recede quietly into dashed outlines while active regressions and recoveries remain unmistakably clear.' },
+              ],
+              telemetry: [
+                { k: 'Dark AA contrast fails', old: '0', val: '0' },
+                { k: 'Matrix cell labels', old: 'None', val: 'Semantic + full a11y' },
+              ],
+            },
+            {
+              key: 'dark-inspector',
+              label: 'Inspector CTA & Logs · Dark',
+              theme: 'Dark',
+              density: 'Compact',
+              file: 'v10_25_inspector_risk_dark.png',
+              context: 'Dark Mode Focus · Evidence Inspector dark CTA, Cohort tiles, and [ERROR] logs',
+              callouts: [
+                { n: 1, x: 72, y: 91, tags: ['VC-08', 'VC-01'], title: 'Consistent Slate-Cobalt Drawer Primary CTA', desc: 'Matches Portfolio Dark primary CTA token identically across the entire suite.' },
+                { n: 2, x: 78, y: 82, tags: ['VC-08'], title: 'Restful Syntax-Tinted Dark Log Box', desc: '[ERROR] marker and timestamp accent improve fast root-cause scanning without harsh saturation.' },
+              ],
+              telemetry: [
+                { k: 'Dark AA contrast fails', old: '0', val: '0' },
+                { k: 'Suite CTA parity', old: 'Glaring white', val: 'Unified slate-cobalt' },
+              ],
+            },
+          ],
+        },
+      ];
+
+      // Application State
+      const state = {
+        groupIdx: 0,
+        variantIdx: 0,
+        viewMode: 'side', // 'side' | 'toggle'
+        toggleVer: 'v11', // 'v10' | 'v11'
+        showAnnotations: true,
+        highlightPin: null,
+        lightboxOpen: false,
+        lightboxVer: 'v11',
+        lightboxActual: false,
+        lastFocusBeforeLb: null,
+      };
+
+      // DOM Refs
+      const els = {
+        navList: document.getElementById('group-nav-list'),
+        plGrid: document.getElementById('pl-matrix-grid'),
+        scorecardPanel: document.getElementById('scorecard-panel'),
+        btnToggleScorecard: document.getElementById('btn-toggle-scorecard'),
+        btnCloseScorecard: document.getElementById('btn-close-scorecard'),
+        stageEyebrow: document.getElementById('stage-eyebrow'),
+        stageTitle: document.getElementById('stage-title'),
+        stageSummary: document.getElementById('stage-summary'),
+        modeSide: document.getElementById('mode-side'),
+        modeToggle: document.getElementById('mode-toggle'),
+        btnAnnotations: document.getElementById('btn-annotations'),
+        variantControls: document.getElementById('variant-controls'),
+        btnPrevGroup: document.getElementById('btn-prev-group'),
+        btnNextGroup: document.getElementById('btn-next-group'),
+        sceneCtxStrip: document.getElementById('scene-context-strip'),
+        compareStage: document.getElementById('compare-stage'),
+        calloutTagsSummary: document.getElementById('callout-tags-summary'),
+        calloutList: document.getElementById('callout-list'),
+        telemetryBox: document.getElementById('telemetry-box'),
+        lightbox: document.getElementById('lightbox'),
+        lbTitle: document.getElementById('lb-title'),
+        lbSub: document.getElementById('lb-sub'),
+        lbV10: document.getElementById('lb-v10'),
+        lbV11: document.getElementById('lb-v11'),
+        lbZoomToggle: document.getElementById('lb-zoom-toggle'),
+        lbClose: document.getElementById('lb-close'),
+        lbBody: document.getElementById('lb-body'),
+        lbImg: document.getElementById('lb-img'),
+      };
+
+      function imgSrc(ver, file) {
+        return ver === 'v10' ? `./evidence/v1_0/${file}` : `./evidence/v1_1/${file}`;
+      }
+
+      function currentGroup() {
+        return GROUPS[state.groupIdx];
+      }
+
+      function currentVariant() {
+        const g = currentGroup();
+        return g.variants[state.variantIdx] || g.variants[0];
+      }
+
+      function renderPlMatrix() {
+        els.plGrid.innerHTML = PL_ITEMS.map((p) => `
+          <div class="pl-chip">
+            <div class="pl-chip-top">
+              <span class="pl-chip-id">${p.id}</span>
+              <span class="pl-chip-status">✓ ${p.status}</span>
+            </div>
+            <span class="pl-chip-name">${p.name}</span>
+          </div>
+        `).join('');
+      }
+
+      function renderSidebar() {
+        els.navList.innerHTML = GROUPS.map((g, idx) => `
+          <button type="button" class="group-nav-btn ${idx === state.groupIdx ? 'active' : ''}" data-group-idx="${idx}" aria-current="${idx === state.groupIdx ? 'page' : 'false'}">
+            <div class="group-nav-top">
+              <span class="group-nav-num">GROUP ${g.num}</span>
+              <span class="group-nav-count">${g.variants.length} ${g.variants.length === 1 ? 'view' : 'views'}</span>
+            </div>
+            <div class="group-nav-title">${g.title}</div>
+            <div class="group-nav-tags">${g.navTags.map((t) => `<span class="mini-tag">${t}</span>`).join('')}</div>
+          </button>
+        `).join('');
+
+        els.navList.querySelectorAll('.group-nav-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.groupIdx = Number(btn.dataset.groupIdx);
+            state.variantIdx = 0;
+            state.highlightPin = null;
+            renderAll();
+          });
+        });
+      }
+
+      function renderVariantControls() {
+        const g = currentGroup();
+        const v = currentVariant();
+        els.variantControls.innerHTML = `
+          <span class="ctrl-label">Variant / Theme / Density:</span>
+          <div class="seg-group" role="group" aria-label="Scene variant selector">
+            ${g.variants.map((item, idx) => `
+              <button type="button" class="seg-btn ${idx === state.variantIdx ? 'active' : ''}" data-var-idx="${idx}">
+                ${item.label}
+              </button>
+            `).join('')}
+          </div>
+        `;
+        els.variantControls.querySelectorAll('[data-var-idx]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.variantIdx = Number(btn.dataset.varIdx);
+            state.highlightPin = null;
+            renderStage();
+          });
+        });
+
+        els.sceneCtxStrip.innerHTML = `
+          <div class="scene-kv">
+            <span><strong>Context:</strong> ${v.context}</span>
+            <span><strong>Theme:</strong> ${v.theme}</span>
+            <span><strong>Cadence:</strong> ${v.density}</span>
+          </div>
+          <div class="mono" style="color:var(--ink-3)">File: ${v.file}</div>
+        `;
+      }
+
+      function buildPinOverlayHtml(callouts) {
+        return `
+          <div class="callout-layer ${state.showAnnotations ? 'visible' : ''}" aria-hidden="${!state.showAnnotations}">
+            ${callouts.map((c) => `
+              <button type="button"
+                class="callout-pin ${state.highlightPin === c.n ? 'highlight' : ''}"
+                style="left:${c.x}%;top:${c.y}%"
+                data-pin="${c.n}"
+                title="#${c.n} ${c.title}">
+                ${c.n}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function buildShotFrameHtml(ver, v, showPins) {
+        const isV11 = ver === 'v11';
+        const pillClass = isV11 ? 'ver-pill--v11' : 'ver-pill--v10';
+        const pillText = isV11 ? 'V1.1 FINAL · 0.5.1 (Rev 11)' : 'V1.0 BASELINE · 0.4.3 (Rev 9)';
+        const capTime = isV11 ? '2026-11-28T16:31Z' : '2026-11-28T14:57Z';
+        return `
+          <article class="shot-frame ${isV11 ? 'shot-frame--v11' : ''}">
+            <div class="shot-head">
+              <div class="shot-head-left">
+                <span class="ver-pill ${pillClass}">${pillText}</span>
+                <span class="shot-sub">${capTime}</span>
+              </div>
+              <button type="button" class="zoom-btn" data-zoom-ver="${ver}">Zoom Full-Res</button>
+            </div>
+            <div class="shot-img-wrap" data-zoom-ver="${ver}">
+              <img src="${imgSrc(ver, v.file)}" alt="${currentGroup().title} — ${v.label} (${isV11 ? 'V1.1 0.5.1' : 'V1.0 0.4.3'})" />
+              ${showPins ? buildPinOverlayHtml(v.callouts) : ''}
+            </div>
+          </article>
+        `;
+      }
+
+      function renderCompareStage() {
+        const v = currentVariant();
+        if (state.viewMode === 'side') {
+          els.compareStage.innerHTML = `
+            <div class="side-by-side-grid">
+              ${buildShotFrameHtml('v10', v, false)}
+              ${buildShotFrameHtml('v11', v, true)}
+            </div>
+          `;
+        } else {
+          const showingV11 = state.toggleVer === 'v11';
+          els.compareStage.innerHTML = `
+            <div class="single-toggle-wrap">
+              <div class="toggle-bar">
+                <div class="control-cluster">
+                  <span class="ctrl-label">Showing Frame:</span>
+                  <div class="seg-group" role="group" aria-label="Before or After frame selector">
+                    <button type="button" class="seg-btn ${!showingV11 ? 'active' : ''}" data-flip-ver="v10">Before — V1.0 (0.4.3 · Rev 9)</button>
+                    <button type="button" class="seg-btn ${showingV11 ? 'active' : ''}" data-flip-ver="v11">After — V1.1 (0.5.1 · Rev 11)</button>
+                  </div>
+                </div>
+                <span style="font-size:11.5px;color:var(--ink-2)">Tip: press <span class="kbd">←</span> / <span class="kbd">→</span> to flip pixel-aligned frames instantly</span>
+              </div>
+              ${buildShotFrameHtml(state.toggleVer, v, showingV11)}
+            </div>
+          `;
+          els.compareStage.querySelectorAll('[data-flip-ver]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.toggleVer = btn.dataset.flipVer;
+              renderCompareStage();
+            });
+          });
+        }
+
+        // Bind zoom triggers
+        els.compareStage.querySelectorAll('[data-zoom-ver]').forEach((el) => {
+          el.addEventListener('click', (ev) => {
+            if (ev.target.closest('.callout-pin')) return;
+            openLightbox(el.dataset.zoomVer);
+          });
+        });
+
+        // Bind pin hover/click
+        els.compareStage.querySelectorAll('.callout-pin').forEach((pin) => {
+          const n = Number(pin.dataset.pin);
+          pin.addEventListener('mouseenter', () => setHighlightPin(n));
+          pin.addEventListener('mouseleave', () => setHighlightPin(null));
+          pin.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            setHighlightPin(state.highlightPin === n ? null : n);
+          });
+        });
+      }
+
+      function renderAnalysis() {
+        const g = currentGroup();
+        const v = currentVariant();
+        els.calloutTagsSummary.textContent = g.navTags.join(' · ');
+
+        els.calloutList.innerHTML = v.callouts.map((c) => `
+          <li class="callout-item ${state.highlightPin === c.n ? 'highlight' : ''}" data-callout-n="${c.n}">
+            <div class="callout-num">${c.n}</div>
+            <div>
+              <div class="callout-title">
+                <span>${c.title}</span>
+                ${c.tags.map((t) => `<span class="code-tag">${t}</span>`).join('')}
+              </div>
+              <div class="callout-desc">${c.desc}</div>
+            </div>
+          </li>
+        `).join('');
+
+        els.calloutList.querySelectorAll('.callout-item').forEach((item) => {
+          const n = Number(item.dataset.calloutN);
+          item.addEventListener('mouseenter', () => setHighlightPin(n));
+          item.addEventListener('mouseleave', () => setHighlightPin(null));
+        });
+
+        els.telemetryBox.innerHTML = v.telemetry.map((m) => `
+          <div class="metric-row">
+            <span class="metric-k">${m.k}</span>
+            <span class="metric-v">
+              ${m.old ? `<span class="old">${m.old}</span>` : ''}
+              <span class="new">${m.val}</span>
+            </span>
+          </div>
+        `).join('');
+      }
+
+      function setHighlightPin(n) {
+        state.highlightPin = n;
+        els.compareStage.querySelectorAll('.callout-pin').forEach((p) => {
+          p.classList.toggle('highlight', Number(p.dataset.pin) === n);
+        });
+        els.calloutList.querySelectorAll('.callout-item').forEach((li) => {
+          li.classList.toggle('highlight', Number(li.dataset.calloutN) === n);
+        });
+      }
+
+      function renderStage() {
+        const g = currentGroup();
+        els.stageEyebrow.textContent = `GROUP ${g.num} / 10`;
+        els.stageTitle.textContent = g.title;
+        els.stageSummary.textContent = g.summary;
+
+        els.modeSide.classList.toggle('active', state.viewMode === 'side');
+        els.modeToggle.classList.toggle('active', state.viewMode === 'toggle');
+        els.btnAnnotations.classList.toggle('active', state.showAnnotations);
+        els.btnAnnotations.setAttribute('aria-pressed', String(state.showAnnotations));
+
+        els.btnPrevGroup.disabled = state.groupIdx === 0;
+        els.btnNextGroup.disabled = state.groupIdx === GROUPS.length - 1;
+
+        renderVariantControls();
+        renderCompareStage();
+        renderAnalysis();
+      }
+
+      function renderAll() {
+        renderSidebar();
+        renderStage();
+      }
+
+      // Lightbox controls
+      function openLightbox(ver) {
+        state.lastFocusBeforeLb = document.activeElement;
+        state.lightboxOpen = true;
+        state.lightboxVer = ver || 'v11';
+        state.lightboxActual = false;
+        renderLightbox();
+        els.lightbox.classList.add('open');
+        els.lbClose.focus();
+      }
+
+      function closeLightbox() {
+        state.lightboxOpen = false;
+        els.lightbox.classList.remove('open');
+        if (state.lastFocusBeforeLb && typeof state.lastFocusBeforeLb.focus === 'function') {
+          state.lastFocusBeforeLb.focus();
+        }
+      }
+
+      function renderLightbox() {
+        const g = currentGroup();
+        const v = currentVariant();
+        const isV11 = state.lightboxVer === 'v11';
+        els.lbTitle.textContent = `Group ${g.num}: ${g.title} — ${v.label}`;
+        els.lbSub.textContent = `${isV11 ? 'V1.1 Final (0.5.1 · Rev 11)' : 'V1.0 Baseline (0.4.3 · Rev 9)'} · ${v.file}`;
+        els.lbV10.classList.toggle('active', !isV11);
+        els.lbV11.classList.toggle('active', isV11);
+        els.lbZoomToggle.classList.toggle('active', state.lightboxActual);
+        els.lbZoomToggle.textContent = state.lightboxActual ? 'Fit to Screen' : '1:1 Actual Pixels';
+        els.lbBody.classList.toggle('actual-size', state.lightboxActual);
+        els.lbImg.src = imgSrc(state.lightboxVer, v.file);
+        els.lbImg.alt = `${g.title} ${v.label} ${isV11 ? 'V1.1 0.5.1' : 'V1.0 0.4.3'}`;
+      }
+
+      // Event Wiring
+      els.modeSide.addEventListener('click', () => { state.viewMode = 'side'; renderStage(); });
+      els.modeToggle.addEventListener('click', () => { state.viewMode = 'toggle'; renderStage(); });
+      els.btnAnnotations.addEventListener('click', () => {
+        state.showAnnotations = !state.showAnnotations;
+        renderStage();
+      });
+
+      els.btnPrevGroup.addEventListener('click', () => {
+        if (state.groupIdx > 0) { state.groupIdx--; state.variantIdx = 0; state.highlightPin = null; renderAll(); }
+      });
+      els.btnNextGroup.addEventListener('click', () => {
+        if (state.groupIdx < GROUPS.length - 1) { state.groupIdx++; state.variantIdx = 0; state.highlightPin = null; renderAll(); }
+      });
+
+      function setScorecardOpen(open) {
+        els.scorecardPanel.classList.toggle('open', open);
+        els.btnToggleScorecard.classList.toggle('active', open);
+        els.btnToggleScorecard.setAttribute('aria-expanded', String(open));
+      }
+      els.btnToggleScorecard.addEventListener('click', () => {
+        setScorecardOpen(!els.scorecardPanel.classList.contains('open'));
+      });
+      els.btnCloseScorecard.addEventListener('click', () => setScorecardOpen(false));
+
+      els.lbV10.addEventListener('click', () => { state.lightboxVer = 'v10'; renderLightbox(); });
+      els.lbV11.addEventListener('click', () => { state.lightboxVer = 'v11'; renderLightbox(); });
+      els.lbZoomToggle.addEventListener('click', () => { state.lightboxActual = !state.lightboxActual; renderLightbox(); });
+      els.lbClose.addEventListener('click', closeLightbox);
+      els.lightbox.addEventListener('click', (ev) => {
+        if (ev.target === els.lightbox || ev.target === els.lbBody) closeLightbox();
+      });
+
+      document.addEventListener('keydown', (ev) => {
+        if (ev.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(ev.target.tagName)) return;
+        if (state.lightboxOpen) {
+          if (ev.key === 'Escape') { ev.preventDefault(); closeLightbox(); }
+          else if (ev.key === 'ArrowLeft') { ev.preventDefault(); state.lightboxVer = 'v10'; renderLightbox(); }
+          else if (ev.key === 'ArrowRight') { ev.preventDefault(); state.lightboxVer = 'v11'; renderLightbox(); }
+          return;
+        }
+        if (ev.key === 's' || ev.key === 'S') { state.viewMode = 'side'; renderStage(); }
+        else if (ev.key === 'b' || ev.key === 'B') { state.viewMode = 'toggle'; renderStage(); }
+        else if (ev.key === 'a' || ev.key === 'A') { state.showAnnotations = !state.showAnnotations; renderStage(); }
+        else if (ev.key === 'z' || ev.key === 'Z') { openLightbox('v11'); }
+        else if (ev.key === 'ArrowLeft' && state.viewMode === 'toggle') { ev.preventDefault(); state.toggleVer = 'v10'; renderCompareStage(); }
+        else if (ev.key === 'ArrowRight' && state.viewMode === 'toggle') { ev.preventDefault(); state.toggleVer = 'v11'; renderCompareStage(); }
+      });
+
+      // Initial Render
+      renderPlMatrix();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

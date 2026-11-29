@@ -10,7 +10,7 @@
  * - Diagnostic launch & missed governed window inspection
  * - Accessible modal <dialog> with Escape close & focus restoration to trigger
  */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type {
   ItemEvidenceDto,
   ProjectLaunchSummary,
@@ -22,7 +22,7 @@ import { localeInfo } from '../../i18n/intl';
 import { useI18n } from '../../i18n/provider';
 import { t } from '../../i18n/t';
 import { ExternalLink, Icon } from '../../components/primitives';
-import { fmtCount, fmtDurationMs, fmtShortDate, fmtShortDateTime } from '../state';
+import { fmtCount, fmtDurationMs, fmtShortDate, fmtShortDateTime, hasDistinctRawName } from '../state';
 
 export type InspectorTarget =
   | { kind: 'case'; launchId: number; itemId: number; baselineId?: number | null }
@@ -59,6 +59,36 @@ export function EvidenceInspector(props: EvidenceInspectorProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const prevFocusRef = useRef<HTMLElement | null>(null);
+  const [logsCopied, setLogsCopied] = useState(false);
+
+  useEffect(() => {
+    setLogsCopied(false);
+  }, [target, evidence?.item.itemId]);
+
+  const handleCopyLogs = async () => {
+    if (!evidence || evidence.logs.length === 0) return;
+    const text = evidence.logs
+      .map((l) => `[${l.level}] ${l.time ? `${l.time.slice(11, 19)} ` : ''}${l.message}`)
+      .join('\n');
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      setLogsCopied(true);
+      window.setTimeout(() => setLogsCopied(false), 1800);
+    } catch {
+      // Clipboard blocked in sandboxed iframe: degrade silently without throwing.
+    }
+  };
 
   useEffect(() => {
     const dlg = dialogRef.current;
@@ -259,18 +289,31 @@ export function EvidenceInspector(props: EvidenceInspectorProps) {
               </h2>
               {evidence && (
                 <>
-                  <p className="pj-case-title">{evidence.item.name}</p>
-                  <p className="pj-case-title">
-                    {evidence.item.testCaseId ? (
-                      <>
-                        testCaseId: <span className="mono">{evidence.item.testCaseId}</span>
-                      </>
-                    ) : (
-                      <span className="pj-warn">{t('pj.id.missingFull')}</span>
+                  {hasDistinctRawName(evidence.item.displayName, evidence.item.name) && (
+                    <p className="pj-case-title">{evidence.item.name}</p>
+                  )}
+                  <div className="pj-insp-meta-row" data-testid="inspector-meta-row">
+                    <span className="pj-insp-meta-item">
+                      <em>testCaseId</em>
+                      {evidence.item.testCaseId ? (
+                        <span className="mono">{evidence.item.testCaseId}</span>
+                      ) : (
+                        <span className="pj-warn">{t('pj.id.missingFull')}</span>
+                      )}
+                    </span>
+                    {evidence.item.codeRef && (
+                      <span className="pj-insp-meta-item">
+                        <em>codeRef</em>
+                        <span className="mono">{evidence.item.codeRef}</span>
+                      </span>
                     )}
-                    {evidence.item.codeRef ? ` · codeRef: ${evidence.item.codeRef}` : ''}
-                    {evidence.item.testCaseHash !== null ? ` · hash: ${evidence.item.testCaseHash}` : ''}
-                  </p>
+                    {evidence.item.testCaseHash !== null && (
+                      <span className="pj-insp-meta-item">
+                        <em>hash</em>
+                        <span className="mono">{evidence.item.testCaseHash}</span>
+                      </span>
+                    )}
+                  </div>
                 </>
               )}
             </div>
@@ -503,10 +546,10 @@ export function EvidenceInspector(props: EvidenceInspectorProps) {
                   </div>
                 )}
 
-                {/* Post-filtered Cohort History Grid (FR-03: Ambiguous runs labeled explicitly) */}
+                {/* Post-filtered Cohort History Grid (FR-03 + PL-08 / CP-04 explicit compare affordance) */}
                 {evidence.history.length > 0 && (
-                  <div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 6 }}>
+                  <div data-testid="inspector-cohort-history">
+                    <div className="pj-insp-section-head">
                       <span className="pj-eyebrow muted">{t('pj.insp.historyTitle')}</span>
                       <span className="pj-grp-meta">
                         {t('pj.insp.historyChecked', { n: evidence.historyMeta.cohortRunsChecked })}
@@ -514,6 +557,9 @@ export function EvidenceInspector(props: EvidenceInspectorProps) {
                           ` · ${t('pj.insp.hashCollFiltered', { n: evidence.historyMeta.hashCollisionFilteredCount })}`}
                       </span>
                     </div>
+                    <p className="pj-insp-cue" data-testid="inspector-cohort-cue">
+                      {t('pj.insp.cohortCompareCue', { id: evidence.launchId })}
+                    </p>
                     <div className="pj-drawer-hist-grid">
                       {evidence.history.map((h) => {
                         const cls =
@@ -529,18 +575,27 @@ export function EvidenceInspector(props: EvidenceInspectorProps) {
                                     : 'P'
                                   : '';
                         const isCur = h.launchId === evidence.launchId;
+                        const tileAria = isCur
+                          ? t('pj.insp.currentTileAria', { runId: h.launchId, status: h.status })
+                          : t('pj.insp.compareTileAria', {
+                              runId: h.launchId,
+                              status: h.status,
+                              curId: evidence.launchId,
+                            });
+                        const tileTitle = h.ambiguousInRun
+                          ? `#${h.launchId}: ${t('pj.fl.ambigCellTip', { count: h.records.length })}${!isCur ? ` — ${tileAria}` : ''}`
+                          : `#${h.launchId} (${fmtShortDate(h.date, dateFmt)}): ${h.status}${!isCur ? ` — ${tileAria}` : ''}`;
                         return (
                           <button
                             key={h.launchId}
                             type="button"
-                            className={`pj-dh-cell ${cls}${isCur ? ' cur' : ''}`}
-                            title={
-                              h.ambiguousInRun
-                                ? `#${h.launchId}: ${t('pj.fl.ambigCellTip', { count: h.records.length })}`
-                                : `#${h.launchId} (${fmtShortDate(h.date, dateFmt)}): ${h.status}`
-                            }
+                            className={`pj-dh-cell ${cls}${isCur ? ' cur' : ' interactive'}`}
+                            disabled={isCur}
+                            aria-current={isCur ? 'true' : undefined}
+                            aria-label={tileAria}
+                            title={tileTitle}
                             onClick={() => {
-                              if (h.launchId !== evidence.launchId) {
+                              if (!isCur) {
                                 onClose();
                                 onComparePair(
                                   Math.min(h.launchId, evidence.launchId),
@@ -570,18 +625,45 @@ export function EvidenceInspector(props: EvidenceInspectorProps) {
                   </div>
                 )}
 
-                {/* On-Demand Execution Log Excerpt */}
+                {/* On-Demand Execution Log Excerpt (PL-09: stacked header + Copy snippet + syntax tinting) */}
                 <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 5 }}>
-                    <span className="pj-eyebrow muted">{t('pj.insp.logTitle')}</span>
-                    <span className="pj-grp-meta">{t('pj.insp.logRpNote')}</span>
+                  <div className="pj-insp-log-head">
+                    <div className="pj-insp-section-head">
+                      <span className="pj-eyebrow muted">{t('pj.insp.logTitle')}</span>
+                      {evidence.logs.length > 0 && (
+                        <button
+                          type="button"
+                          className="btn btn--sm pj-copy-btn"
+                          data-testid="inspector-copy-logs"
+                          onClick={handleCopyLogs}
+                        >
+                          {logsCopied ? t('pj.insp.copied') : t('pj.insp.copySnippet')}
+                        </button>
+                      )}
+                    </div>
+                    <p className="pj-grp-meta">{t('pj.insp.logRpNote')}</p>
                   </div>
-                  <div className="pj-log-box">
-                    {evidence.logs.length > 0
-                      ? evidence.logs
-                          .map((l) => `[${l.level}] ${l.time ? `${l.time.slice(11, 19)} ` : ''}${l.message}`)
-                          .join('\n')
-                      : t('pj.insp.noLogs')}
+                  <div className="pj-log-box" data-testid="inspector-log-box">
+                    {evidence.logs.length > 0 ? (
+                      evidence.logs.map((l, idx) => {
+                        const lvl = (l.level || 'INFO').toUpperCase();
+                        const lvlCls =
+                          lvl === 'ERROR' || lvl === 'FATAL'
+                            ? 'err'
+                            : lvl === 'WARN' || lvl === 'WARNING'
+                              ? 'warn'
+                              : 'info';
+                        return (
+                          <div key={idx} className="pj-log-line">
+                            <span className={`pj-log-lvl ${lvlCls}`}>[{lvl}]</span>
+                            {l.time && <span className="pj-log-ts"> {l.time.slice(11, 19)}</span>}
+                            <span className="pj-log-msg"> {l.message}</span>
+                          </div>
+                        );
+                      })
+                    ) : (
+                      t('pj.insp.noLogs')
+                    )}
                   </div>
                 </div>
 

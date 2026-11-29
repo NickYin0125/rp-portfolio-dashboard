@@ -1,0 +1,3212 @@
+{
+  "schemaVersion": "1.0",
+  "capturedAt": "2026-11-28T14:57:12.408Z",
+  "release": "v1.0-0.4.3",
+  "gitCommit": "542298a",
+  "imageTag": "rp-portfolio:0.4.3",
+  "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+  "helmRevision": 9,
+  "rpVersion": "5.15.6",
+  "pluginVersion": "0.4.0",
+  "assets": {
+    "js": "index-C-Giz3I7.js",
+    "css": "index-DSSguAX2.css"
+  },
+  "browserVersion": "Chrome/158.0.8127.89",
+  "totalCaptures": 27,
+  "consoleErrorCount": 0,
+  "pageErrorCount": 0,
+  "entries": [
+    {
+      "id": "v10_01",
+      "group": "1-portfolio-executive",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#clearing/plugin/portfolio",
+      "project": "portfolio-all",
+      "scopeId": "portfolio:all",
+      "stream": "All authorized projects (3 projects · 10 streams)",
+      "launchIds": [],
+      "comparePair": null,
+      "window": null,
+      "filters": [],
+      "groupBy": null,
+      "theme": "light",
+      "density": null,
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:23.649Z",
+      "interactionState": "Embedded Portfolio overview default state (Light, 1440x900)",
+      "file": "v10_01_portfolio_light_1440.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "light",
+        "locale": "en",
+        "density": null,
+        "docOverflowX": 0,
+        "tableScrolls": [],
+        "visibleTableRows": 0,
+        "rowHeights": [],
+        "duplicateTitleRows": 0,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".btn--primary",
+            "text": "Project details",
+            "ratio": 15.32,
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(23,38,56)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp"
+      }
+    },
+    {
+      "id": "v10_02",
+      "group": "1-portfolio-executive",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#clearing/plugin/portfolio",
+      "project": "portfolio-all",
+      "scopeId": "portfolio:all",
+      "stream": "All authorized projects (3 projects · 10 streams)",
+      "launchIds": [],
+      "comparePair": null,
+      "window": null,
+      "filters": [],
+      "groupBy": null,
+      "theme": "dark",
+      "density": null,
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:24.391Z",
+      "interactionState": "Embedded Portfolio overview Dark mode (1440x900; high-glare white CTA baseline)",
+      "file": "v10_02_portfolio_dark_1440.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "dark",
+        "locale": "en",
+        "density": null,
+        "docOverflowX": 0,
+        "tableScrolls": [],
+        "visibleTableRows": 0,
+        "rowHeights": [],
+        "duplicateTitleRows": 0,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".btn--primary",
+            "text": "Project details",
+            "ratio": 15.7,
+            "fg": "rgb(15, 21, 29)",
+            "bg": "rgb(232,238,245)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp"
+      }
+    },
+    {
+      "id": "v10_03",
+      "group": "1-portfolio-executive",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#clearing/plugin/portfolio",
+      "project": "portfolio-all",
+      "scopeId": "portfolio:all",
+      "stream": "All authorized projects (3 projects · 10 streams)",
+      "launchIds": [],
+      "comparePair": null,
+      "window": null,
+      "filters": [],
+      "groupBy": null,
+      "theme": "light",
+      "density": null,
+      "locale": "en",
+      "viewport": {
+        "width": 1024,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 968,
+        "height": 900,
+        "innerWidth": 968,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:25.491Z",
+      "interactionState": "Embedded Portfolio overview narrow viewport (Light, 1024x900 / ~968px iframe)",
+      "file": "v10_03_portfolio_narrow_1024.png",
+      "metrics": {
+        "innerWidth": 968,
+        "innerHeight": 900,
+        "theme": "light",
+        "locale": "en",
+        "density": null,
+        "docOverflowX": 0,
+        "tableScrolls": [],
+        "visibleTableRows": 0,
+        "rowHeights": [],
+        "duplicateTitleRows": 0,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".btn--primary",
+            "text": "Project details",
+            "ratio": 15.32,
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(23,38,56)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp"
+      }
+    },
+    {
+      "id": "v10_04",
+      "group": "1-portfolio-executive",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#clearing/plugin/portfolio",
+      "project": "trading",
+      "scopeId": "stream:fix-gateway-conformance-uat",
+      "stream": "FIX gateway conformance · UAT (Trading drawer)",
+      "launchIds": [],
+      "comparePair": null,
+      "window": null,
+      "filters": [],
+      "groupBy": null,
+      "theme": "light",
+      "density": null,
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:26.693Z",
+      "interactionState": "Portfolio Trading Project Details drawer open showing FIX follow-up & generic Project Quality Intelligence link (PL-01/CP-01 baseline)",
+      "file": "v10_04_portfolio_trading_drawer.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "light",
+        "locale": "en",
+        "density": null,
+        "docOverflowX": 0,
+        "tableScrolls": [],
+        "visibleTableRows": 0,
+        "rowHeights": [],
+        "duplicateTitleRows": 0,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".btn--primary",
+            "text": "Project details",
+            "ratio": 15.32,
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(23,38,56)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp#/?panel=trading"
+      }
+    },
+    {
+      "id": "v10_05",
+      "group": "2-project-overview-freshness",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#risk/plugin/project-quality",
+      "project": "risk",
+      "scopeId": "stream:var-engine-regression-sit",
+      "stream": "VaR engine regression · SIT (13)",
+      "launchIds": [
+        "#4115",
+        "#4116",
+        "#4117",
+        "#4118",
+        "#4119",
+        "#4120",
+        "#4121",
+        "#4175",
+        "#4191",
+        "#4176",
+        "#4192",
+        "#4207",
+        "#4208",
+        "#4122",
+        "#420884",
+        "#42074"
+      ],
+      "comparePair": null,
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Component (100%)",
+      "theme": "light",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:29.089Z",
+      "interactionState": "Embedded Risk VaR engine Overview Light (1440x900; What Changed defaults to empty Passed -> Failed (0), PL-11/CP-08 baseline)",
+      "file": "v10_05_overview_risk_var_light.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "light",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 780,
+            "scrollW": 780,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 4,
+        "rowHeights": [
+          45.6,
+          45.6,
+          45.6,
+          45.1
+        ],
+        "duplicateTitleRows": 0,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Overview",
+            "ratio": 14.79,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(251,251,249)"
+          },
+          {
+            "sel": ".pj-eyebrow",
+            "text": "Governed Reporting Coverage",
+            "ratio": 8.67,
+            "fg": "rgb(48, 77, 112)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-sig-lead strong",
+            "text": "84.0%",
+            "ratio": 15.32,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-def-tag",
+            "text": "1 PB",
+            "ratio": 5.9,
+            "fg": "rgb(148, 63, 57)",
+            "bg": "rgb(247,234,231)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/risk/overview?scope=stream%3Avar-engine-regression-sit&group=component"
+      }
+    },
+    {
+      "id": "v10_06",
+      "group": "2-project-overview-freshness",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#risk/plugin/project-quality",
+      "project": "risk",
+      "scopeId": "stream:var-engine-regression-sit",
+      "stream": "VaR engine regression · SIT (13)",
+      "launchIds": [
+        "#4115",
+        "#4116",
+        "#4117",
+        "#4118",
+        "#4119",
+        "#4120",
+        "#4121",
+        "#4175",
+        "#4191",
+        "#4176",
+        "#4192",
+        "#4207",
+        "#4208",
+        "#4122",
+        "#420884",
+        "#42074"
+      ],
+      "comparePair": null,
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Component (100%)",
+      "theme": "dark",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:29.819Z",
+      "interactionState": "Embedded Risk VaR engine Overview Dark (1440x900)",
+      "file": "v10_06_overview_risk_var_dark.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "dark",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 780,
+            "scrollW": 780,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 4,
+        "rowHeights": [
+          45.6,
+          45.6,
+          45.6,
+          45.1
+        ],
+        "duplicateTitleRows": 0,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Overview",
+            "ratio": 14.83,
+            "fg": "rgb(232, 238, 245)",
+            "bg": "rgb(19,27,38)"
+          },
+          {
+            "sel": ".pj-eyebrow",
+            "text": "Governed Reporting Coverage",
+            "ratio": 7.84,
+            "fg": "rgb(140, 182, 227)",
+            "bg": "rgb(22,31,43)"
+          },
+          {
+            "sel": ".pj-sig-lead strong",
+            "text": "84.0%",
+            "ratio": 14.21,
+            "fg": "rgb(232, 238, 245)",
+            "bg": "rgb(22,31,43)"
+          },
+          {
+            "sel": ".pj-def-tag",
+            "text": "1 PB",
+            "ratio": 6.11,
+            "fg": "rgb(246, 149, 141)",
+            "bg": "rgb(53,45,54)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/risk/overview?scope=stream%3Avar-engine-regression-sit&group=component"
+      }
+    },
+    {
+      "id": "v10_07",
+      "group": "2-project-overview-freshness",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#risk/plugin/project-quality",
+      "project": "risk",
+      "scopeId": "stream:margin-calc-smoke-staging",
+      "stream": "Margin calc smoke · Staging (4)",
+      "launchIds": [
+        "#4129",
+        "#4130",
+        "#4131",
+        "#4132",
+        "#4132100",
+        "#41310"
+      ],
+      "comparePair": null,
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Suite Path (100%)",
+      "theme": "light",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:34.353Z",
+      "interactionState": "Embedded Risk Margin calc smoke Staging Overdue state (Current Qualified Quality + Overdue Last #4132 + C badge, PL-02/CP-02 baseline)",
+      "file": "v10_07_overview_risk_margin_overdue.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "light",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 780,
+            "scrollW": 780,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 1,
+        "rowHeights": [
+          79.2
+        ],
+        "duplicateTitleRows": 0,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Overview",
+            "ratio": 14.79,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(251,251,249)"
+          },
+          {
+            "sel": ".pj-eyebrow",
+            "text": "Governed Reporting Coverage",
+            "ratio": 8.67,
+            "fg": "rgb(48, 77, 112)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-sig-lead strong",
+            "text": "100.0%",
+            "ratio": 15.32,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(255,255,255)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/risk/overview?scope=stream%3Amargin-calc-smoke-staging&group=__SUITE__"
+      }
+    },
+    {
+      "id": "v10_08",
+      "group": "2-project-overview-freshness",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#clearing/plugin/project-quality",
+      "project": "clearing",
+      "scopeId": "stream:ncd-settlement-uat",
+      "stream": "NCD settlement · UAT (13)",
+      "launchIds": [
+        "#4108",
+        "#4109",
+        "#4110",
+        "#4111",
+        "#4112",
+        "#4113",
+        "#4114",
+        "#4171",
+        "#4187",
+        "#4172",
+        "#4188",
+        "#4203",
+        "#4204",
+        "#4204100",
+        "#42030"
+      ],
+      "comparePair": null,
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Suite Path (100%)",
+      "theme": "light",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:45.686Z",
+      "interactionState": "Embedded Clearing NCD settlement UAT metadata-poor Suite Path fallback baseline (Light, 1440x900)",
+      "file": "v10_08_overview_clearing_ncd_metapoor.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "light",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 780,
+            "scrollW": 780,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 1,
+        "rowHeights": [
+          62.2
+        ],
+        "duplicateTitleRows": 0,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Overview",
+            "ratio": 14.79,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(251,251,249)"
+          },
+          {
+            "sel": ".pj-eyebrow",
+            "text": "Governed Reporting Coverage",
+            "ratio": 8.67,
+            "fg": "rgb(48, 77, 112)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-sig-lead strong",
+            "text": "100.0%",
+            "ratio": 15.32,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(255,255,255)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/clearing/overview?scope=stream%3Ancd-settlement-uat&group=__SUITE__"
+      }
+    },
+    {
+      "id": "v10_09",
+      "group": "3-failure-explorer",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#nick_personal/plugin/project-quality",
+      "project": "nick_personal",
+      "scopeId": "obs:sit|regression|core-full",
+      "stream": "SIT · regression · core-full (8)",
+      "launchIds": [],
+      "comparePair": null,
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Component (94%)",
+      "theme": "light",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:52.524Z",
+      "interactionState": "Embedded nick_personal Failure Explorer Light Compact (1440x900; duplicate titles, 4 badges/row, History Strip cur gap, Defect Triage whitespace baseline)",
+      "file": "v10_09_failures_nick_compact_light.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "light",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 1116,
+            "scrollW": 1116,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 28,
+        "rowHeights": [
+          62.1,
+          62.1,
+          62.1,
+          62.1,
+          62.1,
+          62.1
+        ],
+        "duplicateTitleRows": 27,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Failures28",
+            "ratio": 14.79,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(251,251,249)"
+          },
+          {
+            "sel": ".pj-case-display",
+            "text": "New regression case 2",
+            "ratio": 15.32,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-case-title",
+            "text": "New regression case 2 · eng-val-newr",
+            "ratio": 5.02,
+            "fg": "rgb(97, 113, 129)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-case-err",
+            "text": "[L08] Deterministic classification (",
+            "ratio": 6.93,
+            "fg": "rgb(148, 63, 57)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-pill",
+            "text": "Passed → Failed",
+            "ratio": 5.9,
+            "fg": "rgb(148, 63, 57)",
+            "bg": "rgb(247,234,231)"
+          },
+          {
+            "sel": ".pj-pill.passed_to_failed",
+            "text": "Passed → Failed",
+            "ratio": 5.9,
+            "fg": "rgb(148, 63, 57)",
+            "bg": "rgb(247,234,231)"
+          },
+          {
+            "sel": ".pj-def-tag",
+            "text": "TI",
+            "ratio": 5.82,
+            "fg": "rgb(117, 81, 23)",
+            "bg": "rgb(241,231,214)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/nick_personal/failures?scope=obs%3Asit%7Cregression%7Ccore-full&group=component"
+      }
+    },
+    {
+      "id": "v10_10",
+      "group": "3-failure-explorer",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#nick_personal/plugin/project-quality",
+      "project": "nick_personal",
+      "scopeId": "obs:sit|regression|core-full",
+      "stream": "SIT · regression · core-full (8)",
+      "launchIds": [],
+      "comparePair": null,
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Component (94%)",
+      "theme": "light",
+      "density": "comfortable",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:55.151Z",
+      "interactionState": "Embedded nick_personal Failure Explorer Light Comfortable (1440x900; 68.1px vs 62.1px density delta baseline)",
+      "file": "v10_10_failures_nick_comfortable_light.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "light",
+        "locale": "en",
+        "density": "comfortable",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 1116,
+            "scrollW": 1116,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 28,
+        "rowHeights": [
+          68.1,
+          68.1,
+          68.1,
+          68.1,
+          68.1,
+          68.1
+        ],
+        "duplicateTitleRows": 27,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Failures28",
+            "ratio": 14.79,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(251,251,249)"
+          },
+          {
+            "sel": ".pj-case-display",
+            "text": "New regression case 2",
+            "ratio": 15.32,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-case-title",
+            "text": "New regression case 2 · eng-val-newr",
+            "ratio": 5.02,
+            "fg": "rgb(97, 113, 129)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-case-err",
+            "text": "[L08] Deterministic classification (",
+            "ratio": 6.93,
+            "fg": "rgb(148, 63, 57)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-pill",
+            "text": "Passed → Failed",
+            "ratio": 5.9,
+            "fg": "rgb(148, 63, 57)",
+            "bg": "rgb(247,234,231)"
+          },
+          {
+            "sel": ".pj-pill.passed_to_failed",
+            "text": "Passed → Failed",
+            "ratio": 5.9,
+            "fg": "rgb(148, 63, 57)",
+            "bg": "rgb(247,234,231)"
+          },
+          {
+            "sel": ".pj-def-tag",
+            "text": "TI",
+            "ratio": 5.82,
+            "fg": "rgb(117, 81, 23)",
+            "bg": "rgb(241,231,214)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/nick_personal/failures?scope=obs%3Asit%7Cregression%7Ccore-full&group=component"
+      }
+    },
+    {
+      "id": "v10_11",
+      "group": "3-failure-explorer",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#nick_personal/plugin/project-quality",
+      "project": "nick_personal",
+      "scopeId": "obs:sit|regression|core-full",
+      "stream": "SIT · regression · core-full (8)",
+      "launchIds": [],
+      "comparePair": null,
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Component (94%)",
+      "theme": "dark",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:53.883Z",
+      "interactionState": "Embedded nick_personal Failure Explorer Dark Compact (1440x900)",
+      "file": "v10_11_failures_nick_compact_dark.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "dark",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 1116,
+            "scrollW": 1116,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 28,
+        "rowHeights": [
+          62.1,
+          62.1,
+          62.1,
+          62.1,
+          62.1,
+          62.1
+        ],
+        "duplicateTitleRows": 27,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Failures28",
+            "ratio": 14.83,
+            "fg": "rgb(232, 238, 245)",
+            "bg": "rgb(19,27,38)"
+          },
+          {
+            "sel": ".pj-case-display",
+            "text": "New regression case 2",
+            "ratio": 14.21,
+            "fg": "rgb(232, 238, 245)",
+            "bg": "rgb(22,31,43)"
+          },
+          {
+            "sel": ".pj-case-title",
+            "text": "New regression case 2 · eng-val-newr",
+            "ratio": 5.99,
+            "fg": "rgb(140, 157, 178)",
+            "bg": "rgb(22,31,43)"
+          },
+          {
+            "sel": ".pj-case-err",
+            "text": "[L08] Deterministic classification (",
+            "ratio": 7.59,
+            "fg": "rgb(246, 149, 141)",
+            "bg": "rgb(22,31,43)"
+          },
+          {
+            "sel": ".pj-pill",
+            "text": "Passed → Failed",
+            "ratio": 6.11,
+            "fg": "rgb(246, 149, 141)",
+            "bg": "rgb(53,45,54)"
+          },
+          {
+            "sel": ".pj-pill.passed_to_failed",
+            "text": "Passed → Failed",
+            "ratio": 6.11,
+            "fg": "rgb(246, 149, 141)",
+            "bg": "rgb(53,45,54)"
+          },
+          {
+            "sel": ".pj-def-tag",
+            "text": "TI",
+            "ratio": 6.1,
+            "fg": "rgb(229, 178, 93)",
+            "bg": "rgb(54,56,56)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/nick_personal/failures?scope=obs%3Asit%7Cregression%7Ccore-full&group=component"
+      }
+    },
+    {
+      "id": "v10_12",
+      "group": "3-failure-explorer",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#nick_personal/plugin/project-quality",
+      "project": "nick_personal",
+      "scopeId": "obs:sit|regression|core-full",
+      "stream": "SIT · regression · core-full (8)",
+      "launchIds": [],
+      "comparePair": null,
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Component (94%)",
+      "theme": "light",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1140,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1084,
+        "height": 900,
+        "innerWidth": 1084,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:56.445Z",
+      "interactionState": "Embedded nick_personal Failure Explorer narrow 1140x900 (~1084px iframe; narrow column/RP clipping baseline)",
+      "file": "v10_12_failures_nick_narrow_1140.png",
+      "metrics": {
+        "innerWidth": 1084,
+        "innerHeight": 900,
+        "theme": "light",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 850,
+            "scrollW": 910,
+            "overflowPx": 60,
+            "clippedCols": [
+              "Duration",
+              "RP"
+            ]
+          }
+        ],
+        "visibleTableRows": 28,
+        "rowHeights": [
+          62.1,
+          62.1,
+          62.1,
+          62.1,
+          62.1,
+          62.1
+        ],
+        "duplicateTitleRows": 27,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Failures28",
+            "ratio": 14.79,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(251,251,249)"
+          },
+          {
+            "sel": ".pj-case-display",
+            "text": "New regression case 2",
+            "ratio": 15.32,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-case-title",
+            "text": "New regression case 2 · eng-val-newr",
+            "ratio": 5.02,
+            "fg": "rgb(97, 113, 129)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-case-err",
+            "text": "[L08] Deterministic classification (",
+            "ratio": 6.93,
+            "fg": "rgb(148, 63, 57)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-pill",
+            "text": "Passed → Failed",
+            "ratio": 5.9,
+            "fg": "rgb(148, 63, 57)",
+            "bg": "rgb(247,234,231)"
+          },
+          {
+            "sel": ".pj-pill.passed_to_failed",
+            "text": "Passed → Failed",
+            "ratio": 5.9,
+            "fg": "rgb(148, 63, 57)",
+            "bg": "rgb(247,234,231)"
+          },
+          {
+            "sel": ".pj-def-tag",
+            "text": "TI",
+            "ratio": 5.82,
+            "fg": "rgb(117, 81, 23)",
+            "bg": "rgb(241,231,214)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/nick_personal/failures?scope=obs%3Asit%7Cregression%7Ccore-full&group=component"
+      }
+    },
+    {
+      "id": "v10_13",
+      "group": "3-failure-explorer",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#nick_personal/plugin/project-quality",
+      "project": "nick_personal",
+      "scopeId": "obs:perf|regression|scale-2000",
+      "stream": "PERF · regression · scale-2000 (1)",
+      "launchIds": [],
+      "comparePair": null,
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Component (94%)",
+      "theme": "light",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:57:08.070Z",
+      "interactionState": "Embedded nick_personal Failures L14 scale-2000 All (2,000) scrolled to pagination bar (Showing 1-50 of 2,000, Light, 1440x900)",
+      "file": "v10_13_failures_nick_l14_paginated.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "light",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 1116,
+            "scrollW": 1116,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 50,
+        "rowHeights": [
+          62.1,
+          62.1,
+          62.1,
+          62.1,
+          62.1,
+          62.1
+        ],
+        "duplicateTitleRows": 50,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Failures100",
+            "ratio": 14.79,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(251,251,249)"
+          },
+          {
+            "sel": ".pj-case-display",
+            "text": "L14 scenario 1",
+            "ratio": 15.32,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-case-title",
+            "text": "L14 scenario 1 · eng-val-l14-0001",
+            "ratio": 5.02,
+            "fg": "rgb(97, 113, 129)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-case-err",
+            "text": "[L14] Validation failure",
+            "ratio": 6.93,
+            "fg": "rgb(148, 63, 57)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-pill",
+            "text": "Unknown History",
+            "ratio": 5.82,
+            "fg": "rgb(117, 81, 23)",
+            "bg": "rgb(241,231,214)"
+          },
+          {
+            "sel": ".pj-def-tag",
+            "text": "AB",
+            "ratio": 7.63,
+            "fg": "rgb(48, 77, 112)",
+            "bg": "rgb(236,241,246)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/nick_personal/failures?scope=obs%3Aperf%7Cregression%7Cscale-2000&group=component"
+      }
+    },
+    {
+      "id": "v10_14",
+      "group": "4-compare-transition-matrix",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#nick_personal/plugin/project-quality",
+      "project": "nick_personal",
+      "scopeId": "obs:sit|regression|core-full",
+      "stream": "SIT · regression · core-full (8)",
+      "launchIds": [],
+      "comparePair": [
+        "#4161",
+        "#4162"
+      ],
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Component (94%)",
+      "theme": "light",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:58.573Z",
+      "interactionState": "Embedded nick_personal Compare #4161 -> #4162 Light (1440x900; 3x3 Transition Matrix & Diff baseline)",
+      "file": "v10_14_compare_nick_light.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "light",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 1342,
+            "scrollW": 1342,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 50,
+        "rowHeights": [
+          45.2,
+          45.2,
+          45.2,
+          45.2,
+          45.2,
+          45.2
+        ],
+        "duplicateTitleRows": 35,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Compare51",
+            "ratio": 14.79,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(251,251,249)"
+          },
+          {
+            "sel": ".pj-eyebrow",
+            "text": "Aggregate Eligibility",
+            "ratio": 6.08,
+            "fg": "rgb(83, 100, 118)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-case-display",
+            "text": "New regression case 1",
+            "ratio": 15.32,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-case-title",
+            "text": "New regression case 1 · Exact unique",
+            "ratio": 5.02,
+            "fg": "rgb(97, 113, 129)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-pill",
+            "text": "PASSED",
+            "ratio": 6.22,
+            "fg": "rgb(38, 99, 77)",
+            "bg": "rgb(232,243,238)"
+          },
+          {
+            "sel": ".pj-def-tag",
+            "text": "TI",
+            "ratio": 5.82,
+            "fg": "rgb(117, 81, 23)",
+            "bg": "rgb(241,231,214)"
+          },
+          {
+            "sel": ".pj-tm-cell",
+            "text": "451",
+            "ratio": 7.63,
+            "fg": "rgb(48, 77, 112)",
+            "bg": "rgb(236,241,246)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "matrixCells": [
+          {
+            "text": "451",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": false
+          },
+          {
+            "text": "10",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": false
+          },
+          {
+            "text": "0",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": true
+          },
+          {
+            "text": "6",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": false
+          },
+          {
+            "text": "13",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": false
+          },
+          {
+            "text": "0",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": true
+          },
+          {
+            "text": "0",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": true
+          },
+          {
+            "text": "0",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": true
+          },
+          {
+            "text": "4",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": false
+          }
+        ],
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/nick_personal/compare?scope=obs%3Asit%7Cregression%7Ccore-full&group=component&base=4161&cand=4162"
+      }
+    },
+    {
+      "id": "v10_15",
+      "group": "4-compare-transition-matrix",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#nick_personal/plugin/project-quality",
+      "project": "nick_personal",
+      "scopeId": "obs:sit|regression|core-full",
+      "stream": "SIT · regression · core-full (8)",
+      "launchIds": [],
+      "comparePair": [
+        "#4161",
+        "#4162"
+      ],
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Component (94%)",
+      "theme": "dark",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:59.297Z",
+      "interactionState": "Embedded nick_personal Compare #4161 -> #4162 Dark (1440x900)",
+      "file": "v10_15_compare_nick_dark.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "dark",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 1342,
+            "scrollW": 1342,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 50,
+        "rowHeights": [
+          45.2,
+          45.2,
+          45.2,
+          45.2,
+          45.2,
+          45.2
+        ],
+        "duplicateTitleRows": 35,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Compare51",
+            "ratio": 14.83,
+            "fg": "rgb(232, 238, 245)",
+            "bg": "rgb(19,27,38)"
+          },
+          {
+            "sel": ".pj-eyebrow",
+            "text": "Aggregate Eligibility",
+            "ratio": 9.15,
+            "fg": "rgb(180, 194, 209)",
+            "bg": "rgb(22,31,43)"
+          },
+          {
+            "sel": ".pj-case-display",
+            "text": "New regression case 1",
+            "ratio": 14.21,
+            "fg": "rgb(232, 238, 245)",
+            "bg": "rgb(22,31,43)"
+          },
+          {
+            "sel": ".pj-case-title",
+            "text": "New regression case 1 · Exact unique",
+            "ratio": 5.99,
+            "fg": "rgb(140, 157, 178)",
+            "bg": "rgb(22,31,43)"
+          },
+          {
+            "sel": ".pj-pill",
+            "text": "PASSED",
+            "ratio": 5.69,
+            "fg": "rgb(102, 190, 142)",
+            "bg": "rgb(33,53,57)"
+          },
+          {
+            "sel": ".pj-def-tag",
+            "text": "TI",
+            "ratio": 6.5,
+            "fg": "rgb(229, 178, 93)",
+            "bg": "rgb(51,52,50)"
+          },
+          {
+            "sel": ".pj-tm-cell",
+            "text": "451",
+            "ratio": 6.78,
+            "fg": "rgb(140, 182, 227)",
+            "bg": "rgb(29,43,60)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "matrixCells": [
+          {
+            "text": "451",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": false
+          },
+          {
+            "text": "10",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": false
+          },
+          {
+            "text": "0",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": true
+          },
+          {
+            "text": "6",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": false
+          },
+          {
+            "text": "13",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": false
+          },
+          {
+            "text": "0",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": true
+          },
+          {
+            "text": "0",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": true
+          },
+          {
+            "text": "0",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": true
+          },
+          {
+            "text": "4",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": false
+          }
+        ],
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/nick_personal/compare?scope=obs%3Asit%7Cregression%7Ccore-full&group=component&base=4161&cand=4162"
+      }
+    },
+    {
+      "id": "v10_16",
+      "group": "4-compare-transition-matrix",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#risk/plugin/project-quality",
+      "project": "risk",
+      "scopeId": "stream:var-engine-regression-sit",
+      "stream": "VaR engine regression · SIT (13)",
+      "launchIds": [],
+      "comparePair": [
+        "#4119",
+        "#4208"
+      ],
+      "window": "14d",
+      "filters": [
+        "component: monte-carlo",
+        "Clear shared filters",
+        "Transition: PASSED → FAILED"
+      ],
+      "groupBy": "Component (100%)",
+      "theme": "light",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:43.337Z",
+      "interactionState": "Embedded Risk Compare #4119 -> #4208 with shared component: monte-carlo & Passed -> Failed cell selected (PL-03/CP-03 & CP-09 baseline)",
+      "file": "v10_16_compare_risk_filtered_matrix.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "light",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 1342,
+            "scrollW": 1342,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 2,
+        "rowHeights": [
+          60.1,
+          59.6
+        ],
+        "duplicateTitleRows": 2,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Compare6",
+            "ratio": 14.79,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(251,251,249)"
+          },
+          {
+            "sel": ".pj-eyebrow",
+            "text": "Aggregate Eligibility",
+            "ratio": 6.08,
+            "fg": "rgb(83, 100, 118)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-case-display",
+            "text": "Validate backtesting clean vs hypoth",
+            "ratio": 15.32,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-case-title",
+            "text": "Validate backtesting clean vs hypoth",
+            "ratio": 5.02,
+            "fg": "rgb(97, 113, 129)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-pill",
+            "text": "PASSED",
+            "ratio": 6.22,
+            "fg": "rgb(38, 99, 77)",
+            "bg": "rgb(232,243,238)"
+          },
+          {
+            "sel": ".pj-def-tag",
+            "text": "PB",
+            "ratio": 5.9,
+            "fg": "rgb(148, 63, 57)",
+            "bg": "rgb(247,234,231)"
+          },
+          {
+            "sel": ".pj-tm-cell",
+            "text": "4",
+            "ratio": 7.63,
+            "fg": "rgb(48, 77, 112)",
+            "bg": "rgb(236,241,246)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "matrixCells": [
+          {
+            "text": "4",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": false
+          },
+          {
+            "text": "2",
+            "ariaLabel": null,
+            "ariaPressed": "true",
+            "disabled": false
+          },
+          {
+            "text": "0",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": true
+          },
+          {
+            "text": "0",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": true
+          },
+          {
+            "text": "0",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": true
+          },
+          {
+            "text": "0",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": true
+          },
+          {
+            "text": "0",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": true
+          },
+          {
+            "text": "0",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": true
+          },
+          {
+            "text": "0",
+            "ariaLabel": null,
+            "ariaPressed": "false",
+            "disabled": true
+          }
+        ],
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/risk/compare?scope=stream%3Avar-engine-regression-sit&group=component&f=component%3Dmonte-carlo&base=4119&cand=4208"
+      }
+    },
+    {
+      "id": "v10_17",
+      "group": "5-stability-timing",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#risk/plugin/project-quality",
+      "project": "risk",
+      "scopeId": "stream:var-engine-regression-sit",
+      "stream": "VaR engine regression · SIT (13)",
+      "launchIds": [],
+      "comparePair": null,
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Component (100%)",
+      "theme": "light",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:36.653Z",
+      "interactionState": "Embedded Risk VaR engine Stability & Timing Light (1440x900; Timing Regressions 6-col table CP-06 baseline)",
+      "file": "v10_17_stability_risk_light.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "light",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 710,
+            "scrollW": 710,
+            "overflowPx": 0,
+            "clippedCols": []
+          },
+          {
+            "idx": 1,
+            "clientW": 618,
+            "scrollW": 618,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 10,
+        "rowHeights": [
+          91.2,
+          91.2,
+          91.2,
+          91.2,
+          91.2,
+          91.2
+        ],
+        "duplicateTitleRows": 8,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Stability & Timing1",
+            "ratio": 14.79,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(251,251,249)"
+          },
+          {
+            "sel": ".pj-eyebrow",
+            "text": "Cross-Run Instability",
+            "ratio": 6.08,
+            "fg": "rgb(83, 100, 118)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-sig-lead strong",
+            "text": "6 flaky candidates",
+            "ratio": 15.32,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-case-display",
+            "text": "Validate market risk regulatory sign",
+            "ratio": 15.32,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-case-title",
+            "text": "Validate market risk regulatory sign",
+            "ratio": 5.02,
+            "fg": "rgb(97, 113, 129)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-pill",
+            "text": "5 flips / 12 runs",
+            "ratio": 7.06,
+            "fg": "rgb(91, 70, 117)",
+            "bg": "rgb(241,237,247)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/risk/stability?scope=stream%3Avar-engine-regression-sit&group=component"
+      }
+    },
+    {
+      "id": "v10_18",
+      "group": "5-stability-timing",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#nick_personal/plugin/project-quality",
+      "project": "nick_personal",
+      "scopeId": "obs:sit|regression|core-full",
+      "stream": "SIT · regression · core-full (8)",
+      "launchIds": [],
+      "comparePair": null,
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Component (94%)",
+      "theme": "dark",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:57:03.624Z",
+      "interactionState": "Embedded nick_personal Stability & Timing Dark (1440x900)",
+      "file": "v10_18_stability_nick_dark.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "dark",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 710,
+            "scrollW": 710,
+            "overflowPx": 0,
+            "clippedCols": []
+          },
+          {
+            "idx": 1,
+            "clientW": 618,
+            "scrollW": 618,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 30,
+        "rowHeights": [
+          60.1,
+          60.1,
+          60.1,
+          60.1,
+          60.1,
+          60.1
+        ],
+        "duplicateTitleRows": 25,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Stability & Timing2",
+            "ratio": 14.83,
+            "fg": "rgb(232, 238, 245)",
+            "bg": "rgb(19,27,38)"
+          },
+          {
+            "sel": ".pj-eyebrow",
+            "text": "Cross-Run Instability",
+            "ratio": 9.15,
+            "fg": "rgb(180, 194, 209)",
+            "bg": "rgb(22,31,43)"
+          },
+          {
+            "sel": ".pj-sig-lead strong",
+            "text": "16 flaky candidates",
+            "ratio": 14.21,
+            "fg": "rgb(232, 238, 245)",
+            "bg": "rgb(22,31,43)"
+          },
+          {
+            "sel": ".pj-case-display",
+            "text": "Cross-run flaky case 1",
+            "ratio": 14.21,
+            "fg": "rgb(232, 238, 245)",
+            "bg": "rgb(22,31,43)"
+          },
+          {
+            "sel": ".pj-case-title",
+            "text": "Cross-run flaky case 1 · eng-val-fla",
+            "ratio": 5.99,
+            "fg": "rgb(140, 157, 178)",
+            "bg": "rgb(22,31,43)"
+          },
+          {
+            "sel": ".pj-pill",
+            "text": "6 flips / 8 runs",
+            "ratio": 6.04,
+            "fg": "rgb(199, 169, 236)",
+            "bg": "rgb(49,52,72)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/nick_personal/stability?scope=obs%3Asit%7Cregression%7Ccore-full&group=component"
+      }
+    },
+    {
+      "id": "v10_19",
+      "group": "6-timeline-diagnostic-lane",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#trading/plugin/project-quality",
+      "project": "trading",
+      "scopeId": "stream:fix-gateway-conformance-uat",
+      "stream": "FIX gateway conformance · UAT (8)",
+      "launchIds": [
+        "#4142",
+        "#4143",
+        "#4144",
+        "#4145",
+        "#4146",
+        "#4183",
+        "#4199",
+        "#4215",
+        "#4147",
+        "#4184",
+        "#4200",
+        "#4216"
+      ],
+      "comparePair": null,
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Component (100%)",
+      "theme": "light",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:48.691Z",
+      "interactionState": "Embedded Trading FIX gateway conformance UAT Timeline & Diagnostic Track with 4 interrupted runs + 24 Nov gap (tangled stems baseline, PL-07)",
+      "file": "v10_19_timeline_trading_fix_diagnostic.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "light",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 780,
+            "scrollW": 780,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 4,
+        "rowHeights": [
+          45.6,
+          45.6,
+          45.6,
+          45.1
+        ],
+        "duplicateTitleRows": 0,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Overview",
+            "ratio": 14.79,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(251,251,249)"
+          },
+          {
+            "sel": ".pj-eyebrow",
+            "text": "Governed Reporting Coverage",
+            "ratio": 8.67,
+            "fg": "rgb(48, 77, 112)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-sig-lead strong",
+            "text": "Incomplete run",
+            "ratio": 6.93,
+            "fg": "rgb(148, 63, 57)",
+            "bg": "rgb(255,255,255)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/trading/overview?scope=stream%3Afix-gateway-conformance-uat&group=component"
+      }
+    },
+    {
+      "id": "v10_20",
+      "group": "6-timeline-diagnostic-lane",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#risk/plugin/project-quality",
+      "project": "risk",
+      "scopeId": "stream:var-engine-regression-sit",
+      "stream": "VaR engine regression · SIT (13)",
+      "launchIds": [
+        "#4115",
+        "#4116",
+        "#4117",
+        "#4118",
+        "#4119",
+        "#4120",
+        "#4121",
+        "#4175",
+        "#4191",
+        "#4176",
+        "#4192",
+        "#4207",
+        "#4208",
+        "#4122",
+        "#420884",
+        "#42074"
+      ],
+      "comparePair": null,
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Component (100%)",
+      "theme": "light",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:30.606Z",
+      "interactionState": "Embedded Risk VaR engine Timeline hovering rightmost Current run #4208 (tooltip occlusion over C badge baseline)",
+      "file": "v10_20_timeline_risk_hover_current.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "light",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 780,
+            "scrollW": 780,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 4,
+        "rowHeights": [
+          45.6,
+          45.6,
+          45.6,
+          45.1
+        ],
+        "duplicateTitleRows": 0,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Overview",
+            "ratio": 14.79,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(251,251,249)"
+          },
+          {
+            "sel": ".pj-eyebrow",
+            "text": "Governed Reporting Coverage",
+            "ratio": 8.67,
+            "fg": "rgb(48, 77, 112)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-sig-lead strong",
+            "text": "84.0%",
+            "ratio": 15.32,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-def-tag",
+            "text": "1 PB",
+            "ratio": 5.9,
+            "fg": "rgb(148, 63, 57)",
+            "bg": "rgb(247,234,231)"
+          }
+        ],
+        "tooltipOcclusion": {
+          "visible": true,
+          "tipRect": {
+            "x": 1034,
+            "y": 407,
+            "w": 290,
+            "h": 125
+          },
+          "occludesCurrentBadge": true
+        },
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/risk/overview?scope=stream%3Avar-engine-regression-sit&group=component"
+      }
+    },
+    {
+      "id": "v10_21",
+      "group": "6-timeline-diagnostic-lane",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/portfolio/#/project/superadmin_personal/overview?scope=obs%3Aall&win=30d&group=__SUITE__",
+      "project": "superadmin_personal",
+      "scopeId": "obs:all",
+      "stream": "All observed runs (400 / 4,066)",
+      "launchIds": [
+        "#3667",
+        "#3700",
+        "#3733",
+        "#3766",
+        "#3799",
+        "#3832",
+        "#3865",
+        "#3898",
+        "#3931",
+        "#3964",
+        "#4019",
+        "#4054",
+        "#4090",
+        "#4090100"
+      ],
+      "comparePair": null,
+      "window": "30d",
+      "filters": [],
+      "groupBy": "Suite Path (100%)",
+      "theme": "light",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1384,
+        "height": 900
+      },
+      "iframeDimensions": null,
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:57:12.136Z",
+      "interactionState": "Standalone superadmin_personal Last 30 days 400-run adaptive dense timeline (Light, 1384x900)",
+      "file": "v10_21_timeline_superadmin_30d_dense.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "light",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 780,
+            "scrollW": 780,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 3,
+        "rowHeights": [
+          45.6,
+          62.7,
+          45.1
+        ],
+        "duplicateTitleRows": 0,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Overview",
+            "ratio": 14.79,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(251,251,249)"
+          },
+          {
+            "sel": ".pj-eyebrow",
+            "text": "Observed Execution Coverage",
+            "ratio": 8.67,
+            "fg": "rgb(48, 77, 112)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-sig-lead strong",
+            "text": "100.0%",
+            "ratio": 15.32,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(255,255,255)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/#/project/superadmin_personal/overview?scope=obs%3Aall&win=30d&group=__SUITE__"
+      }
+    },
+    {
+      "id": "v10_22",
+      "group": "7-history-strip-health-matrix",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#risk/plugin/project-quality",
+      "project": "risk",
+      "scopeId": "stream:var-engine-regression-sit",
+      "stream": "VaR engine regression · SIT (13)",
+      "launchIds": [
+        "#4115",
+        "#4116",
+        "#4117",
+        "#4118",
+        "#4119",
+        "#4120",
+        "#4121",
+        "#4175",
+        "#4191",
+        "#4176",
+        "#4192",
+        "#4207",
+        "#4208",
+        "#4122",
+        "#420884",
+        "#42074"
+      ],
+      "comparePair": null,
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Component (100%)",
+      "theme": "light",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:32.289Z",
+      "interactionState": "Embedded Risk VaR engine Component Health Matrix (History tab, Light, 1440x900)",
+      "file": "v10_22_matrix_risk_history_light.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "light",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 780,
+            "scrollW": 780,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 0,
+        "rowHeights": [],
+        "duplicateTitleRows": 0,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Overview",
+            "ratio": 14.79,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(251,251,249)"
+          },
+          {
+            "sel": ".pj-eyebrow",
+            "text": "Governed Reporting Coverage",
+            "ratio": 8.67,
+            "fg": "rgb(48, 77, 112)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-sig-lead strong",
+            "text": "84.0%",
+            "ratio": 15.32,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(255,255,255)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/risk/overview?scope=stream%3Avar-engine-regression-sit&group=component"
+      }
+    },
+    {
+      "id": "v10_23",
+      "group": "7-history-strip-health-matrix",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#risk/plugin/project-quality",
+      "project": "risk",
+      "scopeId": "stream:var-engine-regression-sit",
+      "stream": "VaR engine regression · SIT (13)",
+      "launchIds": [
+        "#4115",
+        "#4116",
+        "#4117",
+        "#4118",
+        "#4119",
+        "#4120",
+        "#4121",
+        "#4175",
+        "#4191",
+        "#4176",
+        "#4192",
+        "#4207",
+        "#4208",
+        "#4122",
+        "#420884",
+        "#42074"
+      ],
+      "comparePair": null,
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Component (100%)",
+      "theme": "dark",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:33.005Z",
+      "interactionState": "Embedded Risk VaR engine Component Health Matrix (History tab, Dark, 1440x900)",
+      "file": "v10_23_matrix_risk_history_dark.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "dark",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 780,
+            "scrollW": 780,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 0,
+        "rowHeights": [],
+        "duplicateTitleRows": 0,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Overview",
+            "ratio": 14.83,
+            "fg": "rgb(232, 238, 245)",
+            "bg": "rgb(19,27,38)"
+          },
+          {
+            "sel": ".pj-eyebrow",
+            "text": "Governed Reporting Coverage",
+            "ratio": 7.84,
+            "fg": "rgb(140, 182, 227)",
+            "bg": "rgb(22,31,43)"
+          },
+          {
+            "sel": ".pj-sig-lead strong",
+            "text": "84.0%",
+            "ratio": 14.21,
+            "fg": "rgb(232, 238, 245)",
+            "bg": "rgb(22,31,43)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/risk/overview?scope=stream%3Avar-engine-regression-sit&group=component"
+      }
+    },
+    {
+      "id": "v10_24",
+      "group": "8-evidence-inspector",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#risk/plugin/project-quality",
+      "project": "risk",
+      "scopeId": "stream:var-engine-regression-sit",
+      "stream": "VaR engine regression · SIT (13)",
+      "launchIds": [],
+      "comparePair": null,
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Component (100%)",
+      "theme": "light",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:38.837Z",
+      "interactionState": "Embedded Risk Evidence Inspector open on persistent Monte Carlo scenario showing Cohort Execution History tiles & Execution Logs (Light, PL-08/CP-04 baseline)",
+      "file": "v10_24_inspector_risk_light.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "light",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 1116,
+            "scrollW": 1116,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 4,
+        "rowHeights": [
+          77,
+          77,
+          77,
+          76.5
+        ],
+        "duplicateTitleRows": 4,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".btn--primary",
+            "text": "Open Item in ReportPortal (opens Rep",
+            "ratio": 15.32,
+            "fg": "rgb(255, 255, 255)",
+            "bg": "rgb(23,38,56)"
+          },
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Failures4",
+            "ratio": 14.79,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(251,251,249)"
+          },
+          {
+            "sel": ".pj-eyebrow",
+            "text": "Test Item Evidence · Launch #4208",
+            "ratio": 8.37,
+            "fg": "rgb(48, 77, 112)",
+            "bg": "rgb(251,251,249)"
+          },
+          {
+            "sel": ".pj-case-display",
+            "text": "Validate backtesting clean vs hypoth",
+            "ratio": 15.32,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-case-title",
+            "text": "Validate backtesting clean vs hypoth",
+            "ratio": 5.02,
+            "fg": "rgb(97, 113, 129)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-case-err",
+            "text": "[PB] Confirmed product regression un",
+            "ratio": 6.93,
+            "fg": "rgb(148, 63, 57)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-pill",
+            "text": "Reintroduced",
+            "ratio": 7.06,
+            "fg": "rgb(91, 70, 117)",
+            "bg": "rgb(241,237,247)"
+          },
+          {
+            "sel": ".pj-def-tag",
+            "text": "PB",
+            "ratio": 5.9,
+            "fg": "rgb(148, 63, 57)",
+            "bg": "rgb(247,234,231)"
+          },
+          {
+            "sel": ".pj-drawer-head h2",
+            "text": "Validate structured note Monte Carlo",
+            "ratio": 14.79,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(251,251,249)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/risk/failures?scope=stream%3Avar-engine-regression-sit&group=component"
+      }
+    },
+    {
+      "id": "v10_25",
+      "group": "8-evidence-inspector",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#risk/plugin/project-quality",
+      "project": "risk",
+      "scopeId": "stream:var-engine-regression-sit",
+      "stream": "VaR engine regression · SIT (13)",
+      "launchIds": [],
+      "comparePair": null,
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Component (100%)",
+      "theme": "dark",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:39.569Z",
+      "interactionState": "Embedded Risk Evidence Inspector open showing Cohort Execution History tiles & Execution Logs (Dark)",
+      "file": "v10_25_inspector_risk_dark.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "dark",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 1116,
+            "scrollW": 1116,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 4,
+        "rowHeights": [
+          77,
+          77,
+          77,
+          76.5
+        ],
+        "duplicateTitleRows": 4,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".btn--primary",
+            "text": "Open Item in ReportPortal (opens Rep",
+            "ratio": 15.7,
+            "fg": "rgb(15, 21, 29)",
+            "bg": "rgb(232,238,245)"
+          },
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Failures4",
+            "ratio": 14.83,
+            "fg": "rgb(232, 238, 245)",
+            "bg": "rgb(19,27,38)"
+          },
+          {
+            "sel": ".pj-eyebrow",
+            "text": "Test Item Evidence · Launch #4208",
+            "ratio": 7.39,
+            "fg": "rgb(140, 182, 227)",
+            "bg": "rgb(26,36,50)"
+          },
+          {
+            "sel": ".pj-case-display",
+            "text": "Validate backtesting clean vs hypoth",
+            "ratio": 14.21,
+            "fg": "rgb(232, 238, 245)",
+            "bg": "rgb(22,31,43)"
+          },
+          {
+            "sel": ".pj-case-title",
+            "text": "Validate backtesting clean vs hypoth",
+            "ratio": 5.99,
+            "fg": "rgb(140, 157, 178)",
+            "bg": "rgb(22,31,43)"
+          },
+          {
+            "sel": ".pj-case-err",
+            "text": "[PB] Confirmed product regression un",
+            "ratio": 7.59,
+            "fg": "rgb(246, 149, 141)",
+            "bg": "rgb(22,31,43)"
+          },
+          {
+            "sel": ".pj-pill",
+            "text": "Reintroduced",
+            "ratio": 6.04,
+            "fg": "rgb(199, 169, 236)",
+            "bg": "rgb(49,52,72)"
+          },
+          {
+            "sel": ".pj-def-tag",
+            "text": "PB",
+            "ratio": 5.74,
+            "fg": "rgb(246, 149, 141)",
+            "bg": "rgb(56,49,60)"
+          },
+          {
+            "sel": ".pj-drawer-head h2",
+            "text": "Validate structured note Monte Carlo",
+            "ratio": 13.39,
+            "fg": "rgb(232, 238, 245)",
+            "bg": "rgb(26,36,50)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/risk/failures?scope=stream%3Avar-engine-regression-sit&group=component"
+      }
+    },
+    {
+      "id": "v10_26",
+      "group": "9-shared-controls-view-settings",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#nick_personal/plugin/project-quality",
+      "project": "nick_personal",
+      "scopeId": "obs:sit|regression|core-full",
+      "stream": "SIT · regression · core-full (8)",
+      "launchIds": [],
+      "comparePair": null,
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Component (94%)",
+      "theme": "light",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:52.859Z",
+      "interactionState": "Embedded nick_personal Failures with View Settings popover open (Light, 1440x900)",
+      "file": "v10_26_viewsettings_nick_light.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "light",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 1116,
+            "scrollW": 1116,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 28,
+        "rowHeights": [
+          62.1,
+          62.1,
+          62.1,
+          62.1,
+          62.1,
+          62.1
+        ],
+        "duplicateTitleRows": 27,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Failures28",
+            "ratio": 14.79,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(251,251,249)"
+          },
+          {
+            "sel": ".pj-case-display",
+            "text": "New regression case 2",
+            "ratio": 15.32,
+            "fg": "rgb(23, 38, 56)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-case-title",
+            "text": "New regression case 2 · eng-val-newr",
+            "ratio": 5.02,
+            "fg": "rgb(97, 113, 129)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-case-err",
+            "text": "[L08] Deterministic classification (",
+            "ratio": 6.93,
+            "fg": "rgb(148, 63, 57)",
+            "bg": "rgb(255,255,255)"
+          },
+          {
+            "sel": ".pj-pill",
+            "text": "Passed → Failed",
+            "ratio": 5.9,
+            "fg": "rgb(148, 63, 57)",
+            "bg": "rgb(247,234,231)"
+          },
+          {
+            "sel": ".pj-pill.passed_to_failed",
+            "text": "Passed → Failed",
+            "ratio": 5.9,
+            "fg": "rgb(148, 63, 57)",
+            "bg": "rgb(247,234,231)"
+          },
+          {
+            "sel": ".pj-def-tag",
+            "text": "TI",
+            "ratio": 5.82,
+            "fg": "rgb(117, 81, 23)",
+            "bg": "rgb(241,231,214)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/nick_personal/failures?scope=obs%3Asit%7Cregression%7Ccore-full&group=component"
+      }
+    },
+    {
+      "id": "v10_27",
+      "group": "9-shared-controls-view-settings",
+      "release": "v1.0-0.4.3",
+      "gitCommit": "542298a",
+      "imageTag": "rp-portfolio:0.4.3",
+      "imageDigest": "sha256:0a391ba199e942566ee7c6a57fbed59e51dcfe37688eeddd84a237d8b9e73bf3",
+      "helmRevision": 9,
+      "rpVersion": "5.15.6",
+      "pluginVersion": "0.4.0",
+      "assets": {
+        "js": "index-C-Giz3I7.js",
+        "css": "index-DSSguAX2.css"
+      },
+      "url": "http://rp-2607.localhost:18080/ui/#nick_personal/plugin/project-quality",
+      "project": "nick_personal",
+      "scopeId": "obs:sit|regression|core-full",
+      "stream": "SIT · regression · core-full (8)",
+      "launchIds": [],
+      "comparePair": null,
+      "window": "14d",
+      "filters": [],
+      "groupBy": "Component (94%)",
+      "theme": "dark",
+      "density": "compact",
+      "locale": "en",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "iframeDimensions": {
+        "width": 1384,
+        "height": 900,
+        "innerWidth": 1384,
+        "innerHeight": 900
+      },
+      "browserVersion": "Chrome/158.0.8127.89",
+      "dpr": 1,
+      "capturedAt": "2026-11-28T14:56:53.562Z",
+      "interactionState": "Embedded nick_personal Failures with View Settings popover open (Dark, 1440x900)",
+      "file": "v10_27_viewsettings_nick_dark.png",
+      "metrics": {
+        "innerWidth": 1384,
+        "innerHeight": 900,
+        "theme": "dark",
+        "locale": "en",
+        "density": "compact",
+        "docOverflowX": 0,
+        "tableScrolls": [
+          {
+            "idx": 0,
+            "clientW": 1116,
+            "scrollW": 1116,
+            "overflowPx": 0,
+            "clippedCols": []
+          }
+        ],
+        "visibleTableRows": 28,
+        "rowHeights": [
+          62.1,
+          62.1,
+          62.1,
+          62.1,
+          62.1,
+          62.1
+        ],
+        "duplicateTitleRows": 27,
+        "contrastFailureCount": 0,
+        "contrastFailures": [],
+        "contrastSamples": [
+          {
+            "sel": ".pj-mode-tab[aria-current=\"page\"]",
+            "text": "Failures28",
+            "ratio": 14.83,
+            "fg": "rgb(232, 238, 245)",
+            "bg": "rgb(19,27,38)"
+          },
+          {
+            "sel": ".pj-case-display",
+            "text": "New regression case 2",
+            "ratio": 14.21,
+            "fg": "rgb(232, 238, 245)",
+            "bg": "rgb(22,31,43)"
+          },
+          {
+            "sel": ".pj-case-title",
+            "text": "New regression case 2 · eng-val-newr",
+            "ratio": 5.99,
+            "fg": "rgb(140, 157, 178)",
+            "bg": "rgb(22,31,43)"
+          },
+          {
+            "sel": ".pj-case-err",
+            "text": "[L08] Deterministic classification (",
+            "ratio": 7.59,
+            "fg": "rgb(246, 149, 141)",
+            "bg": "rgb(22,31,43)"
+          },
+          {
+            "sel": ".pj-pill",
+            "text": "Passed → Failed",
+            "ratio": 6.11,
+            "fg": "rgb(246, 149, 141)",
+            "bg": "rgb(53,45,54)"
+          },
+          {
+            "sel": ".pj-pill.passed_to_failed",
+            "text": "Passed → Failed",
+            "ratio": 6.11,
+            "fg": "rgb(246, 149, 141)",
+            "bg": "rgb(53,45,54)"
+          },
+          {
+            "sel": ".pj-def-tag",
+            "text": "TI",
+            "ratio": 6.1,
+            "fg": "rgb(229, 178, 93)",
+            "bg": "rgb(54,56,56)"
+          }
+        ],
+        "tooltipOcclusion": null,
+        "activeHref": "http://rp-2607.localhost:18080/portfolio/?embed=rp&app=project#/project/nick_personal/failures?scope=obs%3Asit%7Cregression%7Ccore-full&group=component"
+      }
+    }
+  ]
+}

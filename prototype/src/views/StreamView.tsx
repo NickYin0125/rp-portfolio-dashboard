@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent as RKeyboardEvent } from 'react';
 import type { DefectGroup, Execution, PortfolioSnapshot, Reason, StreamSnapshot } from '../domain/types';
-import { compareStreams, displayState, headlineReason, stateDescription, stateLabel, type DisplayState } from '../domain/portfolio';
+import { compareStreams, displayState, headlineReason, signalsOf, stateDescription, stateLabel, type DisplayState } from '../domain/portfolio';
 import { evidenceFor, isCompletedQualified, isIncompleteExecution } from '../components/triage';
 import {
   formatAgeShort,
@@ -138,8 +138,18 @@ export function StreamView({
             <ExternalLink className={`btn btn--primary${ev.historical ? ' btn--historical' : ''}`} href={ev.href}>
               {t(ev.buttonLabel)}
             </ExternalLink>
-            <a className="btn" href={projectHref(s.config.project, 'overview', { scope: `stream:${s.config.id}` })}>
-              {t('pj.nav.openProjectIntelligence')}
+            <a
+              className="btn"
+              href={projectHref(
+                s.config.project,
+                'overview',
+                signalsOf(s).reporting === 'incomplete' && s.latest?.launchId
+                  ? { scope: `stream:${s.config.id}`, diag: String(s.latest.launchId) }
+                  : { scope: `stream:${s.config.id}` },
+              )}
+              data-testid="streamview-investigate-link"
+            >
+              {t('pj.nav.investigateStream', { stream: s.config.name, env: s.config.environment })}
             </a>
             {ev.runId !== null && (
               <ExternalLink className="btn" href={projectLaunchesUrl(snapshot.rpBaseUrl, snapshot.rpVersion, s.config.project)}>

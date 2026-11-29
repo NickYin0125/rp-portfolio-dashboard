@@ -97,10 +97,18 @@ export function ProjectApp({
 
   const [activeProject, setActiveProject] = useState<string | null>(() => resolveInitialProject(routeProject));
   const [mode, setMode] = useState<ProjectMode>(routeMode);
-  const lastAppliedRouteRef = useRef<{ project: string | null; mode: ProjectMode }>({
+  const routeScopeParam = routeParams.get('scope') ?? '';
+  const routeDiagParam = routeParams.get('diag') ?? '';
+  const lastAppliedRouteRef = useRef<{ project: string | null; mode: ProjectMode; scope: string; diag: string }>({
     project: sanitizeProjectSlug(routeProject),
     mode: routeMode,
+    scope: routeScopeParam,
+    diag: routeDiagParam,
   });
+  const requestedScopeRef = useRef<string>(routeScopeParam);
+  const requestedDiagRef = useRef<number | null>(
+    Number.isFinite(Number(routeDiagParam)) && Number(routeDiagParam) > 0 ? Number(routeDiagParam) : null,
+  );
 
   // L1 Overview state (retain knownProjects across ordinary project switches; wipe on 401/403 — UX-10)
   const [knownProjects, setKnownProjects] = useState<string[]>([]);
@@ -109,6 +117,8 @@ export function ProjectApp({
   const [authError, setAuthError] = useState<PortfolioAuthError | null>(null);
   const [forbiddenError, setForbiddenError] = useState<string | null>(null);
   const [overviewError, setOverviewError] = useState<string | null>(null);
+  const [unavailableScopeTarget, setUnavailableScopeTarget] = useState<string | null>(null);
+  const [focusedDiagLaunchId, setFocusedDiagLaunchId] = useState<number | null>(null);
 
   // Analytical context state (Global / Shared / Historical / Local / Compare / View Prefs)
   const [scopeId, setScopeId] = useState<string>(() => routeParams.get('scope') ?? '');
@@ -228,23 +238,35 @@ export function ProjectApp({
     [abortAllRequests, wipeProtectedState],
   );
 
-  // Switch active project safely (CTX-01..04 / PD-DI-31 / ST-03 / UX-13):
+  // Switch active project safely (CTX-01..04 / PD-DI-31 / ST-03 / UX-13 / PL-01):
   // Immediately abort in-flight requests and clear stale state while preserving locale, theme, and Table Density.
   const switchProjectSafely = useCallback(
     (
       nextProject: string,
-      opts?: { nextMode?: ProjectMode; fromRouteSync?: boolean; fromParentSync?: boolean },
+      opts?: {
+        nextMode?: ProjectMode;
+        nextScope?: string;
+        nextDiag?: number | null;
+        fromRouteSync?: boolean;
+        fromParentSync?: boolean;
+      },
     ) => {
       const clean = sanitizeProjectSlug(nextProject);
       if (!clean || clean === activeProject) return;
       const targetMode = opts?.nextMode ?? mode;
+      const targetScope = opts?.fromRouteSync ? opts.nextScope ?? '' : '';
+      const targetDiag = opts?.fromRouteSync ? opts.nextDiag ?? null : null;
       epochRef.current += 1;
       abortAllRequests();
       wipeProtectedState();
       setAuthError(null);
       setForbiddenError(null);
       setOverviewError(null);
-      setScopeId('');
+      setUnavailableScopeTarget(null);
+      setFocusedDiagLaunchId(null);
+      requestedScopeRef.current = targetScope;
+      requestedDiagRef.current = targetDiag;
+      setScopeId(targetScope);
       setGroupBy('');
       setShared({ attrs: {}, q: '' });
       setAnchorLaunchId(null);
@@ -272,19 +294,68 @@ export function ProjectApp({
     [activeProject, abortAllRequests, wipeProtectedState, mode],
   );
 
-  // Route project and/or mode switches via URL hash MUST apply atomically without clobbering targetMode or Back/Forward history (UX-05 / UX-13)
+  // Route project, mode, and stream-scoped switches via URL hash MUST apply atomically (UX-05 / UX-13 / PL-01)
   useEffect(() => {
     const clean = sanitizeProjectSlug(routeProject);
     const prev = lastAppliedRouteRef.current;
-    if (clean === prev.project && routeMode === prev.mode) return;
-    lastAppliedRouteRef.current = { project: clean, mode: routeMode };
+    if (
+      clean === prev.project &&
+      routeMode === prev.mode &&
+      routeScopeParam === prev.scope &&
+      routeDiagParam === prev.diag
+    ) {
+      return;
+    }
+    lastAppliedRouteRef.current = {
+      project: clean,
+      mode: routeMode,
+      scope: routeScopeParam,
+      diag: routeDiagParam,
+    };
+
+    const parsedDiag =
+      Number.isFinite(Number(routeDiagParam)) && Number(routeDiagParam) > 0 ? Number(routeDiagParam) : null;
 
     if (clean && clean !== activeProject) {
-      switchProjectSafely(clean, { nextMode: routeMode, fromRouteSync: true });
-    } else if (routeMode !== mode) {
+      switchProjectSafely(clean, {
+        nextMode: routeMode,
+        nextScope: routeScopeParam,
+        nextDiag: parsedDiag,
+        fromRouteSync: true,
+      });
+      return;
+    }
+
+    if (routeMode !== mode) {
       setMode(routeMode);
     }
-  }, [routeProject, routeMode, activeProject, mode, switchProjectSafely]);
+
+    if (routeScopeParam && routeScopeParam !== scopeId) {
+      requestedScopeRef.current = routeScopeParam;
+      requestedDiagRef.current = parsedDiag;
+      if (overview) {
+        if (overview.scopes.some((s) => s.id === routeScopeParam)) {
+          setUnavailableScopeTarget(null);
+          setScopeId(routeScopeParam);
+          setAnchorLaunchId(null);
+          setBrushRange(null);
+          setAnalysis(null);
+          setHistoryMatrix(null);
+          setStabilityDto(null);
+          if (parsedDiag && overview.launches.some((l) => l.launchId === parsedDiag)) {
+            setFocusedDiagLaunchId(parsedDiag);
+          }
+        } else {
+          setUnavailableScopeTarget(routeScopeParam);
+          setFocusedDiagLaunchId(null);
+        }
+      } else {
+        setScopeId(routeScopeParam);
+      }
+    } else if (parsedDiag && overview?.launches.some((l) => l.launchId === parsedDiag)) {
+      setFocusedDiagLaunchId(parsedDiag);
+    }
+  }, [routeProject, routeMode, routeScopeParam, routeDiagParam, activeProject, mode, scopeId, overview, switchProjectSafely]);
 
   // Subscribe to ReportPortal 5.15.6 parent-frame project switches (`window.parent` `hashchange`, EV-21)
   useEffect(() => {
@@ -373,10 +444,29 @@ export function ProjectApp({
         setForbiddenError(null);
         rememberLastProject(dto.project);
 
-        // Validate restored scopeId against live project scopes (FR-07)
-        setScopeId((prev) =>
-          prev && dto.scopes.some((s) => s.id === prev) ? prev : dto.defaultScopeId,
-        );
+        // Validate requested/restored scopeId against live project scopes (FR-07 / PL-01):
+        // Never silently substitute an unrelated healthy stream when an explicit target stream is unavailable!
+        const reqScope = requestedScopeRef.current;
+        if (reqScope) {
+          if (dto.scopes.some((s) => s.id === reqScope)) {
+            setUnavailableScopeTarget(null);
+            setScopeId(reqScope);
+            const reqDiag = requestedDiagRef.current;
+            if (reqDiag && dto.launches.some((l) => l.launchId === reqDiag)) {
+              setFocusedDiagLaunchId(reqDiag);
+            }
+            requestedDiagRef.current = null;
+          } else {
+            setUnavailableScopeTarget(reqScope);
+            setFocusedDiagLaunchId(null);
+            requestedDiagRef.current = null;
+          }
+        } else {
+          setUnavailableScopeTarget(null);
+          setScopeId((prev) =>
+            prev && dto.scopes.some((s) => s.id === prev) ? prev : dto.defaultScopeId,
+          );
+        }
       } catch (err) {
         if (epoch !== epochRef.current || isAbortError(err)) return;
         if (handleFatalAuthOrForbidden(err)) return;
@@ -518,9 +608,9 @@ export function ProjectApp({
     });
   }, [overview, currentRun, currentBaseline]);
 
-  // Sync non-sensitive analytical context to hash URL for reload preservation (FR-07 / UX-13)
+  // Sync non-sensitive analytical context to hash URL for reload preservation (FR-07 / UX-13 / PL-01)
   useEffect(() => {
-    if (!activeProject || !overview || !activeScope) return;
+    if (!activeProject || !overview || !activeScope || unavailableScopeTarget) return;
     // Do not clobber an external hash navigation (project or mode change) before route-sync settles (UX-13)
     const routeProj = sanitizeProjectSlug(routeProject);
     if ((routeProj && routeProj !== activeProject) || routeMode !== lastAppliedRouteRef.current.mode) return;
@@ -551,12 +641,13 @@ export function ProjectApp({
     shared,
     compareState.baseId,
     compareState.candId,
+    unavailableScopeTarget,
   ]);
 
   // ---- LAYER 2: Fetch Launch Analysis for selected anchorRun ----
   const loadAnalysis = useCallback(
     async (refresh = false) => {
-      if (!activeProject || !anchorRun) return;
+      if (!activeProject || !anchorRun || unavailableScopeTarget) return;
       l2AbortRef.current?.abort();
       const ctrl = new AbortController();
       l2AbortRef.current = ctrl;
@@ -903,6 +994,10 @@ export function ProjectApp({
         scopes={overview?.scopes ?? []}
         scopeId={activeScope?.id ?? ''}
         onScopeChange={(nextScope) => {
+          requestedScopeRef.current = '';
+          requestedDiagRef.current = null;
+          setUnavailableScopeTarget(null);
+          setFocusedDiagLaunchId(null);
           setScopeId(nextScope);
           setAnchorLaunchId(null);
           setBrushRange(null);
@@ -978,6 +1073,53 @@ export function ProjectApp({
               {t('error.retry')}
             </button>
           </div>
+        ) : unavailableScopeTarget && overview ? (
+          <section className="pj-panel pj-unavailable-scope" role="alert" data-testid="unavailable-scope-banner">
+            <div className="pj-panel-head">
+              <div>
+                <span className="pj-eyebrow muted">{t('pj.scope.unavailableEyebrow')}</span>
+                <h2>{t('pj.scope.unavailableTitle', { target: unavailableScopeTarget.replace(/^stream:/, '') })}</h2>
+              </div>
+              <a className="btn btn--sm" href="#/">
+                {t('pj.nav.backPortfolio')}
+              </a>
+            </div>
+            <div style={{ padding: '16px 18px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <p className="pj-muted" style={{ fontSize: 13 }}>
+                {t('pj.scope.unavailableBody', {
+                  target: unavailableScopeTarget.replace(/^stream:/, ''),
+                  project: overview.project,
+                })}
+              </p>
+              {overview.scopes.length > 0 && (
+                <div>
+                  <div className="pj-ctx-label" style={{ marginBottom: 8 }}>
+                    {t('pj.scope.chooseAvailable')}
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                    {overview.scopes.map((sc) => (
+                      <button
+                        key={sc.id}
+                        type="button"
+                        className="btn btn--sm"
+                        onClick={() => {
+                          requestedScopeRef.current = '';
+                          requestedDiagRef.current = null;
+                          setUnavailableScopeTarget(null);
+                          setScopeId(sc.id);
+                          setAnchorLaunchId(null);
+                          setBrushRange(null);
+                          setAnalysis(null);
+                        }}
+                      >
+                        {sc.label} ({sc.qualifiedCount})
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
         ) : !overview || !activeScope ? (
           <section className="pj-panel" aria-busy="true" aria-label={t('loading')}>
             <div className="pj-skel-rows">
@@ -1030,6 +1172,12 @@ export function ProjectApp({
                 onOpenCase={handleOpenCase}
                 onOpenDiagnostic={(launch) => setInspectorTarget({ kind: 'diagnostic', launch })}
                 onOpenGap={(gap: ReportingGapInfo) => setInspectorTarget({ kind: 'gap', gap })}
+                focusedDiagnosticLaunch={
+                  focusedDiagLaunchId
+                    ? overview.launches.find((l) => l.launchId === focusedDiagLaunchId) ?? null
+                    : null
+                }
+                onClearFocusedDiagnostic={() => setFocusedDiagLaunchId(null)}
                 viewPrefs={viewPrefs}
                 onToggleHeatmapValues={(show) => handleViewPrefsChange({ ...viewPrefs, showHeatmapValues: show })}
                 compView={compView}

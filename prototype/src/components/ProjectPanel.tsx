@@ -223,6 +223,19 @@ function StreamEvidenceBody({
             {t('cx.priorRunLink', { id: p.launchId })}
           </ExternalLink>
         )}
+        <a
+          className="detail-link"
+          href={projectHref(
+            s.config.project,
+            'overview',
+            isIncomplete && l?.launchId
+              ? { scope: `stream:${s.config.id}`, diag: String(l.launchId) }
+              : { scope: `stream:${s.config.id}` },
+          )}
+          data-testid={`investigate-stream-${s.config.id}`}
+        >
+          {t('pj.nav.investigateStreamShort')}
+        </a>
         <a className="detail-link" href={streamHref(s.config.project, s.config.id)}>
           {t('cx.openFull')}
         </a>
@@ -358,8 +371,31 @@ export function ProjectPanel({
         </div>
 
         <footer className="cx__foot">
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 14px', alignItems: 'center' }}>
-            <a className="run-link" href={projectHref(p.project, 'overview')}>
+          <div className="cx__foot-links">
+            {(() => {
+              const primarySig = signalsOf(primary);
+              const primaryParams: Record<string, string> = { scope: `stream:${primary.config.id}` };
+              if (primarySig.reporting === 'incomplete' && primary.latest?.launchId) {
+                primaryParams.diag = String(primary.latest.launchId);
+              }
+              return (
+                <a
+                  className="run-link run-link--primary"
+                  href={projectHref(p.project, 'overview', primaryParams)}
+                  data-testid="panel-investigate-primary-stream"
+                >
+                  {t('pj.nav.investigateStream', {
+                    stream: primary.config.name,
+                    env: primary.config.environment,
+                  })}
+                </a>
+              );
+            })()}
+            <a
+              className="run-link"
+              href={projectHref(p.project, 'overview')}
+              data-testid="panel-open-project-wide"
+            >
               {t('pj.nav.openProjectIntelligence')}
             </a>
             <ExternalLink className="run-link" href={projectLaunchesUrl(snapshot.rpBaseUrl, snapshot.rpVersion, p.project)}>

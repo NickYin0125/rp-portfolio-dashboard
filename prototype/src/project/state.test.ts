@@ -4,8 +4,10 @@ import { launchUrl, testItemUrl } from '../data/rpLinks';
 import { parseHash, projectHref } from '../state/route';
 import {
   DEFAULT_VIEW_PREFS,
+  describeSharedFilters,
   fmtDurationMs,
   fmtRateSafe,
+  hasDistinctRawName,
   loadViewPreferences,
   matchesScope,
   matchesSharedFilters,
@@ -248,5 +250,34 @@ describe('Project Quality Intelligence frontend utilities', () => {
     const clamped = paginateSlice(arr25, 12, 25);
     expect(clamped.page).toBe(1);
     expect(clamped.items).toHaveLength(25);
+  });
+
+  it('PL-01/PL-03/PL-05: round-trips stream & diag route params, summarizes active shared filters, and deduplicates identical raw titles only', () => {
+    // PL-01 stream + diagnostic launch deep link round-trip
+    const href = projectHref('trading', 'overview', { scope: 'stream:trading-fix', diag: '4174' });
+    const parsed = parseHash(href);
+    expect(parsed.view).toBe('project');
+    if (parsed.view === 'project') {
+      expect(parsed.project).toBe('trading');
+      expect(parsed.params.get('scope')).toBe('stream:trading-fix');
+      expect(parsed.params.get('diag')).toBe('4174');
+    }
+
+    // PL-03 shared filter summary tokens
+    expect(
+      describeSharedFilters(
+        { attrs: { component: ['monte-carlo'], __SUITE__: ['__UNATTRIBUTED__'] }, q: 'timeout' },
+        { component: 'Component', __SUITE__: 'Suite' },
+        'Unattributed',
+      ),
+    ).toEqual(['Component: monte-carlo', 'Suite: Unattributed', '“timeout”']);
+
+    // PL-05 raw name deduplication preserves genuinely distinct names while suppressing identical twins
+    expect(hasDistinctRawName('VaR convergence check', 'VaR convergence check')).toBe(false);
+    expect(hasDistinctRawName('VaR  convergence   check', 'VaR convergence check')).toBe(false);
+    expect(hasDistinctRawName('VaR convergence check [USD]', 'VaR convergence check')).toBe(true);
+    expect(hasDistinctRawName('Settle FX trade', 'test_settle_fx_trade')).toBe(true);
+    expect(hasDistinctRawName('Empty raw', '')).toBe(false);
+    expect(hasDistinctRawName('Null raw', null)).toBe(false);
   });
 });

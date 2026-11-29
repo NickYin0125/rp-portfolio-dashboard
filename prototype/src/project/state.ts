@@ -139,6 +139,41 @@ export function hasActiveSharedFilters(shared: SharedFilters): boolean {
   return Object.values(shared.attrs).some((arr) => arr.length > 0);
 }
 
+/**
+ * PL-03: Compact human-readable list of active shared filter tokens (e.g. `component: monte-carlo`, `search: "timeout"`).
+ */
+export function describeSharedFilters(
+  shared: SharedFilters,
+  dimLabelMap: Record<string, string> = {},
+  unattributedLabel = 'Unattributed',
+): string[] {
+  const tokens: string[] = [];
+  for (const [dim, vals] of Object.entries(shared.attrs)) {
+    if (vals.length === 0) continue;
+    const label = dimLabelMap[dim] ?? dim;
+    const formattedVals = vals.map((v) => (v === '__UNATTRIBUTED__' ? unattributedLabel : v));
+    tokens.push(`${label}: ${formattedVals.join(', ')}`);
+  }
+  const q = shared.q.trim();
+  if (q.length > 0) {
+    tokens.push(`“${q}”`);
+  }
+  return tokens;
+}
+
+/**
+ * PL-05: Returns true ONLY when the raw ReportPortal test name carries distinct information
+ * beyond the normalized `displayName`. Prevents duplicate twin-line scenario titles while
+ * preserving genuinely distinct raw names and full native `testCaseId`s.
+ */
+export function hasDistinctRawName(displayName: string | null | undefined, rawName: string | null | undefined): boolean {
+  const norm = (s: string | null | undefined) => (s ?? '').replace(/\s+/g, ' ').trim();
+  const d = norm(displayName);
+  const r = norm(rawName);
+  if (!r) return false;
+  return d !== r;
+}
+
 export function hasFailuresLocalFilters(local: FailuresLocalFilters): boolean {
   return local.lifecycle.length > 0 || local.defect.length > 0 || local.signals.length > 0;
 }

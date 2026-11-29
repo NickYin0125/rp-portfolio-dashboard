@@ -459,6 +459,7 @@ export function ManagementAttention({
 
   const action = projects.filter((p) => p.status === 'attention');
   const followUp = projects.filter((p) => p.status === 'gaps');
+  const onTrack = projects.filter((p) => p.status === 'ontrack');
   const lead = action[0] ?? followUp[0] ?? null;
   const remainder = lead ? (lead.status === 'attention' ? action.slice(1) : followUp.slice(1)) : [];
   const leadStream = lead ? lead.primary?.stream ?? lead.lead : null;
@@ -588,6 +589,16 @@ export function ManagementAttention({
                       ? t('mgmt.showFewerProjects')
                       : t('mgmt.showMoreProjects', { n: remainder.length - 2 })}
                   </button>
+                )}
+                {remainder.length < 2 && onTrack.length > 0 && (
+                  <div className="next-ontrack-foot" data-testid="next-ontrack-summary">
+                    <span>
+                      <b>{t('mgmt.otherOnTrack', { n: onTrack.length })}</b>
+                      {' · '}
+                      {onTrack.slice(0, 3).map((p) => p.project).join(', ')}
+                      {onTrack.length > 3 ? ` +${onTrack.length - 3}` : ''}
+                    </span>
+                  </div>
                 )}
               </div>
             )}

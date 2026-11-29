@@ -29,6 +29,7 @@ import {
   fmtRateSafe,
   fmtShortDate,
   hasActiveSharedFilters,
+  hasDistinctRawName,
   matchesSharedFilters,
   paginateSlice,
   type PageSizeOption,
@@ -601,7 +602,7 @@ export function StabilityWorkspace(props: StabilityWorkspaceProps) {
                               <td>
                                 <div className="pj-case-display">{c.displayName}</div>
                                 <div className="pj-case-title">
-                                  {c.name} · {c.testCaseId}
+                                  {hasDistinctRawName(c.displayName, c.name) ? `${c.name} · ${c.testCaseId}` : c.testCaseId}
                                 </div>
                               </td>
                               <td>{dimDisp}</td>

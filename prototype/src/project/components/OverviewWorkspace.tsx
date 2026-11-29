@@ -31,6 +31,7 @@ import {
   fmtRateSafe,
   fmtShortDate,
   fmtShortDateTime,
+  hasDistinctRawName,
   matchesSharedFilters,
   paginateSlice,
   type PageSizeOption,
@@ -74,6 +75,8 @@ export interface OverviewWorkspaceProps {
   onOpenCase: (item: EnrichedLeafItem, launchId: number) => void;
   onOpenDiagnostic: (launch: ProjectLaunchSummary) => void;
   onOpenGap: (gap: ReportingGapInfo) => void;
+  focusedDiagnosticLaunch?: ProjectLaunchSummary | null;
+  onClearFocusedDiagnostic?: () => void;
   viewPrefs: ViewPreferences;
   onToggleHeatmapValues: (show: boolean) => void;
   compView: 'summary' | 'history';
@@ -127,6 +130,8 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
     onOpenCase,
     onOpenDiagnostic,
     onOpenGap,
+    focusedDiagnosticLaunch,
+    onClearFocusedDiagnostic,
     viewPrefs,
     onToggleHeatmapValues,
     compView,
@@ -145,13 +150,19 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
   const { locale } = useI18n();
   const dateFmt = localeInfo(locale).format;
   const [matrixSort, setMatrixSort] = useState<MatrixSort>('delta');
-  const [feedTab, setFeedTab] = useState<FeedTab>('passed_to_failed');
+  // PL-11 (CP-08): null means "no explicit user selection yet in this context" -> auto-select first non-empty bucket;
+  // explicit clicks persist through routine data refreshes until scope or anchor changes!
+  const [userSelectedFeedTab, setUserSelectedFeedTab] = useState<FeedTab | null>(null);
   const [compPage, setCompPage] = useState(1);
   const [compPageSize, setCompPageSize] = useState<PageSizeOption>(25);
 
   useEffect(() => {
     setCompPage(1);
   }, [groupBy, matrixSort, anchorRun?.launchId, scope.id]);
+
+  useEffect(() => {
+    setUserSelectedFeedTab(null);
+  }, [scope.id, anchorRun?.launchId]);
 
   // ST-01: Timeline strictly reflects the active Window (not the entire retrieved project history!)
   const effectiveWindowQualified = windowQualifiedAsc ?? slicedQualifiedAsc;
@@ -175,11 +186,24 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
 
   const dragOriginXRef = useRef<number | null>(null);
   const suppressClickRef = useRef(false);
-  const [hoverTip, setHoverTip] = useState<{ xPct: number; yPx: number; html: { title: string; rows: Array<[string, string]>; hint: string } } | null>(null);
+  const [hoverTip, setHoverTip] = useState<{
+    xPct: number;
+    yPx: number;
+    flipLeft: boolean;
+    html: { title: string; rows: Array<{ label: string; value: string; dot?: 'rate' | 'fail' | 'neutral' }>; hint: string };
+  } | null>(null);
   const [hoveredSlotIdx, setHoveredSlotIdx] = useState<number | null>(null);
+  const [hoveredDiagKey, setHoveredDiagKey] = useState<string | null>(null);
   const [dragStartIdx, setDragStartIdx] = useState<number | null>(null);
   const [dragEndIdx, setDragEndIdx] = useState<number | null>(null);
   const svgWrapRef = useRef<HTMLDivElement>(null);
+
+  // UX-14(b): Clear any active tooltip/hover state cleanly when project, scope, window, or brush changes
+  useEffect(() => {
+    setHoverTip(null);
+    setHoveredSlotIdx(null);
+    setHoveredDiagKey(null);
+  }, [overview.project, scope.id, windowOpt, brushRange?.[0], brushRange?.[1]]);
 
   const isHistoricalAnchor = Boolean(anchorRun && currentRun && anchorRun.launchId !== currentRun.launchId);
 
@@ -308,7 +332,10 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
   }, [scopedAnchorItems]);
 
   const hasBaseline = Boolean(analysis?.baseline);
-  const effectiveFeedTab: FeedTab = !hasBaseline ? 'unknown' : feedTab;
+  const FEED_ORDER: FeedTab[] = ['passed_to_failed', 'reintroduced', 'candidate_only', 'recovered', 'slow', 'unknown'];
+  const allFeedBucketsEmpty = FEED_ORDER.every((k) => feedBuckets[k].length === 0);
+  const defaultFeedTab: FeedTab = FEED_ORDER.find((k) => feedBuckets[k].length > 0) ?? 'passed_to_failed';
+  const effectiveFeedTab: FeedTab = !hasBaseline ? 'unknown' : userSelectedFeedTab ?? defaultFeedTab;
   const activeFeedList = feedBuckets[effectiveFeedTab] ?? [];
 
   const compPagination = useMemo(
@@ -360,11 +387,14 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
       .join(' · ');
   }, [analysis]);
 
-  // Empty state if project has zero runs at all in selected scope
+  // Empty state if project has zero runs at all in selected scope (PL-02: honest "No qualified evidence" heading)
   if (!currentRun && slicedDiagnostics.length === 0) {
     return (
-      <section className="pj-panel" style={{ padding: 24 }}>
-        <h2>{t('pj.ov.noRunsTitle')}</h2>
+      <section className="pj-panel" style={{ padding: 24 }} data-testid="no-qualified-evidence-panel">
+        <span className="pj-eyebrow muted">{scope.label}</span>
+        <h2 style={{ marginTop: 4 }}>
+          {scope.cadenceConfigured ? t('pj.ov.noQualifiedEvidence') : t('pj.ov.noRunsTitle')}
+        </h2>
         <p className="pj-muted" style={{ marginTop: 6 }}>
           {t('pj.ov.noRunsDesc', { project: overview.project })}
         </p>
@@ -382,10 +412,12 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
   const plotW = W - padL - padR;
   const nSlots = timelineSlots.length;
   const isDenseTimeline = nSlots > 30;
+  // UX-14(c): inner horizontal breathing room keeps Slot-0 / Current away from Y-axes
+  const innerPadX = isDenseTimeline ? 4 : 18;
   const xAt = (i: number) => {
     if (nSlots <= 1) return padL + plotW * 0.5;
     if (nSlots === 2) return padL + plotW * (i === 0 ? 0.25 : 0.75);
-    return padL + (i / (nSlots - 1)) * plotW;
+    return padL + innerPadX + (i / (nSlots - 1)) * (plotW - innerPadX * 2);
   };
   const barW = nSlots <= 20 ? 12 : Math.max(1.8, Math.min(10, (plotW / Math.max(1, nSlots)) * 0.62));
 
@@ -438,34 +470,67 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
   // FR-08: Critical threshold line ONLY if explicitly configured by governance stream!
   const configuredCritPct = scope.criticalPassRate !== null ? Math.round(scope.criticalPassRate * 100) : null;
 
-  const segPaths: string[] = [];
-  const areaPaths: string[] = [];
-  let curSeg: Array<{ x: number; y: number }> = [];
+  const activeIds = new Set(slicedQualifiedAsc.map((r) => r.launchId));
+
+  // PL-07 / CP-05: Split trend segments by active vs outside-brush runs so muted regions never keep full-opacity line/fill
+  const segPaths: Array<{ d: string; muted: boolean }> = [];
+  const areaPaths: Array<{ d: string; muted: boolean }> = [];
+  let curSeg: Array<{ x: number; y: number; inWin: boolean }> = [];
+  const flushSeg = () => {
+    if (curSeg.length < 2) {
+      curSeg = [];
+      return;
+    }
+    // Emit contiguous sub-segments grouped by inWin status (sharing boundary vertex so the line stays continuous)
+    let runStart = 0;
+    for (let k = 1; k < curSeg.length; k += 1) {
+      const segMuted = !curSeg[k - 1].inWin || !curSeg[k].inWin;
+      const nextIsSame =
+        k + 1 < curSeg.length && (!curSeg[k].inWin || !curSeg[k + 1].inWin) === segMuted;
+      if (!nextIsSame) {
+        const sub = curSeg.slice(runStart, k + 1);
+        segPaths.push({
+          d: 'M' + sub.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' L'),
+          muted: segMuted,
+        });
+        areaPaths.push({
+          d:
+            `M${sub[0].x.toFixed(1)},${upperB} L` +
+            sub.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' L') +
+            ` L${sub[sub.length - 1].x.toFixed(1)},${upperB} Z`,
+          muted: segMuted,
+        });
+        runStart = k;
+      }
+    }
+    curSeg = [];
+  };
   timelineSlots.forEach((sl, i) => {
     if (sl.kind === 'run') {
-      curSeg.push({ x: xAt(i), y: yRate((sl.run.passRate ?? 0) * 100) });
+      curSeg.push({
+        x: xAt(i),
+        y: yRate((sl.run.passRate ?? 0) * 100),
+        inWin: activeIds.has(sl.run.launchId),
+      });
     } else {
-      if (curSeg.length > 1) {
-        segPaths.push('M' + curSeg.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' L'));
-        areaPaths.push(
-          `M${curSeg[0].x.toFixed(1)},${upperB} L` +
-            curSeg.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' L') +
-            ` L${curSeg[curSeg.length - 1].x.toFixed(1)},${upperB} Z`,
-        );
-      }
-      curSeg = [];
+      flushSeg();
     }
   });
-  if (curSeg.length > 1) {
-    segPaths.push('M' + curSeg.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' L'));
-    areaPaths.push(
-      `M${curSeg[0].x.toFixed(1)},${upperB} L` +
-        curSeg.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' L') +
-        ` L${curSeg[curSeg.length - 1].x.toFixed(1)},${upperB} Z`,
-    );
-  }
+  flushSeg();
 
-  const activeIds = new Set(slicedQualifiedAsc.map((r) => r.launchId));
+  // Compute active selection boundary divider when a brush sub-selection mutes earlier/later runs (CP-05)
+  let activeSlotRange: { firstActive: number; lastActive: number } | null = null;
+  if (brushRange && nSlots > 0) {
+    let firstActive = -1;
+    let lastActive = -1;
+    timelineSlots.forEach((sl, i) => {
+      if (sl.kind === 'run' && activeIds.has(sl.run.launchId)) {
+        if (firstActive === -1) firstActive = i;
+        lastActive = i;
+      }
+    });
+    if (firstActive !== -1) activeSlotRange = { firstActive, lastActive };
+  }
 
   // Diagnostic track markers with non-overlapping collision spacing
   const xForTs = (ts: number) => {
@@ -588,9 +653,48 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
     }
   };
 
+  // PL-02: Distinguish fresh Current pin (C) vs Overdue / Interrupted-latest Last Qualified pin (L)
+  const isLastQualifiedPin = latestStreamOverdue || latestStreamIncomplete;
+  const qualityCardEyebrow = latestStreamIncomplete
+    ? t('pj.ov.currentExecIncomplete')
+    : !currentRun
+      ? t('pj.ov.noQualifiedEvidence')
+      : latestStreamOverdue
+        ? t('pj.ov.lastQualifiedQuality')
+        : scope.cadenceConfigured
+          ? t('pj.ov.currentQuality')
+          : t('pj.ov.latestObservedQuality');
+
   return (
     <div>
-      {/* 1. CURRENT QUALIFIED SNAPSHOT STRIP (Permanently pinned — DI-01, DI-02, DI-03, PD-DI-34) */}
+      {/* PL-01: Contextual diagnostic focus banner when navigating from an interrupted Portfolio stream */}
+      {focusedDiagnosticLaunch && (
+        <div className="pj-notice danger" role="status" data-testid="focused-diagnostic-banner">
+          <span>
+            {t('pj.ov.focusedDiagBanner', {
+              id: focusedDiagnosticLaunch.launchId,
+              ran: fmtCount(focusedDiagnosticLaunch.counts.total),
+              stream: scope.label,
+            })}
+          </span>
+          <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+            <button
+              type="button"
+              className="btn btn--sm btn--primary"
+              onClick={() => onOpenDiagnostic(focusedDiagnosticLaunch)}
+            >
+              {t('pj.ov.inspectInterrupted', { id: focusedDiagnosticLaunch.launchId })}
+            </button>
+            {onClearFocusedDiagnostic && (
+              <button type="button" className="btn btn--sm" onClick={onClearFocusedDiagnostic}>
+                {t('pj.common.dismiss')}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* 1. CURRENT QUALIFIED SNAPSHOT STRIP (Permanently pinned — DI-01, DI-02, DI-03, PD-DI-34, PL-02) */}
       <section className="pj-signal-strip" aria-label={t('pj.ov.snapshotAria')}>
         {/* Coverage Cell */}
         <div className="pj-signal-coverage">
@@ -690,22 +794,24 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
           </div>
         </div>
 
-        {/* Current Test Quality Cell (Strictly pinned to currentRun — DI-01 / PD-DI-34) */}
+        {/* Current Test Quality Cell (Strictly pinned to currentRun — DI-01 / PD-DI-34 / PL-02) */}
         <article className="pj-signal-cell" data-testid="current-quality-card">
           <div>
             <div className="pj-sig-head">
-              <span className="pj-eyebrow muted">
-                {scope.cadenceConfigured ? t('pj.ov.currentQuality') : t('pj.ov.latestObservedQuality')}
-              </span>
-              <span className="pj-sig-anchor">
-                {latestStreamIncomplete && governedParity?.latestLaunchId
-                  ? `#${governedParity.latestLaunchId}`
-                  : currentRun
-                    ? latestStreamOverdue
-                      ? t('pj.ov.overdueLastKnown', { id: currentRun.launchId })
-                      : t('pj.ov.latestPin', { id: currentRun.launchId })
-                    : '—'}
-              </span>
+              <span className="pj-eyebrow muted">{qualityCardEyebrow}</span>
+              {latestStreamOverdue && currentRun ? (
+                <span className="pj-pill unknown_history" data-testid="overdue-freshness-badge">
+                  {t('coverage.overdue.label')}
+                </span>
+              ) : (
+                <span className="pj-sig-anchor">
+                  {latestStreamIncomplete && governedParity?.latestLaunchId
+                    ? `#${governedParity.latestLaunchId}`
+                    : currentRun
+                      ? t('pj.ov.latestPin', { id: currentRun.launchId })
+                      : '—'}
+                </span>
+              )}
             </div>
 
             {latestStreamIncomplete && governedParity ? (
@@ -727,10 +833,16 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                 <div className="pj-sig-lead">
                   <strong className="num">{fmtRateSafe(currentRun.passRate)}</strong>
                   <span className="pj-sig-unit num">
-                    {t('pj.ov.passedOfTotal', {
-                      passed: fmtCount(currentRun.counts.passed),
-                      total: fmtCount(currentRun.counts.total),
-                    })}
+                    {latestStreamOverdue
+                      ? t('pj.ov.overdueValueMeta', {
+                          id: currentRun.launchId,
+                          passed: fmtCount(currentRun.counts.passed),
+                          total: fmtCount(currentRun.counts.total),
+                        })
+                      : t('pj.ov.passedOfTotal', {
+                          passed: fmtCount(currentRun.counts.passed),
+                          total: fmtCount(currentRun.counts.total),
+                        })}
                   </span>
                 </div>
                 <p className="pj-sig-detail">
@@ -905,8 +1017,8 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                 {t('pj.tl.failedCases')}
               </span>
               <span className="pj-legend-item">
-                <i className="pj-pin c">C</i>
-                {t('pj.tl.current')}
+                <i className={`pj-pin ${isLastQualifiedPin ? 'l' : 'c'}`}>{isLastQualifiedPin ? 'L' : 'C'}</i>
+                {isLastQualifiedPin ? t('pj.tl.lastQualified') : t('pj.tl.current')}
               </span>
               {isHistoricalAnchor && (
                 <span className="pj-legend-item">
@@ -1051,17 +1163,19 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                       const sx = xAt(idx);
                       const sy = yRate((r.passRate ?? 0) * 100);
                       const isCur = currentRun?.launchId === r.launchId;
-                      const rows: Array<[string, string]> = [
-                        ...(scope.heterogeneous ? ([[t('pj.tl.launchName'), r.name]] as Array<[string, string]>) : []),
-                        [t('pj.tl.passRate'), fmtRateSafe(r.passRate)],
-                        [t('pj.tl.casesPfs'), `${r.counts.passed} / ${r.counts.failed} / ${r.counts.skipped}`],
-                        [t('pj.tl.wallClock'), fmtDurationMs(r.wallClockDurationMs)],
+                      const rawXPct = (sx / W) * 100;
+                      const rows: Array<{ label: string; value: string; dot?: 'rate' | 'fail' | 'neutral' }> = [
+                        ...(scope.heterogeneous ? [{ label: t('pj.tl.launchName'), value: r.name, dot: 'neutral' as const }] : []),
+                        { label: t('pj.tl.passRate'), value: fmtRateSafe(r.passRate), dot: 'rate' },
+                        { label: t('pj.tl.casesPfs'), value: `${r.counts.passed} / ${r.counts.failed} / ${r.counts.skipped}`, dot: r.counts.failed > 0 ? 'fail' : 'neutral' },
+                        { label: t('pj.tl.wallClock'), value: fmtDurationMs(r.wallClockDurationMs), dot: 'neutral' },
                       ];
                       setHoverTip({
-                        xPct: Math.min(76, Math.max(8, (sx / W) * 100)),
-                        yPx: Math.max(8, sy - 6),
+                        xPct: Math.min(96, Math.max(4, rawXPct)),
+                        yPx: Math.max(8, Math.min(upperB - 28, sy - 10)),
+                        flipLeft: rawXPct > 56,
                         html: {
-                          title: `#${r.launchId}${isCur ? ` (${t('pj.tl.current')})` : ''} · ${fmtShortDateTime(r.endTime ?? r.startTime, dateFmt)}`,
+                          title: `#${r.launchId}${isCur ? ` (${isLastQualifiedPin ? t('pj.tl.lastQualified') : t('pj.tl.current')})` : ''} · ${fmtShortDateTime(r.endTime ?? r.startTime, dateFmt)}`,
                           rows,
                           hint: t('pj.tl.hoverHint'),
                         },
@@ -1154,63 +1268,93 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                   0 {t('pj.tl.failShort')}
                 </text>
 
-                {/* Governed gap bands */}
-                {timelineSlots.map((sl, i) =>
-                  sl.kind === 'gap' ? (
-                    <g key={sl.gap.gapId} pointerEvents="none">
+                {/* Governed gap bands (CP-05: muted cleanly when outside brushed range) */}
+                {timelineSlots.map((sl, i) => {
+                  if (sl.kind !== 'gap') return null;
+                  const gapMuted =
+                    Boolean(activeSlotRange) &&
+                    (i < activeSlotRange!.firstActive || i > activeSlotRange!.lastActive);
+                  return (
+                    <g key={sl.gap.gapId} pointerEvents="none" opacity={gapMuted ? 0.28 : 1}>
                       <rect
-                        x={xAt(i) - 18}
+                        x={xAt(i) - 16}
                         y={padT}
-                        width={36}
+                        width={32}
                         height={upperB - padT}
                         fill="var(--attention-bg)"
                         opacity="0.65"
-                        rx="2"
+                        rx="3"
                       />
-                      <text x={xAt(i)} y={padT + 14} textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--attention)">
+                      <text x={xAt(i)} y={padT + 13} textAnchor="middle" fontSize="9.5" fontWeight="600" fill="var(--attention)">
                         {t('pj.tl.gapBand')}
                       </text>
                     </g>
-                  ) : null,
+                  );
+                })}
+
+                {/* CP-05: Active brush selection boundary divider */}
+                {activeSlotRange && activeSlotRange.firstActive > 0 && (
+                  <g pointerEvents="none" data-testid="timeline-active-boundary">
+                    <line
+                      x1={(xAt(activeSlotRange.firstActive - 1) + xAt(activeSlotRange.firstActive)) / 2}
+                      y1={padT - 6}
+                      x2={(xAt(activeSlotRange.firstActive - 1) + xAt(activeSlotRange.firstActive)) / 2}
+                      y2={upperB}
+                      stroke="var(--slate)"
+                      strokeWidth="1.2"
+                      strokeDasharray="3 2"
+                      opacity="0.75"
+                    />
+                  </g>
                 )}
 
-                {areaPaths.map((d, idx) => (
-                  <path key={`a${idx}`} d={d} fill="var(--slate)" opacity="0.07" pointerEvents="none" />
+                {areaPaths.map((seg, idx) => (
+                  <path
+                    key={`a${idx}`}
+                    d={seg.d}
+                    fill="var(--slate)"
+                    opacity={seg.muted ? 0.025 : 0.075}
+                    pointerEvents="none"
+                  />
                 ))}
-                {segPaths.map((d, idx) => (
+                {segPaths.map((seg, idx) => (
                   <path
                     key={`s${idx}`}
-                    d={d}
+                    d={seg.d}
                     fill="none"
                     stroke="var(--slate)"
                     strokeWidth={isDenseTimeline ? 1.5 : 2}
+                    strokeDasharray={seg.muted ? '3 3' : undefined}
+                    opacity={seg.muted ? 0.28 : 1}
                     strokeLinejoin="round"
                     strokeLinecap="round"
                     pointerEvents="none"
                   />
                 ))}
 
-                {/* Dense mode hover crosshair */}
-                {isDenseTimeline && hoveredSlotIdx !== null && timelineSlots[hoveredSlotIdx]?.kind === 'run' && (
+                {/* Unified vertical hover crosshair (both standard & dense modes — PL-07) */}
+                {hoveredSlotIdx !== null && timelineSlots[hoveredSlotIdx]?.kind === 'run' && (
                   <g pointerEvents="none">
                     <line
                       x1={xAt(hoveredSlotIdx)}
-                      y1={padT}
+                      y1={padT - 2}
                       x2={xAt(hoveredSlotIdx)}
                       y2={upperB}
                       stroke="var(--slate)"
                       strokeWidth="1"
                       strokeDasharray="2 2"
-                      opacity="0.65"
+                      opacity="0.55"
                     />
-                    <circle
-                      cx={xAt(hoveredSlotIdx)}
-                      cy={yRate(((timelineSlots[hoveredSlotIdx] as Extract<(typeof timelineSlots)[number], { kind: 'run' }>).run.passRate ?? 0) * 100)}
-                      r={4.5}
-                      fill="var(--surface)"
-                      stroke="var(--ink)"
-                      strokeWidth={2}
-                    />
+                    {isDenseTimeline && (
+                      <circle
+                        cx={xAt(hoveredSlotIdx)}
+                        cy={yRate(((timelineSlots[hoveredSlotIdx] as Extract<(typeof timelineSlots)[number], { kind: 'run' }>).run.passRate ?? 0) * 100)}
+                        r={4.5}
+                        fill="var(--surface)"
+                        stroke="var(--ink)"
+                        strokeWidth={2}
+                      />
+                    )}
                   </g>
                 )}
 
@@ -1261,9 +1405,9 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                             />
                             {isCur && (
                               <g transform={`translate(${x - 8},${y - 23})`}>
-                                <rect width="16" height="15" rx="3" fill="var(--ink)" />
+                                <rect width="16" height="15" rx="3" fill={isLastQualifiedPin ? 'var(--stale)' : 'var(--ink)'} />
                                 <text x="8" y="11" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--on-ink)">
-                                  C
+                                  {isLastQualifiedPin ? 'L' : 'C'}
                                 </text>
                               </g>
                             )}
@@ -1312,21 +1456,27 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                       tabIndex={0}
                       aria-label={`#${r.launchId} (${fmtShortDate(r.endTime ?? r.startTime, dateFmt)}): ${fmtRateSafe(r.passRate)}, ${r.counts.failed} failed`}
                       onMouseEnter={() => {
-                        const rows: Array<[string, string]> = [
-                          ...(scope.heterogeneous ? ([[t('pj.tl.launchName'), r.name]] as Array<[string, string]>) : []),
-                          [t('pj.tl.passRate'), fmtRateSafe(r.passRate)],
-                          [t('pj.tl.casesPfs'), `${r.counts.passed} / ${r.counts.failed} / ${r.counts.skipped}`],
-                          [t('pj.tl.wallClock'), fmtDurationMs(r.wallClockDurationMs)],
+                        setHoveredSlotIdx(i);
+                        const rawXPct = (x / W) * 100;
+                        const rows: Array<{ label: string; value: string; dot?: 'rate' | 'fail' | 'neutral' }> = [
+                          ...(scope.heterogeneous ? [{ label: t('pj.tl.launchName'), value: r.name, dot: 'neutral' as const }] : []),
+                          { label: t('pj.tl.passRate'), value: fmtRateSafe(r.passRate), dot: 'rate' },
+                          { label: t('pj.tl.casesPfs'), value: `${r.counts.passed} / ${r.counts.failed} / ${r.counts.skipped}`, dot: r.counts.failed > 0 ? 'fail' : 'neutral' },
+                          { label: t('pj.tl.wallClock'), value: fmtDurationMs(r.wallClockDurationMs), dot: 'neutral' },
                         ];
                         setHoverTip({
-                          xPct: Math.min(76, Math.max(8, (x / W) * 100)),
-                          yPx: Math.max(8, y - 6),
+                          xPct: Math.min(96, Math.max(4, rawXPct)),
+                          yPx: Math.max(8, Math.min(upperB - 28, y - 10)),
+                          flipLeft: rawXPct > 56,
                           html: {
-                            title: `#${r.launchId}${isCur ? ` (${t('pj.tl.current')})` : ''} · ${fmtShortDateTime(r.endTime ?? r.startTime, dateFmt)}`,
+                            title: `#${r.launchId}${isCur ? ` (${isLastQualifiedPin ? t('pj.tl.lastQualified') : t('pj.tl.current')})` : ''} · ${fmtShortDateTime(r.endTime ?? r.startTime, dateFmt)}`,
                             rows,
                             hint: t('pj.tl.hoverHint'),
                           },
                         });
+                      }}
+                      onMouseLeave={() => {
+                        setHoveredSlotIdx((prev) => (prev === i ? null : prev));
                       }}
                       onMouseDown={(e) => {
                         dragOriginXRef.current = e.clientX;
@@ -1365,19 +1515,43 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                           opacity={isCur || isAnc ? 0.85 : 0.45}
                         />
                       )}
-                      <circle
-                        cx={x}
-                        cy={y}
-                        r={isCur || isAnc ? 5.5 : isBase ? 5 : 4}
-                        fill={isCur ? 'var(--ink)' : isAnc ? 'var(--attention)' : 'var(--surface)'}
-                        stroke={isCur ? 'var(--ink)' : isAnc ? 'var(--attention)' : 'var(--slate)'}
-                        strokeWidth={isCur || isAnc ? 2.4 : 2}
-                      />
+                      {(() => {
+                        const belowCrit =
+                          configuredCritPct !== null &&
+                          r.passRate !== null &&
+                          r.passRate * 100 < configuredCritPct;
+                        return (
+                          <circle
+                            cx={x}
+                            cy={y}
+                            r={isCur || isAnc ? 5.5 : isBase ? 5 : 4}
+                            fill={
+                              isCur
+                                ? belowCrit
+                                  ? 'var(--critical)'
+                                  : 'var(--ink)'
+                                : isAnc
+                                  ? 'var(--attention)'
+                                  : 'var(--surface)'
+                            }
+                            stroke={
+                              belowCrit
+                                ? 'var(--critical)'
+                                : isCur
+                                  ? 'var(--ink)'
+                                  : isAnc
+                                    ? 'var(--attention)'
+                                    : 'var(--slate)'
+                            }
+                            strokeWidth={isCur || isAnc || belowCrit ? 2.4 : 2}
+                          />
+                        );
+                      })()}
                       {isCur && (
                         <g transform={`translate(${x - 8},${y - 24})`}>
-                          <rect width="16" height="15" rx="3" fill="var(--ink)" />
+                          <rect width="16" height="15" rx="3" fill={isLastQualifiedPin ? 'var(--stale)' : 'var(--ink)'} />
                           <text x="8" y="11" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="var(--on-ink)">
-                            C
+                            {isLastQualifiedPin ? 'L' : 'C'}
                           </text>
                         </g>
                       )}
@@ -1414,50 +1588,110 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                   );
                 })}
 
-                {/* Diagnostic Firewall Track */}
+                {/* Diagnostic Firewall Track (PL-07 / VC-05: clean chronological dots + orthogonal active L-connector, zero diagonal wire tangle) */}
                 <line x1={padL} y1={158} x2={W - padR} y2={158} stroke="var(--line-2)" strokeWidth="1" strokeDasharray="4 3" />
-                <text x={padL} y={170} fontSize="9.5" fontWeight="660" letterSpacing="0.06em" fill="var(--ink-3)">
+                <text x={padL} y={170} fontSize="9.5" fontWeight="600" letterSpacing="0.03em" fill="var(--ink-3)">
                   {t('pj.tl.diagFirewall')}
                 </text>
 
                 {diagMarkers.length > 0 ? (
-                  diagMarkers.map((m) => {
-                    const fill =
-                      m.kind === 'interrupted'
-                        ? 'url(#pj-pat-rose)'
-                        : m.kind === 'gap'
-                          ? 'var(--attention-bg)'
-                          : 'url(#pj-pat-gray)';
-                    const stroke =
-                      m.kind === 'interrupted'
-                        ? 'var(--critical)'
-                        : m.kind === 'gap'
-                          ? 'var(--attention)'
-                          : 'var(--ink-3)';
-                    return (
-                      <g
-                        key={m.key}
-                        className="pj-tl-hit"
-                        role="button"
-                        tabIndex={0}
-                        aria-label={m.label}
-                        onClick={m.onClick}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            m.onClick();
-                          }
-                        }}
-                      >
-                        <line x1={m.trueX} y1={158} x2={m.cx} y2={177} stroke={stroke} strokeWidth="1" strokeDasharray="2 2" />
-                        <circle cx={m.trueX} cy={158} r="2.5" fill={stroke} />
-                        <rect x={m.cx - m.pw / 2} y={177} width={m.pw} height={22} rx="4" fill={fill} stroke={stroke} strokeWidth="1" />
-                        <text x={m.cx} y={191.5} textAnchor="middle" fontSize="10.5" fontWeight="620" fill="var(--ink)">
-                          {m.label}
-                        </text>
-                      </g>
-                    );
-                  })
+                  <>
+                    {/* Chronological timeline anchor dots on firewall line */}
+                    {diagMarkers.map((m) => {
+                      const stroke =
+                        m.kind === 'interrupted'
+                          ? 'var(--critical)'
+                          : m.kind === 'gap'
+                            ? 'var(--attention)'
+                            : 'var(--ink-3)';
+                      const activeKey =
+                        hoveredDiagKey ?? (focusedDiagnosticLaunch ? `diag:${focusedDiagnosticLaunch.launchId}` : null);
+                      const isActive = activeKey === m.key;
+                      return (
+                        <g key={`${m.key}:dot`} pointerEvents="none">
+                          {isActive && (
+                            <path
+                              d={`M ${m.trueX.toFixed(1)},158 V 167 H ${m.cx.toFixed(1)} V 177`}
+                              fill="none"
+                              stroke={stroke}
+                              strokeWidth="1.4"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          )}
+                          <line
+                            x1={m.trueX}
+                            y1={155}
+                            x2={m.trueX}
+                            y2={161}
+                            stroke={stroke}
+                            strokeWidth={isActive ? '1.6' : '1.1'}
+                            opacity={isActive ? 1 : 0.6}
+                          />
+                          <circle
+                            cx={m.trueX}
+                            cy={158}
+                            r={isActive ? 4 : 2.8}
+                            fill={stroke}
+                            stroke={isActive ? 'var(--surface)' : 'none'}
+                            strokeWidth={isActive ? 1.5 : 0}
+                          />
+                        </g>
+                      );
+                    })}
+                    {/* Interactive horizontal pill row */}
+                    {diagMarkers.map((m) => {
+                      const fill =
+                        m.kind === 'interrupted'
+                          ? 'url(#pj-pat-rose)'
+                          : m.kind === 'gap'
+                            ? 'var(--attention-bg)'
+                            : 'url(#pj-pat-gray)';
+                      const stroke =
+                        m.kind === 'interrupted'
+                          ? 'var(--critical)'
+                          : m.kind === 'gap'
+                            ? 'var(--attention)'
+                            : 'var(--ink-3)';
+                      const activeKey =
+                        hoveredDiagKey ?? (focusedDiagnosticLaunch ? `diag:${focusedDiagnosticLaunch.launchId}` : null);
+                      const isActive = activeKey === m.key;
+                      return (
+                        <g
+                          key={m.key}
+                          className="pj-tl-hit"
+                          role="button"
+                          tabIndex={0}
+                          aria-label={m.label}
+                          onMouseEnter={() => setHoveredDiagKey(m.key)}
+                          onMouseLeave={() => setHoveredDiagKey((prev) => (prev === m.key ? null : prev))}
+                          onFocus={() => setHoveredDiagKey(m.key)}
+                          onBlur={() => setHoveredDiagKey((prev) => (prev === m.key ? null : prev))}
+                          onClick={m.onClick}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              m.onClick();
+                            }
+                          }}
+                        >
+                          <rect
+                            x={m.cx - m.pw / 2}
+                            y={177}
+                            width={m.pw}
+                            height={22}
+                            rx="5"
+                            fill={fill}
+                            stroke={stroke}
+                            strokeWidth={isActive ? 1.6 : 1}
+                          />
+                          <text x={m.cx} y={191.5} textAnchor="middle" fontSize="10.5" fontWeight="600" fill="var(--ink)">
+                            {m.label}
+                          </text>
+                        </g>
+                      );
+                    })}
+                  </>
                 ) : (
                   <text x={padL} y={191} fontSize="11" fill="var(--ink-3)">
                     {t('pj.tl.noDiagnostics')}
@@ -1466,15 +1700,26 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
               </svg>
 
               {hoverTip && (
-                <div className="pj-tl-tooltip" style={{ left: `${hoverTip.xPct}%`, top: hoverTip.yPx }}>
+                <div
+                  className={`pj-tl-tooltip${hoverTip.flipLeft ? ' flip-left' : ''}`}
+                  data-testid="timeline-tooltip"
+                  style={
+                    hoverTip.flipLeft
+                      ? { right: `calc(${(100 - hoverTip.xPct).toFixed(2)}% + 22px)`, top: hoverTip.yPx }
+                      : { left: `calc(${hoverTip.xPct.toFixed(2)}% + 22px)`, top: hoverTip.yPx }
+                  }
+                >
                   <div className="tt-head">{hoverTip.html.title}</div>
-                  {hoverTip.html.rows.map(([k, v]) => (
-                    <div key={k} className="tt-row">
-                      <span>{k}</span>
-                      <b className="num">{v}</b>
+                  {hoverTip.html.rows.map((row) => (
+                    <div key={row.label} className="tt-row">
+                      <span className="tt-lbl">
+                        {row.dot && <i className={`tt-dot ${row.dot}`} aria-hidden="true" />}
+                        {row.label}
+                      </span>
+                      <b className="num">{row.value}</b>
                     </div>
                   ))}
-                  <div style={{ marginTop: 4, fontSize: 10.5, opacity: 0.78 }}>{hoverTip.html.hint}</div>
+                  <div className="tt-hint">{hoverTip.html.hint}</div>
                 </div>
               )}
             </div>
@@ -1537,10 +1782,12 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                   : analysisLoading && !analysis
                     ? t('pj.l2.loadingAnalysis')
                     : anchorRun
-                      ? t('pj.comp.summarySub', {
-                          anchor: anchorRun.launchId,
-                          baseline: analysis?.baseline ? `#${analysis.baseline.launchId}` : t('pj.common.none'),
-                        })
+                      ? analysis?.baseline
+                        ? t('pj.comp.summarySub', {
+                            anchor: anchorRun.launchId,
+                            baseline: `#${analysis.baseline.launchId}`,
+                          })
+                        : t('pj.comp.summarySubNoBase', { anchor: anchorRun.launchId })
                       : ''}
               </p>
             </div>
@@ -1657,9 +1904,16 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
               </div>
 
               {historyLoading && !historyMatrix ? (
-                <div className="pj-skel-rows" aria-busy="true">
-                  {Array.from({ length: 6 }, (_, i) => (
-                    <div key={i} className="pj-skel pj-skel-row" />
+                <div className="pj-hm-skel-grid" aria-busy="true" data-testid="history-matrix-skeleton">
+                  {Array.from({ length: 6 }, (_, rIdx) => (
+                    <div key={rIdx} className="pj-hm-skel-row">
+                      <span className="pj-skel pj-hm-skel-label" />
+                      <span className="pj-hm-skel-cells">
+                        {Array.from({ length: 8 }, (_, cIdx) => (
+                          <span key={cIdx} className="pj-skel pj-hm-skel-cell" />
+                        ))}
+                      </span>
+                    </div>
                   ))}
                 </div>
               ) : historyMatrix && historyMatrix.rows.length > 0 ? (
@@ -1689,8 +1943,11 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                     <tbody>
                       {historyMatrix.rows.map((row) => {
                         const rowSel = activeGroupValues.includes(row.key);
+                        const rowCls = [rowSel ? 'selected' : '', row.isUnattributed ? 'is-unattributed-row' : '']
+                          .filter(Boolean)
+                          .join(' ');
                         return (
-                          <tr key={row.key} className={rowSel ? 'selected' : undefined}>
+                          <tr key={row.key} className={rowCls || undefined}>
                             <td>
                               <button
                                 type="button"
@@ -2034,7 +2291,7 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                   type="button"
                   className="pj-feed-tab"
                   aria-pressed={effectiveFeedTab === tabKey}
-                  onClick={() => setFeedTab(tabKey)}
+                  onClick={() => setUserSelectedFeedTab(tabKey)}
                 >
                   {label}
                 </button>
@@ -2074,7 +2331,9 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                     {it.paramsLabel && <span className="mono pj-muted"> [{it.paramsLabel}]</span>}
                   </div>
                   <div className="pj-fi-tech">
-                    {it.name} · {it.testCaseId ?? t('pj.id.missingShort')}
+                    {hasDistinctRawName(it.displayName, it.name)
+                      ? `${it.name} · ${it.testCaseId ?? t('pj.id.missingShort')}`
+                      : (it.testCaseId ?? t('pj.id.missingShort'))}
                   </div>
                   <div className="pj-fi-meta">
                     <span className={`pj-pill ${it.lifecycle}`}>{t(`pj.lc.${it.lifecycle}`)}</span>
@@ -2098,7 +2357,14 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                 </article>
               ))
             ) : (
-              <div style={{ padding: 20, color: 'var(--ink-2)', fontSize: 12 }}>{t('pj.feed.empty')}</div>
+              <div style={{ padding: 20, color: 'var(--ink-2)', fontSize: 12 }} data-testid="feed-empty-state">
+                {hasBaseline && allFeedBucketsEmpty && anchorRun && analysis?.baseline
+                  ? t('pj.feed.allBucketsEmpty', {
+                      anchor: anchorRun.launchId,
+                      base: analysis.baseline.launchId,
+                    })
+                  : t('pj.feed.empty')}
+              </div>
             )}
           </div>
           <div className="pj-panel-foot">

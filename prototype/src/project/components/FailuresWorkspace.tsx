@@ -6,7 +6,7 @@
  * - Two coordinated charts: Failures by active dimension + Native defect classification (strictly FAILED leaves, excluding skipped auto-TI per PD-DI-05)
  * - High-density Scenario Table respecting `Table Density` (FR-05), readable names + technical ID, clickable 9x14px History Strip (honest AMBIGUOUS per FR-03), and native RP deep links
  */
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import type {
   EnrichedLeafItem,
   HistoryStripCell,
@@ -23,6 +23,7 @@ import {
   fmtCount,
   fmtDurationMs,
   fmtShortDate,
+  hasDistinctRawName,
   hasFailuresLocalFilters,
   matchesSharedFilters,
   paginateSlice,
@@ -83,7 +84,7 @@ export function HistoryStrip({
 }) {
   return (
     <div className="pj-hist-strip" role="group" aria-label={t('pj.fl.historyStripAria')}>
-      {cells.map((h) => {
+      {cells.map((h, idx) => {
         const cls =
           h.status === 'AMBIGUOUS'
             ? 'AMB'
@@ -104,29 +105,31 @@ export function HistoryStrip({
             ? `#${h.launchId} (${fmtShortDate(h.date, dateFmt)}): ${t('pj.fl.ambigCellTip', { count: h.ambiguousCount })}`
             : `#${h.launchId} (${fmtShortDate(h.date, dateFmt)}): ${h.status}${h.retryCount > 0 ? ` (${h.retryCount + 1} att.)` : ''}${h.durationMs !== null ? ` · ${fmtDurationMs(h.durationMs)}` : ''}`;
 
-        if (h.status === 'ABSENT' || h.status === 'AMBIGUOUS' || h.itemId === null) {
-          return (
+        const cellEl =
+          h.status === 'ABSENT' || h.status === 'AMBIGUOUS' || h.itemId === null ? (
             <span
-              key={h.launchId}
               className={`pj-hcell ${cls}${isCur ? ' cur' : ''}`}
               title={tip}
               aria-label={tip}
             />
+          ) : (
+            <button
+              type="button"
+              className={`pj-hcell ${cls}${isCur ? ' cur' : ''}`}
+              title={`${tip} — ${t('pj.fl.clickCellInspect')}`}
+              aria-label={tip}
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelectCell(h.launchId, h.itemId!);
+              }}
+            />
           );
-        }
 
         return (
-          <button
-            key={h.launchId}
-            type="button"
-            className={`pj-hcell ${cls}${isCur ? ' cur' : ''}`}
-            title={`${tip} — ${t('pj.fl.clickCellInspect')}`}
-            aria-label={tip}
-            onClick={(e) => {
-              e.stopPropagation();
-              onSelectCell(h.launchId, h.itemId!);
-            }}
-          />
+          <Fragment key={h.launchId}>
+            {isCur && idx > 0 && <span className="pj-hcell-sep" aria-hidden="true" />}
+            {cellEl}
+          </Fragment>
         );
       })}
     </div>
@@ -351,6 +354,7 @@ export function FailuresWorkspace(props: FailuresWorkspaceProps) {
     return [...m.entries()].sort((a, b) => b[1] - a[1]);
   }, [basePool, shared, local, groupBy]);
   const maxBar = Math.max(1, ...chartBars.map((x) => x[1]));
+  const totalChartFailures = useMemo(() => chartBars.reduce((s, [, n]) => s + n, 0), [chartBars]);
 
   const visibleFailedDefects = useMemo(() => {
     const failedOnly = visibleItems.filter((i) => i.status === 'FAILED');
@@ -602,6 +606,7 @@ export function FailuresWorkspace(props: FailuresWorkspaceProps) {
                   chartBars.slice(0, 8).map(([k, n]) => {
                     const active = (shared.attrs[groupBy] ?? []).includes(k);
                     const lbl = k === '__UNATTRIBUTED__' ? t('pj.unattributed') : k;
+                    const sharePct = totalChartFailures > 0 ? Math.round((n / totalChartFailures) * 100) : 0;
                     return (
                       <button
                         key={k}
@@ -615,7 +620,9 @@ export function FailuresWorkspace(props: FailuresWorkspaceProps) {
                         <span className="pj-hbar-track">
                           <span className="pj-hbar-fill" style={{ width: `${((n / maxBar) * 100).toFixed(1)}%` }} />
                         </span>
-                        <span className="pj-hbar-val num">{n}</span>
+                        <span className="pj-hbar-val num">
+                          {n} <small className="pj-hbar-pct">{sharePct}%</small>
+                        </span>
                       </button>
                     );
                   })
@@ -645,9 +652,10 @@ export function FailuresWorkspace(props: FailuresWorkspaceProps) {
                       />
                     ))}
                   </div>
-                  <div className="pj-defect-legend">
+                  <div className="pj-defect-legend pj-defect-legend-grid">
                     {visibleFailedDefects.subtypes.map((d) => {
                       const active = local.defect.includes(d.locator);
+                      const pct = visibleFailedDefects.total > 0 ? Math.round((d.count / visibleFailedDefects.total) * 100) : 0;
                       return (
                         <button
                           key={d.locator}
@@ -655,9 +663,14 @@ export function FailuresWorkspace(props: FailuresWorkspaceProps) {
                           className={`pj-defect-chip${active ? ' active' : ''}`}
                           onClick={() => onLocalChange({ ...local, defect: toggleInList(local.defect, d.locator) })}
                         >
-                          <span className={`pj-def-tag ${d.typeRef}`}>{d.shortName}</span>
-                          <span>{d.longName}</span>
-                          <b className="num">{d.count}</b>
+                          <span className="pj-defect-chip-left">
+                            <span className={`pj-def-tag ${d.typeRef}`}>{d.shortName}</span>
+                            <span className="pj-defect-chip-name">{d.longName}</span>
+                          </span>
+                          <span className="pj-defect-chip-stat num">
+                            <b>{d.count}</b>
+                            <small>{pct}%</small>
+                          </span>
                         </button>
                       );
                     })}
@@ -836,20 +849,46 @@ export function FailuresWorkspace(props: FailuresWorkspaceProps) {
                             }
                           }}
                         >
-                          <td>
-                            <div className="pj-case-display">
-                              {it.displayName}
-                              {it.paramsLabel && <span className="mono pj-muted"> [{it.paramsLabel}]</span>}
-                            </div>
-                            <div className="pj-case-title">
-                              {it.name} · {it.testCaseId ?? t('pj.id.missingShort')}
-                              {it.isAmbiguousInLaunch ? ` (${t('pj.id.dupCount', { n: it.launchCardinality })})` : ''}
-                            </div>
-                            {it.errorExcerpt && (
-                              <div className="pj-case-err" title={it.errorExcerpt}>
-                                {it.errorExcerpt}
-                              </div>
-                            )}
+                          <td className="pj-col-scenario">
+                            {(() => {
+                              const showRaw = hasDistinctRawName(it.displayName, it.name);
+                              const idLabel = `${it.testCaseId ?? t('pj.id.missingShort')}${it.isAmbiguousInLaunch ? ` (${t('pj.id.dupCount', { n: it.launchCardinality })})` : ''}`;
+                              const techLine = showRaw ? `${it.name} · ${idLabel}` : idLabel;
+                              if (viewPrefs.tableDensity === 'compact') {
+                                return (
+                                  <>
+                                    <div className="pj-case-display">
+                                      {it.displayName}
+                                      {it.paramsLabel && <span className="mono pj-muted"> [{it.paramsLabel}]</span>}
+                                    </div>
+                                    <div className="pj-case-sub-compact">
+                                      <span className="pj-case-title-inline" title={techLine}>
+                                        {techLine}
+                                      </span>
+                                      {it.errorExcerpt && (
+                                        <span className="pj-case-err-inline" title={it.errorExcerpt}>
+                                          · {it.errorExcerpt}
+                                        </span>
+                                      )}
+                                    </div>
+                                  </>
+                                );
+                              }
+                              return (
+                                <>
+                                  <div className="pj-case-display">
+                                    {it.displayName}
+                                    {it.paramsLabel && <span className="mono pj-muted"> [{it.paramsLabel}]</span>}
+                                  </div>
+                                  <div className="pj-case-title">{techLine}</div>
+                                  {it.errorExcerpt && (
+                                    <div className="pj-case-err" title={it.errorExcerpt}>
+                                      {it.errorExcerpt}
+                                    </div>
+                                  )}
+                                </>
+                              );
+                            })()}
                           </td>
                           <td>
                             <span className={`pj-pill ${it.lifecycle}`} title={it.lifecycleReason}>
@@ -859,7 +898,9 @@ export function FailuresWorkspace(props: FailuresWorkspaceProps) {
                               <div className="pj-grp-meta num">{it.consecutiveFailures}×</div>
                             )}
                           </td>
-                          <td>{dimVals}</td>
+                          <td className="pj-col-dim" title={dimVals}>
+                            {dimVals}
+                          </td>
                           {hasLayerCol && <td className="mono pj-muted">{layerVal}</td>}
                           {hasPrioCol && (
                             <td

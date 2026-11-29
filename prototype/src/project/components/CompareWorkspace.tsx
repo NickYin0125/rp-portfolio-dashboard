@@ -25,12 +25,15 @@ import { useI18n } from '../../i18n/provider';
 import { t } from '../../i18n/t';
 import { ExternalLink, Icon } from '../../components/primitives';
 import {
+  describeSharedFilters,
   fmtCount,
   fmtDeltaSafe,
   fmtDurationMs,
   fmtRateSafe,
   fmtShortDateTime,
   fmtSignedDurationMs,
+  hasActiveSharedFilters,
+  hasDistinctRawName,
   matchesSharedFilters,
   paginateSlice,
   type CompareLocalState,
@@ -278,6 +281,13 @@ export function CompareWorkspace(props: CompareWorkspaceProps) {
     return compareDto?.dimensions.find((d) => d.key === groupBy)?.label ?? groupBy;
   }, [compareDto, groupBy]);
 
+  const sharedActive = hasActiveSharedFilters(shared);
+  const activeSharedTokens = useMemo(() => {
+    const dimLabels: Record<string, string> = { __SUITE__: t('pj.dim.suite') };
+    for (const d of compareDto?.dimensions ?? []) dimLabels[d.key] = d.label;
+    return describeSharedFilters(shared, dimLabels, t('pj.unattributed'));
+  }, [shared, compareDto]);
+
   const renderSideItems = (
     items: LeafTestItem[],
     runId: number,
@@ -335,13 +345,27 @@ export function CompareWorkspace(props: CompareWorkspaceProps) {
     const cnt = scopedStats.matrix[bSt][cSt];
     const key = `${bSt}->${cSt}`;
     const active = compareState.matrixCell === key;
+    const microLabel =
+      cls === 'regress'
+        ? t('pj.cp.cellRegression')
+        : cls === 'recover'
+          ? t('pj.cp.cellRecovered')
+          : cls === 'persist'
+            ? t('pj.cp.cellPersistent')
+            : cls === 'skipchg'
+              ? t('pj.cp.cellSkipShift')
+              : t('pj.cp.cellStable');
+    const baseWord = t(`pj.status.${bSt.toLowerCase()}`);
+    const candWord = t(`pj.status.${cSt.toLowerCase()}`);
+    const aria = t('pj.cp.cellAria', { base: baseWord, cand: candWord, n: cnt });
     return (
       <button
         type="button"
         className={`pj-tm-cell num ${cnt === 0 ? 'zero' : cls}`}
         aria-pressed={active}
+        aria-label={aria}
         disabled={cnt === 0 && !active}
-        title={`${bSt} → ${cSt}: ${cnt}`}
+        title={`${bSt} → ${cSt}: ${cnt} (${microLabel})`}
         onClick={() =>
           onCompareStateChange({
             matrixCell: active ? null : key,
@@ -349,7 +373,8 @@ export function CompareWorkspace(props: CompareWorkspaceProps) {
           })
         }
       >
-        {fmtCount(cnt)}
+        <span className="pj-tm-cell-val">{fmtCount(cnt)}</span>
+        {cnt > 0 && <span className="pj-tm-cell-sub">{microLabel}</span>}
       </button>
     );
   };
@@ -568,8 +593,13 @@ export function CompareWorkspace(props: CompareWorkspaceProps) {
               </div>
             </div>
 
-            <div className="pj-recon-pane">
-              <span className="pj-eyebrow muted">{t('pj.cp.compareConfidence')}</span>
+            <div className="pj-recon-pane" data-testid="compare-confidence-pane">
+              <div className="pj-eyebrow-row">
+                <span className="pj-eyebrow muted">{t('pj.cp.compareConfidence')}</span>
+                <span className="pj-scope-tag" data-testid="compare-pair-scope-tag">
+                  {t('pj.cp.pairUnfiltered')}
+                </span>
+              </div>
               <div className="pj-recon-lead num">
                 <strong>{t('pj.cp.uniqueMatchesCount', { n: fmtCount(compareDto.confidence.uniqueMatchedCount) })}</strong>
                 <span className="pj-muted" style={{ fontSize: 11.5 }}>
@@ -614,14 +644,32 @@ export function CompareWorkspace(props: CompareWorkspaceProps) {
           {/* 3. B2 Result Transition Matrix + Outside-Matched-Matrix Exceptions + Changes-First Diff Table */}
           <section className="pj-panel" aria-label={t('pj.cp.matrixDiffAria')}>
             <div className="pj-transition-strip">
-              <div className="pj-tm-pane">
+              <div className="pj-tm-pane" data-testid="compare-transition-pane">
                 <div className="pj-tm-head">
-                  <h3>
-                    {t('pj.cp.transitionsTitle')}{' '}
-                    <span className="pj-muted" style={{ fontWeight: 450 }}>
-                      {t('pj.cp.uniqueMatchedParen', { n: fmtCount(scopedStats.scopedUniqueMatched) })}
-                    </span>
-                  </h3>
+                  <div className="pj-tm-title-group">
+                    <h3>
+                      {t('pj.cp.transitionsTitle')}{' '}
+                      <span className="pj-muted num" style={{ fontWeight: 450 }} data-testid="compare-matrix-count">
+                        {sharedActive
+                          ? t('pj.cp.matrixFilteredOf', {
+                              scoped: fmtCount(scopedStats.scopedUniqueMatched),
+                              total: fmtCount(compareDto.confidence.uniqueMatchedCount),
+                            })
+                          : t('pj.cp.matrixExactMatches', { n: fmtCount(scopedStats.scopedUniqueMatched) })}
+                      </span>
+                    </h3>
+                    {sharedActive && (
+                      <div className="pj-tm-filter-context" data-testid="compare-matrix-filter-context">
+                        <span className="pj-scope-tag filtered">{t('pj.cp.matrixFilteredLabel')}</span>
+                        <span className="pj-muted">{activeSharedTokens.join(' · ')}</span>
+                        {scopedStats.hiddenByShared > 0 && (
+                          <span className="pj-muted num">
+                            ({t('pj.cp.hiddenByShared', { n: fmtCount(scopedStats.hiddenByShared) })})
+                          </span>
+                        )}
+                      </div>
+                    )}
+                  </div>
                   <span>
                     {compareState.matrixCell ? (
                       <button
@@ -728,17 +776,22 @@ export function CompareWorkspace(props: CompareWorkspaceProps) {
                 </div>
 
                 {activeFilterLabel && (
-                  <button
-                    type="button"
-                    className="pj-chip"
-                    onClick={() => onCompareStateChange({ matrixCell: null, exceptionFilter: null })}
-                  >
-                    <span>{activeFilterLabel}</span>
-                    <Icon name="close" size={10} />
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      className="pj-chip"
+                      onClick={() => onCompareStateChange({ matrixCell: null, exceptionFilter: null })}
+                    >
+                      <span>{activeFilterLabel}</span>
+                      <Icon name="close" size={10} />
+                    </button>
+                    <span className="pj-muted num" style={{ fontSize: 11.5 }} data-testid="compare-selected-match-count">
+                      {t('pj.cp.selectedMatchCount', { n: fmtCount(scopedStats.visibleRows.length) })}
+                    </span>
+                  </>
                 )}
 
-                {scopedStats.hiddenByShared > 0 && (
+                {scopedStats.hiddenByShared > 0 && !sharedActive && (
                   <span className="pj-muted" style={{ fontSize: 11.5 }}>
                     ({t('pj.cp.hiddenByShared', { n: fmtCount(scopedStats.hiddenByShared) })})
                   </span>
@@ -831,7 +884,7 @@ export function CompareWorkspace(props: CompareWorkspaceProps) {
                                   )}
                                 </div>
                                 <div className="pj-case-title">
-                                  {r.name} · {r.matchBasis}
+                                  {hasDistinctRawName(r.displayName, r.name) ? `${r.name} · ${r.matchBasis}` : r.matchBasis}
                                 </div>
                               </td>
                               <td>{dimDisp}</td>
