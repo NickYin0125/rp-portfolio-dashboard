@@ -1071,7 +1071,7 @@ describe('Quality Intelligence Suite V1.1 — Independent Functional Verificatio
     expect(histToolbarMatch).toBeTruthy();
     expect(histToolbarMatch![0]).toContain('Failure share:');
     expect(histToolbarMatch![0]).toContain('Interrupted / incomplete');
-    expect(histToolbarMatch![0]).toContain('(visual scale, not threshold)');
+    expect(histToolbarMatch![0]).not.toContain('(visual scale, not threshold)');
     expect(histToolbarMatch![0]).toContain('Show numbers');
     expect(histToolbarMatch![0]).toContain('Cohort run depth');
     expect(hOv).not.toContain('class="pj-hm-legend"');

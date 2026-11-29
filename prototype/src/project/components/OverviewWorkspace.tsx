@@ -1837,7 +1837,6 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                   <span><i className="pj-hm-swatch" style={{ background: 'var(--hm-3)' }} />≤20%</span>
                   <span><i className="pj-hm-swatch" style={{ background: 'var(--hm-4)' }} />&gt;20%</span>
                   <span><i className="pj-mark incomplete" />{t('pj.hm.incomplete')}</span>
-                  <span className="pj-hm-note">{t('pj.hm.notThreshold')}</span>
                 </div>
                 <div className="pj-hm-controls">
                   <label className="pj-hm-toggle">
