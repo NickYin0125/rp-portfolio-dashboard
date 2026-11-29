@@ -1,0 +1,243 @@
+{
+  "recordedAt": "2026-11-27T11:57:28.801Z",
+  "mp4File": "PORTFOLIO_WALKTHROUGH.mp4",
+  "codec": "h264",
+  "width": 1920,
+  "height": 1080,
+  "pixFmt": "yuv420p",
+  "durationSec": 259.67,
+  "durationFormatted": "04:20",
+  "sizeBytes": 9468047,
+  "capturedSourceFrames": 2313,
+  "chapters": [
+    {
+      "id": "rp-sidebar-entry",
+      "startSec": 0,
+      "timestamp": "00:00",
+      "title": "ReportPortal Launches & Sidebar Entry",
+      "details": "Start on native ReportPortal Launches (#clearing/launches/all), hover & click top Portfolio REMOTE plugin icon (#1, menuOrder: 0), observe natural iframe load",
+      "evidenceIds": [
+        "EV-DESK-01",
+        "EV-DESK-02"
+      ]
+    },
+    {
+      "id": "exec-summary-breakdown",
+      "startSec": 13.88,
+      "timestamp": "00:14",
+      "title": "Executive Summary & Expanded Breakdown",
+      "details": "Inspect 4 Executive Summary pillars inside RP iframe and expand \"Show breakdown\" to inspect detailed per-signal counts",
+      "evidenceIds": [
+        "EV-DESK-02",
+        "EV-INT-01"
+      ]
+    },
+    {
+      "id": "projects-and-streams-tabs",
+      "startSec": 30.32,
+      "timestamp": "00:30",
+      "title": "Portfolio Table: Projects (3) & Streams (10)",
+      "details": "Scroll inside RP iframe to Portfolio table, expand risk project row inline, switch to Streams (10) tab, scroll all 10 streams, return to Projects (3)",
+      "evidenceIds": [
+        "EV-DESK-04",
+        "EV-INT-03",
+        "EV-INT-04",
+        "EV-INT-05"
+      ]
+    },
+    {
+      "id": "management-attention-hover",
+      "startSec": 58.92,
+      "timestamp": "00:59",
+      "title": "Management Attention Priority Queue",
+      "details": "Scroll to Management Attention and inspect ranked decision rows #1 risk, #2 trading, and #3 clearing on hover",
+      "evidenceIds": [
+        "EV-INT-02"
+      ]
+    },
+    {
+      "id": "panel-and-var-detail",
+      "startSec": 74.47,
+      "timestamp": "01:14",
+      "title": "ProjectPanel (risk) & VaR Engine Stream Detail",
+      "details": "Open ProjectPanel for #1 risk, inspect issues & stream cards, drill into VaR engine regression SIT (76.00%, 7-day trend, 4-color Failure Triage)",
+      "evidenceIds": [
+        "EV-INT-11",
+        "EV-INT-14"
+      ]
+    },
+    {
+      "id": "stream-excluded-interrupted-running",
+      "startSec": 103.31,
+      "timestamp": "01:43",
+      "title": "Stream Details: Excluded, Interrupted & Running",
+      "details": "Inspect CCD regression excluded launches toggle, EOD clearing batch INTERRUPTED failure, and FIX gateway live Running #4147 indicator",
+      "evidenceIds": [
+        "EV-INT-15",
+        "EV-INT-16",
+        "EV-INT-17"
+      ]
+    },
+    {
+      "id": "crossfilter-and-toolbar",
+      "startSec": 130.97,
+      "timestamp": "02:11",
+      "title": "Cross-Filtering, Filter Dropdowns, Sort & Search",
+      "details": "Return to overview, trigger Executive Summary cross-filter \"4 streams with failed test cases\", open Team/Environment/Sort controls, search, and clear filters",
+      "evidenceIds": [
+        "EV-INT-06",
+        "EV-INT-07",
+        "EV-INT-08"
+      ]
+    },
+    {
+      "id": "standalone-and-rp-drilldown",
+      "startSec": 158.87,
+      "timestamp": "02:39",
+      "title": "Full View Standalone & Native RP Launch #4121",
+      "details": "Open standalone /portfolio/ via Full view, inspect pushed ProjectPanel for risk, and drill into native ReportPortal Launch #4121 (76.00%, 25 total, 19 passed, 6 failed)",
+      "evidenceIds": [
+        "EV-DESK-05",
+        "EV-INT-11",
+        "EV-INT-18"
+      ]
+    },
+    {
+      "id": "i18n-switching",
+      "startSec": 179.43,
+      "timestamp": "02:59",
+      "title": "Internationalization (en / zh-CN / zh-HK)",
+      "details": "Switch live UI across English, Simplified Chinese (zh-CN), and Hong Kong Traditional Chinese (zh-HK) with runtime localization",
+      "evidenceIds": [
+        "EV-I18N-01",
+        "EV-I18N-02",
+        "EV-I18N-03",
+        "EV-I18N-06"
+      ]
+    },
+    {
+      "id": "responsive-viewports",
+      "startSec": 204.28,
+      "timestamp": "03:24",
+      "title": "Responsive Viewport Matrix (1920 -> 1440 -> 1280 -> 1024)",
+      "details": "Demonstrate layout adaptation across 1920x1080, 1440x900, 1280x800, and 1024x768 viewports framed at 1:1 native pixels",
+      "evidenceIds": [
+        "EV-DESK-05",
+        "EV-DESK-07",
+        "EV-RESP-01",
+        "EV-RESP-04"
+      ]
+    },
+    {
+      "id": "edge-states-dark-and-live",
+      "startSec": 225.32,
+      "timestamp": "03:45",
+      "title": "Dark Theme & Live Edge States (No Result, Stale, Signed-Out)",
+      "details": "Toggle dark theme, inspect live No qualified run (dropcopy-recon-sit), live Stale/Overdue (margin-calc-smoke-staging), and live Signed-out screen",
+      "evidenceIds": [
+        "EV-DESK-09",
+        "EV-EDGE-01",
+        "EV-EDGE-03",
+        "EV-EDGE-04"
+      ]
+    },
+    {
+      "id": "edge-state-sim-503",
+      "startSec": 248.09,
+      "timestamp": "04:08",
+      "title": "Simulated Local BFF: HTTP 503 Upstream Outage",
+      "details": "Demonstrate isolated per-project HTTP 503 outage on compiled local BFF (risk Unavailable with dashed historical last-known snapshot & Execution Unknown while clearing/trading remain healthy)",
+      "evidenceIds": [
+        "EV-EDGE-07",
+        "EV-EDGE-08"
+      ]
+    }
+  ],
+  "keyframes": [
+    {
+      "chapterId": "rp-sidebar-entry",
+      "chapterTimestamp": "00:00",
+      "sampleSec": 2.5,
+      "sampleTimestamp": "00:03",
+      "file": "evidence/video-keyframes/kf-01-rp-sidebar-entry.png"
+    },
+    {
+      "chapterId": "exec-summary-breakdown",
+      "chapterTimestamp": "00:14",
+      "sampleSec": 16.38,
+      "sampleTimestamp": "00:16",
+      "file": "evidence/video-keyframes/kf-02-exec-summary-breakdown.png"
+    },
+    {
+      "chapterId": "projects-and-streams-tabs",
+      "chapterTimestamp": "00:30",
+      "sampleSec": 32.82,
+      "sampleTimestamp": "00:33",
+      "file": "evidence/video-keyframes/kf-03-projects-and-streams-tabs.png"
+    },
+    {
+      "chapterId": "management-attention-hover",
+      "chapterTimestamp": "00:59",
+      "sampleSec": 61.42,
+      "sampleTimestamp": "01:01",
+      "file": "evidence/video-keyframes/kf-04-management-attention-hover.png"
+    },
+    {
+      "chapterId": "panel-and-var-detail",
+      "chapterTimestamp": "01:14",
+      "sampleSec": 76.97,
+      "sampleTimestamp": "01:17",
+      "file": "evidence/video-keyframes/kf-05-panel-and-var-detail.png"
+    },
+    {
+      "chapterId": "stream-excluded-interrupted-running",
+      "chapterTimestamp": "01:43",
+      "sampleSec": 105.81,
+      "sampleTimestamp": "01:46",
+      "file": "evidence/video-keyframes/kf-06-stream-excluded-interrupted-running.png"
+    },
+    {
+      "chapterId": "crossfilter-and-toolbar",
+      "chapterTimestamp": "02:11",
+      "sampleSec": 133.47,
+      "sampleTimestamp": "02:13",
+      "file": "evidence/video-keyframes/kf-07-crossfilter-and-toolbar.png"
+    },
+    {
+      "chapterId": "standalone-and-rp-drilldown",
+      "chapterTimestamp": "02:39",
+      "sampleSec": 161.37,
+      "sampleTimestamp": "02:41",
+      "file": "evidence/video-keyframes/kf-08-standalone-and-rp-drilldown.png"
+    },
+    {
+      "chapterId": "i18n-switching",
+      "chapterTimestamp": "02:59",
+      "sampleSec": 181.93,
+      "sampleTimestamp": "03:02",
+      "file": "evidence/video-keyframes/kf-09-i18n-switching.png"
+    },
+    {
+      "chapterId": "responsive-viewports",
+      "chapterTimestamp": "03:24",
+      "sampleSec": 206.78,
+      "sampleTimestamp": "03:27",
+      "file": "evidence/video-keyframes/kf-10-responsive-viewports.png"
+    },
+    {
+      "chapterId": "edge-states-dark-and-live",
+      "chapterTimestamp": "03:45",
+      "sampleSec": 227.82,
+      "sampleTimestamp": "03:48",
+      "file": "evidence/video-keyframes/kf-11-edge-states-dark-and-live.png"
+    },
+    {
+      "chapterId": "edge-state-sim-503",
+      "chapterTimestamp": "04:08",
+      "sampleSec": 250.59,
+      "sampleTimestamp": "04:11",
+      "file": "evidence/video-keyframes/kf-12-edge-state-sim-503.png"
+    }
+  ],
+  "nbFrames": 6232
+}

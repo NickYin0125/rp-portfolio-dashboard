@@ -1,0 +1,1223 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-11-27T11:41:30.551Z",
+  "browser": "Chrome/158.0.8127.89",
+  "appVersion": "0.2.0",
+  "reportPortalVersion": "26.0.7 (service-api / service-ui 5.15.6)",
+  "dataScenarios": {
+    "live-seeded-rp2607": "Live ReportPortal 26.0.7 cluster at http://rp-2607.localhost:18080 with seeded launches across clearing, risk, and trading (viewer: nick).",
+    "simulated-local-bff": "Compiled BFF (bff/dist/index.mjs) + local in-process mock ReportPortal HTTP server on ephemeral localhost ports for deterministic loading/empty/503/502/401 states."
+  },
+  "totalScreenshots": 51,
+  "automatedInteractionChecks": {
+    "embeddedIframe": {
+      "src": "http://rp-2607.localhost:18080/portfolio/?embed=rp",
+      "sandbox": "allow-same-origin allow-scripts allow-popups",
+      "rect": {
+        "x": 56,
+        "y": 0,
+        "width": 1864,
+        "height": 1080,
+        "top": 0,
+        "right": 1920,
+        "bottom": 1080,
+        "left": 56
+      },
+      "hasFullViewButton": true
+    },
+    "liveSnapshotMetrics": {
+      "header": "POST-TRADE & RISK TECHNOLOGY Portfolio overview 3 projects · 3 teams · 10 reporting streams · snapshot Today 19:39",
+      "topbar": "Portfolio / ReportPortal Live Snapshot 19:39 · just now Language English 简体中文 繁體中文 n",
+      "cols": [
+        "PROJECT HEALTH 3 of 3 projects need management action",
+        "TEST QUALITY 89.4% case pass rate Counted: 7 of 10 applicable streams · 160 test cases 4 streams with failed test cases ▼ −5.6 pp like-for-like (7 streams)",
+        "EXECUTION RELIABILITY 1 of 9 latest runs had an execution problem 1 interrupted · 1 running",
+        "REPORTING CONFIDENCE 7/10 streams current and complete 3 streams not counted 1 no qualified run 1 overdue 1 incomplete run"
+      ],
+      "mrows": [
+        "Rank 1 risk Team Market Risk TEST QUALITY Failed test cases VaR engine regression SIT 6 of 25 failed · −8.0 pp Triage 2 uninvestigated failures +2 more Run #4121 (opens ReportPortal in a new tab)",
+        "Rank 2 trading Team Equities Trading TEST QUALITY Failed test cases Algo pricing engine Pre-Prod 5 of 20 failed · −20.0 pp Triage 2 uninvestigated failures +1 more Run #4153 (opens ReportPortal in a new tab)",
+        "Rank 3 clearing Team Clearing TEST QUALITY Failed test cases CCD regression SIT 4 of 20 failed · −10.0 pp Triage 2 uninvestigated failures +2 more Run #4105 (opens ReportPortal in a new tab)"
+      ],
+      "prows": [
+        "risk Team Market Risk Management action Failed cases · 2 streams No problems 2 of 3 current 1 overdue 84.0% 2 of 3 streams · 50 cases −6.0 pp 2 down",
+        "trading Team Equities Trading Management action Failed cases · 1 stream No problems 3 of 4 current 1 no qualified run 92.3% 3 of 4 streams · 65 cases −6.2 pp 1 down",
+        "clearing Team Clearing Management action Failed cases · 1 stream Interrupted 2 of 3 current 1 incomplete run 91.1% 2 of 3 streams · 45 cases −4.4 pp 1 down"
+      ]
+    },
+    "mgmtFocusVisible": {
+      "activeId": "mrow-risk",
+      "matchesFocusVisible": true
+    },
+    "slashSearchShortcut": true,
+    "projectPanelKeyboard": {
+      "panelFocusOnOpen": "cx-title",
+      "panelPushClass": true,
+      "escClosedPanel": true,
+      "focusRestoredToId": "mrow-risk"
+    },
+    "sessionExpiryClearsData": {
+      "hasAuthCard": true,
+      "hasExec": false,
+      "authMessage": "Your ReportPortal session is no longer valid. Sign in again to reload your portfolio."
+    }
+  },
+  "evidence": [
+    {
+      "id": "EV-DESK-01",
+      "category": "desktop",
+      "file": "evidence/desktop/01-rp-launches-sidebar-1440.png",
+      "route": "/ui/#clearing/launches/all",
+      "hostContext": "rp-native",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "ReportPortal native Launches view with Portfolio REMOTE plugin icon at sidebar position #1 (menuOrder: 0)",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 158636,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Authenticate to ReportPortal 26.0.7 at /ui/",
+        "Navigate to /ui/#clearing/launches/all at 1440x900",
+        "Verify Portfolio icon sits at top of left sidebar above Dashboards and Launches"
+      ]
+    },
+    {
+      "id": "EV-DESK-02",
+      "category": "desktop",
+      "file": "evidence/desktop/02-rp-embedded-portfolio-1920.png",
+      "route": "/ui/#clearing/plugin/portfolio",
+      "hostContext": "rp-embedded",
+      "viewport": "1920x1080",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "ReportPortal REMOTE plugin iframe (/portfolio/?embed=rp) embedded inside RP shell at 1920x1080",
+      "measurements": {
+        "width": 1920,
+        "height": 1080,
+        "bytes": 213931,
+        "overflowX": 0,
+        "hostOverflowX": 0
+      },
+      "reproductionSteps": [
+        "Open /ui/#clearing/plugin/portfolio at 1920x1080",
+        "Wait for same-origin iframe /portfolio/?embed=rp to finish loading .exec and .ptable"
+      ]
+    },
+    {
+      "id": "EV-DESK-03",
+      "category": "desktop",
+      "file": "evidence/desktop/03-rp-embedded-portfolio-1440.png",
+      "route": "/ui/#clearing/plugin/portfolio",
+      "hostContext": "rp-embedded",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "ReportPortal REMOTE plugin iframe (/portfolio/?embed=rp) top fold at 1440x900",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 170666,
+        "overflowX": 0,
+        "hostOverflowX": 0
+      },
+      "reproductionSteps": [
+        "Resize viewport to 1440x900 on /ui/#clearing/plugin/portfolio",
+        "Capture top fold showing RP left rail, Portfolio topbar with Full view link, Executive Summary, and Management Attention"
+      ]
+    },
+    {
+      "id": "EV-DESK-04",
+      "category": "desktop",
+      "file": "evidence/desktop/04-rp-embedded-portfolio-scrolled-1440.png",
+      "route": "/ui/#clearing/plugin/portfolio",
+      "hostContext": "rp-embedded",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Iframe scrolled inside RP shell proving lower Portfolio Projects (3) table & filter bar inside same-origin iframe",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 192882,
+        "overflowX": 0,
+        "hostOverflowX": 0
+      },
+      "reproductionSteps": [
+        "On /ui/#clearing/plugin/portfolio at 1440x900, scroll iframe content to #portfolio",
+        "Capture lower Portfolio table and filters inside the RP iframe container"
+      ]
+    },
+    {
+      "id": "EV-DESK-05",
+      "category": "desktop",
+      "file": "evidence/desktop/05-standalone-overview-1920-vp.png",
+      "route": "/portfolio/#/",
+      "hostContext": "standalone",
+      "viewport": "1920x1080",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Standalone Portfolio Overview default state (Projects tab, light theme, English) at 1920x1080 viewport",
+      "measurements": {
+        "width": 1920,
+        "height": 1080,
+        "bytes": 206237,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Open /portfolio/ at 1920x1080 while authenticated as viewer nick"
+      ]
+    },
+    {
+      "id": "EV-DESK-06",
+      "category": "desktop",
+      "file": "evidence/desktop/06-standalone-overview-1920-full.png",
+      "route": "/portfolio/#/",
+      "hostContext": "standalone",
+      "viewport": "1920x1080",
+      "captureMode": "full-page",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Standalone Portfolio Overview full-page capture at 1920x1080",
+      "measurements": {
+        "width": 1920,
+        "height": 1390,
+        "bytes": 268061,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Open /portfolio/ at 1920x1080 and capture full document height"
+      ]
+    },
+    {
+      "id": "EV-DESK-07",
+      "category": "desktop",
+      "file": "evidence/desktop/07-standalone-overview-1440-vp.png",
+      "route": "/portfolio/#/",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Standalone Portfolio Overview default state at 1440x900 viewport",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 164631,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Open /portfolio/ at 1440x900 while authenticated as viewer nick"
+      ]
+    },
+    {
+      "id": "EV-DESK-08",
+      "category": "desktop",
+      "file": "evidence/desktop/08-standalone-overview-1440-full.png",
+      "route": "/portfolio/#/",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "full-page",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Standalone Portfolio Overview full-page capture at 1440x900",
+      "measurements": {
+        "width": 1440,
+        "height": 1390,
+        "bytes": 263890,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Open /portfolio/ at 1440x900 and capture full document height"
+      ]
+    },
+    {
+      "id": "EV-DESK-09",
+      "category": "desktop",
+      "file": "evidence/desktop/09-standalone-overview-dark-1440-full.png",
+      "route": "/portfolio/#/",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "full-page",
+      "language": "en",
+      "theme": "dark",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Standalone Portfolio Overview after toggling dark theme via topbar theme button",
+      "measurements": {
+        "width": 1440,
+        "height": 1390,
+        "bytes": 263569,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Open /portfolio/ at 1440x900",
+        "Click topbar theme toggle button (moon icon) to activate data-theme=\"dark\"",
+        "Capture full-page dark theme layout"
+      ]
+    },
+    {
+      "id": "EV-RESP-01",
+      "category": "responsive",
+      "file": "evidence/responsive/01-standalone-1280x800-vp.png",
+      "route": "/portfolio/#/",
+      "hostContext": "standalone",
+      "viewport": "1280x800",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Standalone Overview viewport at 1280x800",
+      "measurements": {
+        "width": 1280,
+        "height": 800,
+        "bytes": 149171,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Resize browser to 1280x800 and load /portfolio/"
+      ]
+    },
+    {
+      "id": "EV-RESP-02",
+      "category": "responsive",
+      "file": "evidence/responsive/02-standalone-1280x800-full.png",
+      "route": "/portfolio/#/",
+      "hostContext": "standalone",
+      "viewport": "1280x800",
+      "captureMode": "full-page",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Standalone Overview full-page at 1280x800",
+      "measurements": {
+        "width": 1280,
+        "height": 1390,
+        "bytes": 260086,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Resize browser to 1280x800, load /portfolio/, capture full document"
+      ]
+    },
+    {
+      "id": "EV-RESP-03",
+      "category": "responsive",
+      "file": "evidence/responsive/03-embedded-1280x800-vp.png",
+      "route": "/ui/#clearing/plugin/portfolio",
+      "hostContext": "rp-embedded",
+      "viewport": "1280x800",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Embedded RP Portfolio iframe at 1280x800 viewport",
+      "measurements": {
+        "width": 1280,
+        "height": 800,
+        "bytes": 134172,
+        "overflowX": 0,
+        "hostOverflowX": 0
+      },
+      "reproductionSteps": [
+        "Resize browser to 1280x800 and open /ui/#clearing/plugin/portfolio"
+      ]
+    },
+    {
+      "id": "EV-RESP-04",
+      "category": "responsive",
+      "file": "evidence/responsive/04-standalone-1024x768-vp.png",
+      "route": "/portfolio/#/",
+      "hostContext": "standalone",
+      "viewport": "1024x768",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Standalone Overview viewport at 1024x768",
+      "measurements": {
+        "width": 1024,
+        "height": 768,
+        "bytes": 112388,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Resize browser to 1024x768 and load /portfolio/"
+      ]
+    },
+    {
+      "id": "EV-RESP-05",
+      "category": "responsive",
+      "file": "evidence/responsive/05-standalone-1024x768-full.png",
+      "route": "/portfolio/#/",
+      "hostContext": "standalone",
+      "viewport": "1024x768",
+      "captureMode": "full-page",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Standalone Overview full-page at 1024x768",
+      "measurements": {
+        "width": 1024,
+        "height": 1567,
+        "bytes": 261050,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Resize browser to 1024x768, load /portfolio/, capture full document"
+      ]
+    },
+    {
+      "id": "EV-RESP-06",
+      "category": "responsive",
+      "file": "evidence/responsive/06-embedded-1024x768-vp.png",
+      "route": "/ui/#clearing/plugin/portfolio",
+      "hostContext": "rp-embedded",
+      "viewport": "1024x768",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Embedded RP Portfolio iframe at 1024x768 viewport",
+      "measurements": {
+        "width": 1024,
+        "height": 768,
+        "bytes": 121229,
+        "overflowX": 0,
+        "hostOverflowX": 0
+      },
+      "reproductionSteps": [
+        "Resize browser to 1024x768 and open /ui/#clearing/plugin/portfolio"
+      ]
+    },
+    {
+      "id": "EV-INT-01",
+      "category": "interactions",
+      "file": "evidence/interactions/01-exec-breakdown-expanded-1440.png",
+      "route": "/portfolio/#/",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Executive Summary with \"Show breakdown\" expanded across all 4 cards",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 213018,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Open /portfolio/ at 1440x900",
+        "Click \"Show breakdown\" toggle button (.exec__toggle)"
+      ]
+    },
+    {
+      "id": "EV-INT-02",
+      "category": "interactions",
+      "file": "evidence/interactions/02-mgmt-attention-hover-focus-1440.png",
+      "route": "/portfolio/#/",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Management Attention table showing keyboard :focus-visible ring on #1 risk and mouse hover state on #2 trading",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 176475,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Tab-focus #mrow-risk in Management Attention",
+        "Hover pointer over #2 trading row"
+      ]
+    },
+    {
+      "id": "EV-INT-03",
+      "category": "interactions",
+      "file": "evidence/interactions/03-projects-tab-expanded-row-1440.png",
+      "route": "/portfolio/#/?open=risk",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Portfolio table Projects (3) tab with risk project row expanded in-place displaying 3 inline stream sub-rows",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 186638,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Scroll to #portfolio",
+        "Click expand chevron (#project-risk .prow__toggle) on risk project row"
+      ]
+    },
+    {
+      "id": "EV-INT-04",
+      "category": "interactions",
+      "file": "evidence/interactions/04-streams-tab-1440-vp.png",
+      "route": "/portfolio/#/?view=streams",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Portfolio Streams (10) matrix tab scrolled into view at 1440x900",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 178157,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Click \"Streams (10)\" segmented control in #portfolio toolbar"
+      ]
+    },
+    {
+      "id": "EV-INT-05",
+      "category": "interactions",
+      "file": "evidence/interactions/05-streams-tab-1440-full.png",
+      "route": "/portfolio/#/?view=streams",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "full-page",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Portfolio Streams (10) matrix full-page showing all 3 project groups and 10 reporting streams with sparklines and freshness meters",
+      "measurements": {
+        "width": 1440,
+        "height": 2190,
+        "bytes": 415764,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Switch to Streams (10) tab and capture full-page document"
+      ]
+    },
+    {
+      "id": "EV-INT-06",
+      "category": "interactions",
+      "file": "evidence/interactions/06-filter-dropdown-team-1440.png",
+      "route": "/portfolio/#/",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Portfolio toolbar with Team multi-select filter popover open, search input, status chips, and sort select visible",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 198715,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Scroll to #portfolio",
+        "Verify \"/\" keyboard shortcut focuses search input",
+        "Click Team filter dropdown button"
+      ]
+    },
+    {
+      "id": "EV-INT-07",
+      "category": "interactions",
+      "file": "evidence/interactions/07-filter-freshness-streams-1440.png",
+      "route": "/portfolio/#/?view=streams",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Streams (10) toolbar with Freshness filter popover open, 6 display-state chips, grouping toggle, and sort select visible",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 196453,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Switch to Streams (10) view",
+        "Open Freshness filter menu popover"
+      ]
+    },
+    {
+      "id": "EV-INT-08",
+      "category": "interactions",
+      "file": "evidence/interactions/08-crossfilter-failed-cases-1440-full.png",
+      "route": "/portfolio/#/?sig=failed-cases&view=streams",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "full-page",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Cross-filtered by clicking \"4 streams with failed test cases\" in Executive Summary — active filter chip & dual-scope behavior (D6)",
+      "measurements": {
+        "width": 1440,
+        "height": 1656,
+        "bytes": 312785,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Open /portfolio/",
+        "Click \"4 streams with failed test cases\" link in Test Quality card"
+      ]
+    },
+    {
+      "id": "EV-INT-09",
+      "category": "interactions",
+      "file": "evidence/interactions/09-crossfilter-interrupted-1440-full.png",
+      "route": "/portfolio/#/?sig=interrupted&view=streams",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "full-page",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Cross-filtered by \"1 interrupted\" — narrows table to EOD clearing batch while Management Attention preserves full scope and marks hidden projects \"Not in table\"",
+      "measurements": {
+        "width": 1440,
+        "height": 1509,
+        "bytes": 321193,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Expand Executive Summary breakdown",
+        "Click \"1 interrupted\" link in Execution Reliability card"
+      ]
+    },
+    {
+      "id": "EV-INT-10",
+      "category": "interactions",
+      "file": "evidence/interactions/10-crossfilter-overdue-1440-full.png",
+      "route": "/portfolio/#/?coverage=overdue&view=streams",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "full-page",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Cross-filtered by \"1 overdue\" chip in Reporting Confidence card — shows Margin calc smoke Staging",
+      "measurements": {
+        "width": 1440,
+        "height": 1497,
+        "bytes": 319209,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Click \"1 overdue\" exclusion chip in Reporting Confidence card"
+      ]
+    },
+    {
+      "id": "EV-INT-11",
+      "category": "interactions",
+      "file": "evidence/interactions/11-panel-risk-1440.png",
+      "route": "/portfolio/#/?panel=risk",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "ProjectPanel side drawer open for risk at 1440x900 (pushed beside portfolio via cx-push)",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 254800,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Open /portfolio/ at 1440x900",
+        "Click #1 risk in Management Attention"
+      ]
+    },
+    {
+      "id": "EV-INT-12",
+      "category": "interactions",
+      "file": "evidence/interactions/12-panel-trading-1440.png",
+      "route": "/portfolio/#/?panel=trading",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "ProjectPanel side drawer open for trading showing Algo pricing Critical, FIX gateway Running #4147, and Dropcopy No result",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 251606,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Click #2 trading in Management Attention"
+      ]
+    },
+    {
+      "id": "EV-INT-13",
+      "category": "interactions",
+      "file": "evidence/interactions/13-panel-clearing-1440.png",
+      "route": "/portfolio/#/?panel=clearing",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "ProjectPanel side drawer open for clearing showing CCD regression Critical, EOD clearing batch Interrupted, and NCD settlement Healthy",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 249768,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Click #3 clearing in Management Attention"
+      ]
+    },
+    {
+      "id": "EV-INT-14",
+      "category": "interactions",
+      "file": "evidence/interactions/14-stream-var-engine-1440-full.png",
+      "route": "/portfolio/#/p/risk/var-engine-regression-sit",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "full-page",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "StreamDetail full-page for VaR engine regression SIT (76.00%, 7-day trend chart, 4-color Failure Triage PB/AB/SI/TI, launch ledger, provenance)",
+      "measurements": {
+        "width": 1440,
+        "height": 1659,
+        "bytes": 273829,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Navigate to /portfolio/#/p/risk/var-engine-regression-sit at 1440x900"
+      ]
+    },
+    {
+      "id": "EV-INT-15",
+      "category": "interactions",
+      "file": "evidence/interactions/15-stream-ccd-excluded-1440-full.png",
+      "route": "/portfolio/#/p/clearing/ccd-regression-sit?excluded=1",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "full-page",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "StreamDetail for CCD regression SIT with \"Show excluded launches\" toggled ON showing excluded adhoc points and ledger rows",
+      "measurements": {
+        "width": 1440,
+        "height": 1800,
+        "bytes": 286792,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Navigate to /portfolio/#/p/clearing/ccd-regression-sit",
+        "Toggle \"Show excluded launches\" switch in Qualified run history panel"
+      ]
+    },
+    {
+      "id": "EV-INT-16",
+      "category": "interactions",
+      "file": "evidence/interactions/16-stream-eod-interrupted-1440-full.png",
+      "route": "/portfolio/#/p/clearing/clearing-eod-batch-preprod",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "full-page",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "StreamDetail for EOD clearing batch Pre-Prod showing INTERRUPTED execution reliability failure and no-trend delta",
+      "measurements": {
+        "width": 1440,
+        "height": 1520,
+        "bytes": 243359,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Navigate to /portfolio/#/p/clearing/clearing-eod-batch-preprod"
+      ]
+    },
+    {
+      "id": "EV-INT-17",
+      "category": "interactions",
+      "file": "evidence/interactions/17-stream-fix-running-1440-full.png",
+      "route": "/portfolio/#/p/trading/fix-gateway-conformance-uat",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "full-page",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "StreamDetail for FIX gateway conformance UAT showing live Running #4147 progress banner alongside completed 100.00% baseline #4146",
+      "measurements": {
+        "width": 1440,
+        "height": 1623,
+        "bytes": 259293,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Navigate to /portfolio/#/p/trading/fix-gateway-conformance-uat"
+      ]
+    },
+    {
+      "id": "EV-INT-18",
+      "category": "interactions",
+      "file": "evidence/interactions/18-rp-native-launch-4121-1440.png",
+      "route": "/ui/#risk/launches/all/4121",
+      "hostContext": "rp-native",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Native ReportPortal Launch #4121 drill-down target showing matching 25 total / 19 passed / 6 failed (76.00%) and defect badges",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 64269,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Follow drill-down link from Portfolio to /ui/#risk/launches/all/4121"
+      ]
+    },
+    {
+      "id": "EV-I18N-01",
+      "category": "internationalization",
+      "file": "evidence/internationalization/01-overview-en-1440-full.png",
+      "route": "/portfolio/#/",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "full-page",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Overview full-page in locale en (<html lang=\"en\">)",
+      "measurements": {
+        "width": 1440,
+        "height": 1390,
+        "bytes": 263762,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Select locale \"en\" in topbar language selector",
+        "Capture Overview full-page"
+      ]
+    },
+    {
+      "id": "EV-I18N-04",
+      "category": "internationalization",
+      "file": "evidence/internationalization/04-panel-risk-en-1440.png",
+      "route": "/portfolio/#/?panel=risk",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "ProjectPanel for risk in locale en (<html lang=\"en\">)",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 254467,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "With locale \"en\" active, open ProjectPanel for risk"
+      ]
+    },
+    {
+      "id": "EV-I18N-02",
+      "category": "internationalization",
+      "file": "evidence/internationalization/02-overview-zh-CN-1440-full.png",
+      "route": "/portfolio/#/",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "full-page",
+      "language": "zh-CN",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Overview full-page in locale zh-CN (<html lang=\"zh-CN\">)",
+      "measurements": {
+        "width": 1440,
+        "height": 1344,
+        "bytes": 295053,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Select locale \"zh-CN\" in topbar language selector",
+        "Capture Overview full-page"
+      ]
+    },
+    {
+      "id": "EV-I18N-05",
+      "category": "internationalization",
+      "file": "evidence/internationalization/05-panel-risk-zh-CN-1440.png",
+      "route": "/portfolio/#/?panel=risk",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "zh-CN",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "ProjectPanel for risk in locale zh-CN (<html lang=\"zh-CN\">)",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 283911,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "With locale \"zh-CN\" active, open ProjectPanel for risk"
+      ]
+    },
+    {
+      "id": "EV-I18N-03",
+      "category": "internationalization",
+      "file": "evidence/internationalization/03-overview-zh-HK-1440-full.png",
+      "route": "/portfolio/#/",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "full-page",
+      "language": "zh-HK",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Overview full-page in locale zh-TW (<html lang=\"zh-HK\">)",
+      "measurements": {
+        "width": 1440,
+        "height": 1344,
+        "bytes": 308531,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Select locale \"zh-TW\" in topbar language selector",
+        "Capture Overview full-page"
+      ]
+    },
+    {
+      "id": "EV-I18N-06",
+      "category": "internationalization",
+      "file": "evidence/internationalization/06-panel-risk-zh-HK-1440.png",
+      "route": "/portfolio/#/?panel=risk",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "zh-HK",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "ProjectPanel for risk in locale zh-TW (<html lang=\"zh-HK\">)",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 296456,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "With locale \"zh-TW\" active, open ProjectPanel for risk"
+      ]
+    },
+    {
+      "id": "EV-I18N-07",
+      "category": "internationalization",
+      "file": "evidence/internationalization/07-stream-var-zh-CN-1440-full.png",
+      "route": "/portfolio/#/p/risk/var-engine-regression-sit",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "full-page",
+      "language": "zh-CN",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "StreamDetail for VaR engine regression SIT in locale zh-CN (<html lang=\"zh-CN\">)",
+      "measurements": {
+        "width": 1440,
+        "height": 1623,
+        "bytes": 296260,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Open /portfolio/#/p/risk/var-engine-regression-sit and select \"zh-CN\""
+      ]
+    },
+    {
+      "id": "EV-I18N-08",
+      "category": "internationalization",
+      "file": "evidence/internationalization/08-stream-var-zh-HK-1440-full.png",
+      "route": "/portfolio/#/p/risk/var-engine-regression-sit",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "full-page",
+      "language": "zh-HK",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "StreamDetail for VaR engine regression SIT in locale zh-TW (<html lang=\"zh-HK\">)",
+      "measurements": {
+        "width": 1440,
+        "height": 1623,
+        "bytes": 304039,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Open /portfolio/#/p/risk/var-engine-regression-sit and select \"zh-TW\""
+      ]
+    },
+    {
+      "id": "EV-EDGE-01",
+      "category": "edge-states",
+      "file": "evidence/edge-states/01-live-signed-out-1440.png",
+      "route": "/portfolio/#/",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Signed-out /portfolio/ renders Sign-in card pointing to /ui/#login with zero fallback to demo data",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 40953,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Remove localStorage.token on rp-2607 origin",
+        "Navigate to /portfolio/"
+      ]
+    },
+    {
+      "id": "EV-EDGE-02",
+      "category": "edge-states",
+      "file": "evidence/edge-states/02-live-empty-search-1440.png",
+      "route": "/portfolio/#/?q=no-matching-stream-xyz",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Empty search filter state when query matches zero projects/streams",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 140796,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Open /portfolio/",
+        "Type \"no-matching-stream-xyz\" into search box"
+      ]
+    },
+    {
+      "id": "EV-EDGE-03",
+      "category": "edge-states",
+      "file": "evidence/edge-states/03-live-no-qualified-run-1440-full.png",
+      "route": "/portfolio/#/p/trading/dropcopy-recon-sit",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "full-page",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Live \"No result\" stream detail (Dropcopy reconciliation SIT) with excluded launch automatically surfaced as sole evidence",
+      "measurements": {
+        "width": 1440,
+        "height": 1228,
+        "bytes": 150971,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Navigate to /portfolio/#/p/trading/dropcopy-recon-sit"
+      ]
+    },
+    {
+      "id": "EV-EDGE-04",
+      "category": "edge-states",
+      "file": "evidence/edge-states/04-live-stale-overdue-1440-full.png",
+      "route": "/portfolio/#/p/risk/margin-calc-smoke-staging",
+      "hostContext": "standalone",
+      "viewport": "1440x900",
+      "captureMode": "full-page",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "live-seeded-rp2607",
+      "interactionState": "Live \"Stale / Overdue\" stream detail (Margin calc smoke Staging, >38h overdue despite 100.00% last pass rate)",
+      "measurements": {
+        "width": 1440,
+        "height": 1468,
+        "bytes": 202378,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Navigate to /portfolio/#/p/risk/margin-calc-smoke-staging"
+      ]
+    },
+    {
+      "id": "EV-EDGE-05",
+      "category": "edge-states",
+      "file": "evidence/edge-states/05-sim-loading-skeleton-1440.png",
+      "route": "/portfolio/#/",
+      "hostContext": "simulated-local-bff",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "simulated-local-bff",
+      "interactionState": "Initial loading skeleton (.skel shimmer layout) captured during delayed BFF response",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 163155,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Start local compiled BFF against in-process mock RP with 3500ms /api/users delay",
+        "Navigate to /portfolio/ and capture while .skel skeleton is rendered"
+      ]
+    },
+    {
+      "id": "EV-EDGE-06",
+      "category": "edge-states",
+      "file": "evidence/edge-states/06-sim-empty-scope-1440.png",
+      "route": "/portfolio/#/",
+      "hostContext": "simulated-local-bff",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "simulated-local-bff",
+      "interactionState": "Authorized empty scope card when authenticated viewer has 0 assigned configured projects",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 46862,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Authenticate as simulated viewer with assignedProjects containing no configured portfolio projects",
+        "Navigate to /portfolio/"
+      ]
+    },
+    {
+      "id": "EV-EDGE-07",
+      "category": "edge-states",
+      "file": "evidence/edge-states/07-sim-outage-503-overview-1440-full.png",
+      "route": "/portfolio/#/",
+      "hostContext": "simulated-local-bff",
+      "viewport": "1440x900",
+      "captureMode": "full-page",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "simulated-local-bff",
+      "interactionState": "Upstream HTTP 503 outage on risk project: clearing & trading stay healthy, risk marked Unavailable with hatched Reporting Follow-up and Execution Unknown",
+      "measurements": {
+        "width": 1440,
+        "height": 1256,
+        "bytes": 216858,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Warm BFF cache/lastGood with healthy risk launches",
+        "Inject HTTP 503 on /api/v1/risk/launch in mock RP server",
+        "Reload /portfolio/"
+      ]
+    },
+    {
+      "id": "EV-EDGE-08",
+      "category": "edge-states",
+      "file": "evidence/edge-states/08-sim-outage-503-panel-1440.png",
+      "route": "/portfolio/#/?panel=risk",
+      "hostContext": "simulated-local-bff",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "simulated-local-bff",
+      "interactionState": "ProjectPanel during HTTP 503 outage showing dashed historical last-known snapshot caption (D7) and Execution: Unknown",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 227131,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "During simulated HTTP 503 outage on risk, click risk in Management Attention"
+      ]
+    },
+    {
+      "id": "EV-EDGE-09",
+      "category": "edge-states",
+      "file": "evidence/edge-states/09-sim-error-502-banner-1440.png",
+      "route": "/portfolio/#/",
+      "hostContext": "simulated-local-bff",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "simulated-local-bff",
+      "interactionState": "Global service error alert banner (.banner--unavailable) when BFF returns HTTP 502 due to /api/users failure",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 31250,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Inject HTTP 500 on mock RP /api/users (BFF responds 502)",
+        "Load /portfolio/"
+      ]
+    },
+    {
+      "id": "EV-EDGE-10",
+      "category": "edge-states",
+      "file": "evidence/edge-states/10-sim-session-expired-401-1440.png",
+      "route": "/portfolio/#/",
+      "hostContext": "simulated-local-bff",
+      "viewport": "1440x900",
+      "captureMode": "viewport",
+      "language": "en",
+      "theme": "light",
+      "dataScenario": "simulated-local-bff",
+      "interactionState": "Session expired (HTTP 401 on refresh): immediately clears previously rendered portfolio data and renders Sign-in card",
+      "measurements": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 37547,
+        "overflowX": 0
+      },
+      "reproductionSteps": [
+        "Load healthy portfolio snapshot on simulated BFF",
+        "Switch mock RP /api/users to return HTTP 401",
+        "Click topbar Refresh button and verify previous data is cleared"
+      ]
+    }
+  ]
+}

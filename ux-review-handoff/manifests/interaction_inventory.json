@@ -1,0 +1,445 @@
+{
+  "schemaVersion": "1.0",
+  "appVersion": "0.2.0",
+  "reportPortalVersion": "26.0.7 (service-api / service-ui 5.15.6)",
+  "statusTaxonomy": {
+    "implemented_and_verified": "Present in production bundle and verified in live Chrome CDP capture or automated unit/integration behavior.",
+    "partially_implemented": "Present in code or spec with documented constraints, host limitations, or unconfigured optional paths.",
+    "unimplemented": "Not present in the current application (either out of MVP read-only scope or explicitly deferred per PRODUCT_DECISIONS.md)."
+  },
+  "routesAndEndpoints": [
+    {
+      "id": "RT-01",
+      "name": "Portfolio prefix redirect",
+      "route": "GET /portfolio -> 302 /portfolio/",
+      "status": "implemented_and_verified",
+      "source": "bff/src/server.ts#L111-L120",
+      "evidence": ["live HTTP probe"]
+    },
+    {
+      "id": "RT-02",
+      "name": "Standalone Portfolio Overview",
+      "route": "/portfolio/#/",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/state/route.ts#L10-L17",
+      "evidence": ["EV-DESK-05", "EV-DESK-06", "EV-DESK-07", "EV-DESK-08"]
+    },
+    {
+      "id": "RT-03",
+      "name": "ReportPortal REMOTE plugin embedded Overview",
+      "route": "/ui/#<project>/plugin/portfolio -> iframe /portfolio/?embed=rp",
+      "status": "implemented_and_verified",
+      "source": "deploy/rp-plugin/portfolio-remote-manifest.json, bff/src/manifest.ts, bff/src/server.ts#L51-L57",
+      "evidence": ["EV-DESK-01", "EV-DESK-02", "EV-DESK-03", "EV-DESK-04"]
+    },
+    {
+      "id": "RT-04",
+      "name": "Overview URL-encoded filter, view, sort, expanded-row, and drawer state",
+      "route": "/portfolio/#/?view=streams&sig=...&coverage=...&health=...&pstatus=...&team=...&project=...&env=...&stream=...&freshness=...&q=...&group=...&sort=...&psort=...&open=...&panel=...",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/state/route.ts#L93-L131",
+      "evidence": ["EV-INT-03", "EV-INT-04", "EV-INT-08", "EV-INT-09", "EV-INT-10", "EV-INT-11"]
+    },
+    {
+      "id": "RT-05",
+      "name": "Stream Detail route",
+      "route": "/portfolio/#/p/<project>/<streamId>[?excluded=1&run=<launchId>]",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/state/route.ts#L15-L22, prototype/src/views/StreamView.tsx",
+      "evidence": ["EV-INT-14", "EV-INT-15", "EV-INT-16", "EV-INT-17", "EV-EDGE-03", "EV-EDGE-04"]
+    },
+    {
+      "id": "RT-06",
+      "name": "Portal auto-login bookmark entry",
+      "route": "/portfolio/?entry=portal[&project=<slug>]",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/data/rpEntry.ts, prototype/src/App.tsx#L93-L117",
+      "notes": "When signed out outside an iframe, writes ReportPortal 5.15.6 sessionStorage['anonymousRedirectPath'] (if project hint or pf.lastProject exists) and redirects to /ui/#login with a 15s redirect-loop cooldown guard. Re-hydrates automatically via cross-tab localStorage 'storage' and document 'visibilitychange' events."
+    },
+    {
+      "id": "RT-07",
+      "name": "Read-only BFF API, health probe, and REMOTE plugin manifest",
+      "route": "GET /portfolio/api/overview[?refresh=1], GET /portfolio/healthz, GET /portfolio/rp-plugin-manifest.json",
+      "status": "implemented_and_verified",
+      "source": "bff/src/server.ts#L103-L195",
+      "notes": "Rejects non-GET/HEAD with HTTP 405; enforces Cache-Control: private, no-store and Vary: Authorization on API responses."
+    },
+    {
+      "id": "RT-08",
+      "name": "Unknown or unauthorized stream route (no existence oracle)",
+      "route": "/portfolio/#/p/<unknown-or-unassigned>/<stream>",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/views/StreamView.tsx#L73-L86",
+      "notes": "Renders identical generic 'not found / not accessible' screen with Back to overview link."
+    }
+  ],
+  "navigationAndShell": [
+    {
+      "id": "NAV-01",
+      "name": "ReportPortal native sidebar REMOTE plugin entry",
+      "control": "Sidebar link #clearing/plugin/portfolio (menuOrder: 0, position #1 above Dashboards/Launches)",
+      "status": "implemented_and_verified",
+      "source": "deploy/rp-plugin/portfolio-remote-manifest.json",
+      "evidence": ["EV-DESK-01", "EV-DESK-02"]
+    },
+    {
+      "id": "NAV-02",
+      "name": "TopBar brand home link",
+      "control": "a.brand[href='#/']",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/components/overview.tsx#L37-L47",
+      "evidence": ["EV-DESK-05"]
+    },
+    {
+      "id": "NAV-03",
+      "name": "Embedded Full View link",
+      "control": "a.fullview-link (target='_blank', strips ?embed=rp and ?entry=portal, preserves hash view/filters/panel)",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/components/overview.tsx#L68-L79, prototype/src/data/rpEntry.ts#L138-L148",
+      "evidence": ["EV-DESK-02", "EV-DESK-03"]
+    },
+    {
+      "id": "NAV-04",
+      "name": "Manual snapshot refresh",
+      "control": "TopBar refresh icon button -> GET /portfolio/api/overview?refresh=1",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/components/overview.tsx#L80-L89, prototype/src/App.tsx#L39-L73",
+      "evidence": ["EV-EDGE-10"]
+    },
+    {
+      "id": "NAV-05",
+      "name": "Light / Dark theme toggle",
+      "control": "TopBar sun/moon button -> toggles html[data-theme] and persists localStorage['portfolio.theme']",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/state/route.ts#L154-L183",
+      "evidence": ["EV-DESK-08", "EV-DESK-09"]
+    },
+    {
+      "id": "NAV-06",
+      "name": "Runtime language switcher (en / zh-CN / zh-TW->zh-HK)",
+      "control": "Native <select> inside label.lang -> updates react-intl provider, document.documentElement.lang, and localStorage['portfolio.locale'] without page reload",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/components/overview.tsx#L108-L124, prototype/src/i18n/intl.ts, prototype/src/i18n/provider.tsx",
+      "evidence": ["EV-I18N-01", "EV-I18N-02", "EV-I18N-03", "EV-I18N-04", "EV-I18N-05", "EV-I18N-06", "EV-I18N-07", "EV-I18N-08"]
+    },
+    {
+      "id": "NAV-07",
+      "name": "Skip-to-main-content accessibility link",
+      "control": "a.skip-link[href='#main'] moves focus to <main id='main' tabIndex={-1}>",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/App.tsx#L157-L159, prototype/src/styles/base.css#L87-L99"
+    },
+    {
+      "id": "NAV-08",
+      "name": "Native ReportPortal Launch & Project Launches drill-down links",
+      "control": "ExternalLink (target='_blank', rel='noopener noreferrer') -> /ui/#<project>/launches/all/<launchId> and /ui/#<project>/launches/all",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/data/rpLinks.ts, prototype/src/components/primitives.tsx#L327-L335",
+      "evidence": ["EV-INT-18"]
+    },
+    {
+      "id": "NAV-09",
+      "name": "ReportPortal 6.x (26.1+) organization-scoped deep links",
+      "control": "launchUrl/projectLaunchesUrl major(version) >= 6 && org branch",
+      "status": "partially_implemented",
+      "source": "prototype/src/data/rpLinks.ts#L11-L18",
+      "notes": "Branch exists as a documented placeholder; no org argument is currently returned by BFF or passed by UI callers because target environment is ReportPortal 5.15.6."
+    },
+    {
+      "id": "NAV-10",
+      "name": "Top-frame redirect from inside ReportPortal REMOTE iframe",
+      "control": "iframe sandbox='allow-same-origin allow-scripts allow-popups' (set by ReportPortal 5.15.6 host)",
+      "status": "partially_implemented",
+      "source": "prototype/src/data/rpEntry.ts#L27-L40, prototype/src/App.tsx#L95-L104",
+      "notes": "ReportPortal host iframe omits allow-top-navigation; Portfolio suppresses auto-redirect when embedded and opens full-view/native launch links in new tabs via allow-popups."
+    }
+  ],
+  "overviewSectionsAndControls": [
+    {
+      "id": "OV-01",
+      "name": "Executive Summary 4-column card strip (Project Health, Test Quality, Execution Reliability, Reporting Confidence)",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/components/portfolio.tsx#L94-L342",
+      "evidence": ["EV-DESK-05", "EV-DESK-07"]
+    },
+    {
+      "id": "OV-02",
+      "name": "Executive Summary Show/Hide breakdown toggle",
+      "control": "button.exec__toggle (aria-expanded, aria-controls='xb-health xb-quality xb-exec xb-reporting')",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/components/portfolio.tsx#L328-L339",
+      "evidence": ["EV-INT-01"]
+    },
+    {
+      "id": "OV-03",
+      "name": "Executive Summary cross-filtering links & exclusion chips",
+      "control": "FilterLink (.xlink, .xlink--chip) filtering Projects tab (pstatus) or Streams tab (sig, coverage) and auto-scrolling to #portfolio while preserving whole-scope summary & Management Attention (D6)",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/views/OverviewView.tsx#L100-L107, prototype/src/components/portfolio.tsx#L70-L92",
+      "evidence": ["EV-INT-08", "EV-INT-09", "EV-INT-10"]
+    },
+    {
+      "id": "OV-04",
+      "name": "Management Attention ranked decision table",
+      "control": "table.mtable grouped into Management action (cap 8 + Show all) and Reporting follow-up (cap 3 + Show all); clickable rows/project buttons open ProjectPanel, +n more pill opens ProjectPanel, external icon opens evidence run",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/components/portfolio.tsx#L388-L538",
+      "evidence": ["EV-INT-02", "EV-INT-11"]
+    },
+    {
+      "id": "OV-05",
+      "name": "Portfolio view switcher (Projects / Streams)",
+      "control": "Segmented radiogroup switching between ProjectTable (view=projects) and PortfolioMatrix (view=streams); clears opposite view's table-only filters",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/views/OverviewView.tsx#L288-L299",
+      "evidence": ["EV-INT-03", "EV-INT-04", "EV-INT-05"]
+    },
+    {
+      "id": "OV-06",
+      "name": "Projects table inline row expand/collapse & row click to ProjectPanel",
+      "control": "button.prow__toggle expands inline stream sub-rows (.psub) persisted in URL ?open=; clicking row body or pressing Enter/Space opens ProjectPanel",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/components/portfolio.tsx#L600-L798",
+      "evidence": ["EV-INT-03"]
+    },
+    {
+      "id": "OV-07",
+      "name": "Streams matrix grouping (By project / By team / Flat) and group collapse",
+      "control": "Segmented group control + button.grow__toggle collapses/expands group rows; converts to stacked cards (.scard) below 900px",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/components/overview.tsx#L284-L496, prototype/src/views/OverviewView.tsx#L410-L419",
+      "evidence": ["EV-INT-04", "EV-INT-05"]
+    },
+    {
+      "id": "OV-08",
+      "name": "Multi-select filter dropdowns (Team, Project, Environment, Stream, Freshness)",
+      "control": "FilterMenu (.fmenu) with live scoped counts, checkboxes, Clear/Done footer, outside-click & Escape dismiss",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/components/primitives.tsx#L237-L303, prototype/src/views/OverviewView.tsx#L182-L195",
+      "evidence": ["EV-INT-06", "EV-INT-07"]
+    },
+    {
+      "id": "OV-09",
+      "name": "Text search input & '/' keyboard shortcut",
+      "control": "input[type='search'] filtering project/stream/env/team substring; pressing '/' outside inputs focuses search (and opens mobile filter sheet at <=900px)",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/views/OverviewView.tsx#L155-L166, #L197-L204",
+      "evidence": ["EV-INT-06", "EV-EDGE-02"]
+    },
+    {
+      "id": "OV-10",
+      "name": "Status chips (Projects view) & Display-state chips (Streams view) + removable active chips & Clear all",
+      "control": "button.hchip (aria-pressed), button.chip (removable), button.link-btn Clear all",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/views/OverviewView.tsx#L206-L286",
+      "evidence": ["EV-INT-06", "EV-INT-07", "EV-INT-08"]
+    },
+    {
+      "id": "OV-11",
+      "name": "Sort dropdowns (Projects: priority/name/passrate/change/coverage; Streams: priority/change/passrate/age/name)",
+      "control": "Native <select> inside label.select",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/views/OverviewView.tsx#L420-L445",
+      "evidence": ["EV-INT-06", "EV-INT-07"]
+    },
+    {
+      "id": "OV-12",
+      "name": "Compact mobile filter sheet (<=900px)",
+      "control": "button.ovhead__filters toggles section#filter-sheet containing search, dropdowns, chips, Clear all, and Show N projects/streams button",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/views/OverviewView.tsx#L326-L362",
+      "notes": "Verified in CSS/JS media query <=900px; primary desktop/tablet matrix covers 1920x1080 down to 1024x768."
+    }
+  ],
+  "drawerAndDetailInteractions": [
+    {
+      "id": "DRW-01",
+      "name": "Contextual ProjectPanel drawer (push >=1400px, overlay 1100-1399px, modal with focus trap <1100px)",
+      "control": "aside.cx[role='dialog'] synced to URL ?panel=<project>; focuses #cx-title on open; Escape closes and restores focus to triggering control",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/components/ProjectPanel.tsx, prototype/src/views/OverviewView.tsx#L109-L153",
+      "evidence": ["EV-INT-11", "EV-INT-12", "EV-INT-13", "EV-EDGE-08"]
+    },
+    {
+      "id": "DTL-01",
+      "name": "StreamDetail breadcrumb, sibling stream tabs, and Escape-to-overview shortcut",
+      "control": "nav.crumbs, nav.stabs (all streams in same project sorted by priority), window keydown Escape returns to lastOverview hash",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/views/StreamView.tsx#L60-L67, #L108-L158",
+      "evidence": ["EV-INT-14", "EV-INT-15", "EV-INT-16", "EV-INT-17"]
+    },
+    {
+      "id": "DTL-02",
+      "name": "Running execution banner (IN_PROGRESS)",
+      "control": "section.panel.running with animated RunningDot, progress bar (executed / expected), failure count so far, and Watch in ReportPortal link",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/views/StreamView.tsx#L276-L301",
+      "evidence": ["EV-INT-17"]
+    },
+    {
+      "id": "DTL-03",
+      "name": "Latest vs Previous Comparable Run comparison card",
+      "control": "section.panel.compare showing 2-dp pass rates, Passed/Failed/Skipped/Total, duration, business date, launch link, and pp delta / scope-change warning",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/views/StreamView.tsx#L305-L423",
+      "evidence": ["EV-INT-14", "EV-INT-16", "EV-INT-17"]
+    },
+    {
+      "id": "DTL-04",
+      "name": "Qualified run history interactive SVG chart & Show excluded launches toggle",
+      "control": "Interactive SVG with hover tooltip, click-to-select run (?run=), ArrowLeft/ArrowRight keyboard run selection, critical threshold dashed line, and checkbox.toggle (?excluded=1)",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/views/StreamView.tsx#L449-L641",
+      "evidence": ["EV-INT-14", "EV-INT-15"]
+    },
+    {
+      "id": "DTL-05",
+      "name": "Failure Triage composition panel (PB / AB / SI / TI / ND)",
+      "control": "section.panel.failures rendered when latest.counts.failed > 0; proportional segmented bar, 5-group ReportPortal defect legend, previous-run comparison, Review launch CTA",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/views/StreamView.tsx#L649-L703",
+      "evidence": ["EV-INT-14", "EV-INT-15"]
+    },
+    {
+      "id": "DTL-06",
+      "name": "Launch ledger table & expandable Provenance details",
+      "control": "table.ltable (10-row default cap with Show more, row click/Enter selects launch and syncs with chart) + <details class='provenance'> exposing match rules, policies, and source metadata",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/views/StreamView.tsx#L707-L898",
+      "evidence": ["EV-INT-14", "EV-INT-15", "EV-INT-16"]
+    },
+    {
+      "id": "DTL-07",
+      "name": "Outage banner Retry project action",
+      "control": "button in .banner--unavailable triggers api.retryProject(project) and announces result via aria-live toast",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/views/StreamView.tsx#L160-L184, prototype/src/App.tsx#L125-L145"
+    }
+  ],
+  "edgeAndErrorStates": [
+    {
+      "id": "EDG-01",
+      "name": "Signed-out state (missing Bearer token)",
+      "status": "implemented_and_verified",
+      "dataScenario": "live-seeded-rp2607",
+      "source": "prototype/src/App.tsx#L161-L176",
+      "evidence": ["EV-EDGE-01"]
+    },
+    {
+      "id": "EDG-02",
+      "name": "Empty search / zero filter match state",
+      "status": "implemented_and_verified",
+      "dataScenario": "live-seeded-rp2607",
+      "source": "prototype/src/components/portfolio.tsx#L617-L623, prototype/src/components/overview.tsx#L311-L320",
+      "evidence": ["EV-EDGE-02"]
+    },
+    {
+      "id": "EDG-03",
+      "name": "No qualified run state (NoResult)",
+      "status": "implemented_and_verified",
+      "dataScenario": "live-seeded-rp2607",
+      "source": "prototype/src/views/StreamView.tsx#L221-L234",
+      "evidence": ["EV-EDGE-03"]
+    },
+    {
+      "id": "EDG-04",
+      "name": "Stale / overdue stream state",
+      "status": "implemented_and_verified",
+      "dataScenario": "live-seeded-rp2607",
+      "source": "prototype/src/domain/rules.ts, prototype/src/views/StreamView.tsx",
+      "evidence": ["EV-EDGE-04"]
+    },
+    {
+      "id": "EDG-05",
+      "name": "Initial loading skeleton (.skel)",
+      "status": "implemented_and_verified",
+      "dataScenario": "simulated-local-bff",
+      "source": "prototype/src/App.tsx#L189, #L236-L252",
+      "evidence": ["EV-EDGE-05"]
+    },
+    {
+      "id": "EDG-06",
+      "name": "Authenticated empty viewer scope (0 assigned configured projects)",
+      "status": "implemented_and_verified",
+      "dataScenario": "simulated-local-bff",
+      "source": "prototype/src/App.tsx#L153, #L190-L205",
+      "evidence": ["EV-EDGE-06"]
+    },
+    {
+      "id": "EDG-07",
+      "name": "Per-project upstream HTTP 503 outage with historical last-known snapshot (D7)",
+      "status": "implemented_and_verified",
+      "dataScenario": "simulated-local-bff",
+      "source": "bff/src/service.ts#L130-L151, prototype/src/components/ProjectPanel.tsx#L53-L83",
+      "evidence": ["EV-EDGE-07", "EV-EDGE-08"]
+    },
+    {
+      "id": "EDG-08",
+      "name": "Global upstream 502 / BFF service error banner",
+      "status": "implemented_and_verified",
+      "dataScenario": "simulated-local-bff",
+      "source": "bff/src/server.ts#L181-L188, prototype/src/App.tsx#L177-L188",
+      "evidence": ["EV-EDGE-09"]
+    },
+    {
+      "id": "EDG-09",
+      "name": "Session expired HTTP 401 clearing previously loaded data",
+      "status": "implemented_and_verified",
+      "dataScenario": "simulated-local-bff",
+      "source": "prototype/src/App.tsx#L59-L63",
+      "evidence": ["EV-EDGE-10"]
+    },
+    {
+      "id": "EDG-10",
+      "name": "React ErrorBoundary fallback",
+      "status": "implemented_and_verified",
+      "source": "prototype/src/components/ErrorBoundary.tsx, prototype/src/App.tsx#L206-L220",
+      "notes": "Resets automatically when window.location.hash changes."
+    },
+    {
+      "id": "EDG-11",
+      "name": "Multi-launch logical execution grouping (logical_key / ci.run_id)",
+      "status": "partially_implemented",
+      "source": "05_DATA_CONTRACT_AND_LATEST_RULES.md#L18, bff/src/config.ts#L122-L138",
+      "notes": "Specified in data contract and offline Python reference implementation; BFF streams.yaml schema does not parse a logicalKey field and live pilot relies on RP_CLIENT_JOIN/single-launch reporting."
+    }
+  ],
+  "unimplementedCapabilities": [
+    {
+      "id": "UNIMP-01",
+      "name": "Write/workflow actions (defect triage editing, issue creation, acknowledgement, owner assignment, deadlines)",
+      "status": "unimplemented",
+      "factualReference": "bff/src/server.ts#L103-L108 (GET/HEAD only, HTTP 405 otherwise); prototype/docs/PRODUCT_DECISIONS.md P7a ('suggestion, not workflow')."
+    },
+    {
+      "id": "UNIMP-02",
+      "name": "Automatic background data polling or WebSocket push updates",
+      "status": "unimplemented",
+      "factualReference": "prototype/src/App.tsx#L82-L86 only updates client-side relative timestamps every 30s; new server snapshots require clicking Refresh (?refresh=1) or reloading."
+    },
+    {
+      "id": "UNIMP-03",
+      "name": "Business-criticality weighting in project or stream ranking",
+      "status": "unimplemented",
+      "factualReference": "05_DATA_CONTRACT_AND_LATEST_RULES.md D4 and P6 explicitly specify deterministic health/impact ordering without business-criticality weights."
+    },
+    {
+      "id": "UNIMP-04",
+      "name": "Client-side data export (CSV / Excel / PDF download from UI)",
+      "status": "unimplemented",
+      "factualReference": "No export button or endpoint exists in prototype/src or bff/src."
+    },
+    {
+      "id": "UNIMP-05",
+      "name": "Custom date-range selector or historical archive query",
+      "status": "unimplemented",
+      "factualReference": "bff/src/scanner.ts scans a bounded window of recent launches (scanPageSize=100, scanMaxPages=10, scanMaxMs=12000) with no UI date picker."
+    },
+    {
+      "id": "UNIMP-06",
+      "name": "Saved filter presets or personal bookmarks within the app",
+      "status": "unimplemented",
+      "factualReference": "Filters are encoded in URL hash parameters for browser bookmarking/sharing, with no in-app saved-views UI or backend persistence."
+    }
+  ]
+}

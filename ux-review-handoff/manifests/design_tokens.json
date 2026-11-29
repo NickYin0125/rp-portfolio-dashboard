@@ -1,0 +1,222 @@
+{
+  "schemaVersion": "1.0",
+  "sourceFiles": [
+    "prototype/src/styles/tokens.css",
+    "prototype/src/styles/base.css",
+    "prototype/src/styles/overview.css",
+    "prototype/src/styles/detail.css",
+    "prototype/src/main.tsx"
+  ],
+  "themeArchitecture": {
+    "defaultScheme": "light",
+    "darkModeTriggers": [
+      "@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) }",
+      ":root[data-theme='dark']"
+    ],
+    "persistenceKey": "localStorage['portfolio.theme']",
+    "transitionSuppressionClass": "html.theme-switching (60ms during toggle)",
+    "fontLoading": [
+      "@fontsource-variable/geist (5.3.0) self-hosted via Vite bundle",
+      "@fontsource-variable/geist-mono (5.3.0) self-hosted via Vite bundle"
+    ]
+  },
+  "colorTokens": {
+    "light": {
+      "surfaceAndChrome": {
+        "--bg": "#f5f4f0",
+        "--surface": "#ffffff",
+        "--surface-2": "#fbfaf7",
+        "--sunken": "#efeee9",
+        "--line": "#e6e4dd",
+        "--line-2": "#d8d5cc",
+        "--ink": "#1b1a17",
+        "--ink-2": "#47453f",
+        "--ink-3": "#6b6860",
+        "--ink-4": "#a19e94",
+        "--on-ink": "#ffffff"
+      },
+      "semanticStatus": {
+        "--critical": "#c13a1f",
+        "--critical-bg": "#fbece7",
+        "--critical-line": "#efc3b6",
+        "--attention": "#9e5c00",
+        "--attention-glyph": "#d18a12",
+        "--attention-bg": "#fbf2e1",
+        "--attention-line": "#ecd3a1",
+        "--stale": "#50608a",
+        "--stale-bg": "#edf0f6",
+        "--stale-line": "#c9d0e2",
+        "--unknown": "#827f77",
+        "--running": "#2a62d8",
+        "--running-bg": "#eaf0fc",
+        "--healthy": "#2d7850",
+        "--healthy-bg": "#e7f2eb",
+        "--up": "#2d7850"
+      },
+      "missingDataPattern": {
+        "--hatch-a": "#e4e1d9",
+        "--hatch-b": "#f7f6f2",
+        "--hatch": "repeating-linear-gradient(135deg, var(--hatch-a) 0 3px, var(--hatch-b) 3px 7px)"
+      }
+    },
+    "dark": {
+      "surfaceAndChrome": {
+        "--bg": "#0f1011",
+        "--surface": "#17181a",
+        "--surface-2": "#1b1c1f",
+        "--sunken": "#131416",
+        "--line": "#26272b",
+        "--line-2": "#34363b",
+        "--ink": "#edece7",
+        "--ink-2": "#c3c1b9",
+        "--ink-3": "#94928a",
+        "--ink-4": "#66645e",
+        "--on-ink": "#111111"
+      },
+      "semanticStatus": {
+        "--critical": "#f26a50",
+        "--critical-bg": "rgb(242 106 80 / 0.12)",
+        "--critical-line": "rgb(242 106 80 / 0.35)",
+        "--attention": "#e6a53e",
+        "--attention-glyph": "#e6a53e",
+        "--attention-bg": "rgb(230 165 62 / 0.12)",
+        "--attention-line": "rgb(230 165 62 / 0.35)",
+        "--stale": "#9cabd2",
+        "--stale-bg": "rgb(156 171 210 / 0.12)",
+        "--stale-line": "rgb(156 171 210 / 0.35)",
+        "--unknown": "#94928a",
+        "--running": "#7aa3ff",
+        "--running-bg": "rgb(122 163 255 / 0.13)",
+        "--healthy": "#5db887",
+        "--healthy-bg": "rgb(93 184 135 / 0.12)",
+        "--up": "#5db887"
+      },
+      "missingDataPattern": {
+        "--hatch-a": "#25262a",
+        "--hatch-b": "#18191b",
+        "--hatch": "repeating-linear-gradient(135deg, var(--hatch-a) 0 3px, var(--hatch-b) 3px 7px)"
+      }
+    },
+    "defectTriageMapping": {
+      "to_investigate": "var(--attention-glyph)",
+      "product_bug": "var(--critical)",
+      "automation_bug": "var(--stale)",
+      "system_issue": "var(--ink-3)",
+      "no_defect": "var(--ink-4)"
+    },
+    "signalTagMapping": {
+      "quality": { "color": "var(--critical)", "background": "var(--critical-bg)" },
+      "execution": { "color": "var(--attention)", "background": "var(--attention-bg)" },
+      "reporting": { "color": "var(--ink-2)", "border": "1px dashed var(--ink-3)", "background": "transparent" }
+    }
+  },
+  "typography": {
+    "families": {
+      "--font (default/en)": "'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+      "--font (:lang(zh-CN))": "'Geist Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', ui-sans-serif, system-ui, sans-serif",
+      "--font (:lang(zh-HK))": "'Geist Variable', 'PingFang HK', 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans HK', 'Noto Sans TC', 'Source Han Sans HK', ui-sans-serif, system-ui, sans-serif",
+      "--mono": "'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
+    },
+    "fontFeatures": {
+      "body": "font-feature-settings: 'cv11', 'ss01'",
+      "tabularNumbers (.num)": "font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'"
+    },
+    "typeScale": [
+      { "role": "StreamDetail hero pass rate (.runcard__rate)", "size": "34px", "weight": 620, "lineHeight": "1", "letterSpacing": "-0.03em" },
+      { "role": "StreamDetail title (.dhead__title)", "size": "32px (26px <=760px)", "weight": 620, "lineHeight": "1.15", "letterSpacing": "-0.028em" },
+      { "role": "Executive Summary hero metric (.exec__n)", "size": "28px", "weight": 650, "lineHeight": "1.05", "letterSpacing": "-0.025em" },
+      { "role": "Comparison delta (.delta--lg)", "size": "26px", "weight": 600, "lineHeight": "normal", "letterSpacing": "-0.02em" },
+      { "role": "Overview page title (.ovhead h1)", "size": "22px (19px <=900px)", "weight": 650, "lineHeight": "1.45", "letterSpacing": "-0.02em" },
+      { "role": "Auth/Empty card heading (.auth-card h1)", "size": "20px", "weight": 650, "lineHeight": "1.45", "letterSpacing": "-0.015em" },
+      { "role": "ProjectPanel title (.cx__titles h2)", "size": "19px", "weight": 650, "lineHeight": "1.45", "letterSpacing": "-0.015em" },
+      { "role": "Section heading (.mgmt__head h2, .toolbar__titlebar h2, .brand__name)", "size": "15px", "weight": 650, "lineHeight": "1.45", "letterSpacing": "-0.01em" },
+      { "role": "Body / panel title / project name", "size": "14px", "weight": "400 / 650", "lineHeight": "1.45", "letterSpacing": "0 / -0.01em" },
+      { "role": "Table cells / buttons / inputs / stream names", "size": "13px", "weight": "400 / 550 / 600", "lineHeight": "1.4-1.45", "letterSpacing": "0" },
+      { "role": "Metadata / captions / chips / secondary text", "size": "12px - 12.5px", "weight": "450 - 600", "lineHeight": "1.4", "letterSpacing": "0" },
+      { "role": "Eyebrow labels / table headers / uppercase section labels", "size": "10.5px - 11.5px", "weight": "600 - 700", "lineHeight": "1.25", "letterSpacing": "0.04em - 0.06em (0.02em in :lang(zh))" }
+    ]
+  },
+  "layoutAndSpacing": {
+    "cssVariables": {
+      "--topbar-h": "56px",
+      "--page-max": "1480px",
+      "--gutter": "32px (16px at <=900px)",
+      "--cx-w": "clamp(440px, 34vw, 560px)",
+      "--toolbar-h": "dynamically measured via ResizeObserver (fallback 96px)"
+    },
+    "controlHeights": {
+      "standardButtonAndInput (.btn, .icon-btn, .search, .select, .fmenu__btn, .lang)": "34px",
+      "stateFilterChip (.hchip)": "30px (28px at <=900px)",
+      "segmentedButton (.segmented button)": "28px",
+      "activeFilterChip (.chip)": "26px",
+      "moreIssuesPill (.mmore)": "24px",
+      "rankBadge (.rank)": "22px x 22px",
+      "avatar (.avatar)": "30px x 30px"
+    },
+    "panelAndSectionSpacing": {
+      "pageBottomPadding": "48px",
+      "overviewHeaderPadding": "26px 0 16px (18px top <=900px)",
+      "execColumnPadding": "16px 20px",
+      "managementAttentionMarginTop": "22px",
+      "portfolioSectionMarginTop": "18px",
+      "detailGridGap": "16px (12-column CSS Grid)",
+      "detailPanelPadding": "18px 20px 20px (16px <=760px)"
+    }
+  },
+  "radii": {
+    "--radius": "12px",
+    "--radius-sm": "8px",
+    "--radius-xs": "5px",
+    "pill": "999px",
+    "checkboxAndTag": "4px - 6px",
+    "circle": "50%"
+  },
+  "shadowsAndFocus": {
+    "light": {
+      "--shadow-1": "0 1px 0 rgb(27 26 23 / 0.03), 0 1px 3px rgb(27 26 23 / 0.06)",
+      "--shadow-pop": "0 18px 40px -12px rgb(27 26 23 / 0.28), 0 3px 8px rgb(27 26 23 / 0.08)",
+      "--focus": "0 0 0 2px var(--bg), 0 0 0 4px var(--ink)"
+    },
+    "dark": {
+      "--shadow-1": "0 1px 0 rgb(0 0 0 / 0.3)",
+      "--shadow-pop": "0 18px 40px -12px rgb(0 0 0 / 0.7), 0 3px 8px rgb(0 0 0 / 0.4)",
+      "--focus": "0 0 0 2px var(--bg), 0 0 0 4px var(--ink)"
+    }
+  },
+  "zIndexLayers": [
+    { "layer": "Chart empty overlay (.chart__empty)", "zIndex": 1 },
+    { "layer": "History chart tooltip (.tooltip)", "zIndex": 3 },
+    { "layer": "Sticky table headers (.ptable thead th, .matrix thead th)", "zIndex": 5 },
+    { "layer": "Sticky portfolio toolbar (.toolbar)", "zIndex": 20 },
+    { "layer": "Sticky top bar (.topbar)", "zIndex": 30 },
+    { "layer": "Contextual detail panel non-modal (.cx)", "zIndex": 35 },
+    { "layer": "Filter dropdown popover (.fmenu__pop)", "zIndex": 40 },
+    { "layer": "Toast notification region (.toast-region)", "zIndex": 60 },
+    { "layer": "Modal backdrop (.cx-backdrop, <1100px)", "zIndex": 69 },
+    { "layer": "Modal contextual detail panel (.cx--modal, <1100px)", "zIndex": 70 },
+    { "layer": "Skip-to-content link (.skip-link)", "zIndex": 100 }
+  ],
+  "breakpoints": [
+    { "query": "(max-width: 1799px) when html.cx-push", "effect": "Reflows Executive Summary to 2x2 grid, compacts Management Attention columns, enables horizontal scroll on ProjectTable (min-width: 1240px)" },
+    { "query": "(min-width: 1400px) [JS useMediaQuery]", "effect": "ProjectPanel pushes page content left (html.cx-push) instead of overlaying" },
+    { "query": "(max-width: 1340px)", "effect": "Loading skeleton grid collapses from 2 columns to 1 column" },
+    { "query": "(max-width: 1240px)", "effect": "Executive Summary switches from 4 columns to 2x2 grid; Management Attention legacy card grid adjusts" },
+    { "query": "(max-width: 1180px)", "effect": "StreamDetail 12-column panels (.why, .compare, .history, .failures) span full 12 columns" },
+    { "query": "(min-width: 1100px) [JS useMediaQuery]", "effect": "ProjectPanel renders as non-modal side panel (1100-1399px overlay, >=1400px push); below 1100px renders as modal dialog with backdrop and Tab focus trap" },
+    { "query": "(max-width: 1000px)", "effect": "Streams matrix hides column 6 (sparkline); ProjectTable enables horizontal scroll (.table-scroll-x, min-width: 940px) and disables sticky thead" },
+    { "query": "(max-width: 900px) [CSS + JS useMediaQuery]", "effect": "Gutter drops 32px->16px; Executive Summary stacks 1-column; toolbar collapses into compact Filter Sheet toggle; Streams matrix switches from table to stacked cards (.scard)" },
+    { "query": "(max-width: 760px)", "effect": "StreamDetail header stacks, comparison cards stack vertically, provenance grid becomes 1 column" },
+    { "query": "(max-width: 720px)", "effect": "TopBar hides '/ ReportPortal' host suffix and relative snapshot age" },
+    { "query": "(max-width: 480px)", "effect": "TopBar hides entire snapshot metadata timestamp" }
+  ],
+  "motionAndAccessibility": {
+    "animations": [
+      "spin (0.9s linear infinite) on refresh icon while loading",
+      "ping (1.8s cubic-bezier(0,0,0.2,1) infinite) on .running-dot::after",
+      "pop (0.12s-0.15s ease-out) on filter popover and toast",
+      "shimmer (1.4s ease-in-out infinite) on .skel loading placeholders"
+    ],
+    "reducedMotion": "@media (prefers-reduced-motion: reduce) forces 0.001ms animation/transition durations, disables smooth scroll, and hides .running-dot::after pulse",
+    "nonColorEncoding": "StateGlyph pairs unique SVG geometry (diamond=Critical, triangle=Attention, clock=Stale, slashed-circle=Unavailable, dashed-circle=NoResult, dot=Healthy) with color and text label; missing data uses diagonal hatch pattern (--hatch)"
+  }
+}
