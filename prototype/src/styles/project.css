@@ -573,6 +573,20 @@
   background: var(--surface-2);
   border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
 }
+.pj-panel-head--comp {
+  align-items: flex-start;
+  flex-wrap: nowrap;
+}
+.pj-panel-head-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pj-panel-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
 .pj-panel-head h2 {
   font-size: 13.5px;
   font-weight: 630;
@@ -1235,6 +1249,25 @@
 .pj-chg-tok.flat { color: var(--ink-2); background: var(--sunken); font-weight: 540; }
 
 /* ---- Historical Component Health Matrix (B1 Heatmap) ---- */
+.pj-hm-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+.pj-hm-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
 .pj-hm-legend {
   display: flex;
   flex-wrap: wrap;

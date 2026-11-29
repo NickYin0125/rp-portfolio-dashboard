@@ -1061,6 +1061,16 @@ describe('Quality Intelligence Suite V1.1 — Independent Functional Verificatio
     expect(hOv).toContain('Cancel');
     expect(hOv).toMatch(/aria-pressed="false"[^>]*>Passed → Failed \(0\)/);
     expect(hOv).toMatch(/aria-pressed="true"[^>]*>Reintroduced \(3\)/);
+    // Stabilized Summary/History header: toggle stays inside .pj-panel-head--comp; history controls live in dedicated toolbar
+    const histHeadMatch = hOv.match(/<div class="pj-panel-head pj-panel-head--comp">[\s\S]*?<\/div><div class="pj-hm-toolbar"/);
+    expect(histHeadMatch).toBeTruthy();
+    expect(histHeadMatch![0]).toContain('data-testid="comp-view-toggle"');
+    expect(histHeadMatch![0]).not.toContain('Show numbers');
+    expect(histHeadMatch![0]).not.toContain('Cohort run depth');
+    const histToolbarMatch = hOv.match(/<div class="pj-hm-toolbar" data-testid="history-controls-toolbar">[\s\S]*?<\/div>/);
+    expect(histToolbarMatch).toBeTruthy();
+    expect(histToolbarMatch![0]).toContain('Show numbers');
+    expect(histToolbarMatch![0]).toContain('Cohort run depth');
     assertNoRawI18nKeys(hOv);
 
     // PL-11 all-empty state with valid baseline
@@ -1116,6 +1126,9 @@ describe('Quality Intelligence Suite V1.1 — Independent Functional Verificatio
     expect(hAllEmpty).toContain('data-testid="feed-empty-state"');
     expect(hAllEmpty).toContain('#4208');
     expect(hAllEmpty).toContain('#4207');
+    expect(hAllEmpty).toContain('class="pj-panel-head pj-panel-head--comp"');
+    expect(hAllEmpty).toContain('data-testid="comp-view-toggle"');
+    expect(hAllEmpty).not.toContain('data-testid="history-controls-toolbar"');
 
     // PL-08 [CP-04] + PL-09: Evidence Inspector Cohort Compare Cue, accessible tile labels, AMBIGUOUS honesty, structured metadata & Copy snippet
     const evDto: ItemEvidenceDto = {

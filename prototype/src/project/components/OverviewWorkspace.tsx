@@ -1774,8 +1774,8 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
       <div className="pj-overview-grid">
         {/* LEFT PANEL: Component Intelligence (`Summary | History` switch — B1) */}
         <section className="pj-panel" aria-label={t('pj.comp.panelAria', { dim: activeDimLabel })}>
-          <div className="pj-panel-head">
-            <div>
+          <div className="pj-panel-head pj-panel-head--comp">
+            <div className="pj-panel-head-copy">
               <h2>
                 {compView === 'history'
                   ? t('pj.comp.historyTitle', { dim: activeDimLabel })
@@ -1796,30 +1796,18 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                       : ''}
               </p>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-              {compView === 'history' && (
-                <>
-                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 11.5, color: 'var(--ink-2)', cursor: 'pointer' }}>
-                    <input
-                      type="checkbox"
-                      checked={viewPrefs.showHeatmapValues}
-                      onChange={(e) => onToggleHeatmapValues(e.target.checked)}
-                    />
-                    <span>{t('pj.comp.showValues')}</span>
-                  </label>
-                  <select
-                    className="pj-ctx-select"
-                    aria-label={t('pj.comp.cohortDepthAria')}
-                    value={historyDepth}
-                    onChange={(e) => onHistoryDepthChange(Number(e.target.value))}
-                  >
-                    <option value={12}>{t('pj.comp.depthRuns', { n: 12 })}</option>
-                    <option value={20}>{t('pj.comp.depthRuns', { n: 20 })}</option>
-                    <option value={30}>{t('pj.comp.depthRuns', { n: 30 })}</option>
-                  </select>
-                </>
+            <div className="pj-panel-head-actions">
+              {activeGroupValues.length > 0 && (
+                <button type="button" className="btn btn--sm" onClick={() => onClearSharedDim(groupBy)}>
+                  {t('pj.common.showAll')}
+                </button>
               )}
-              <div className="pj-seg" role="group" aria-label={t('pj.comp.switchAria')}>
+              <div
+                className="pj-seg"
+                role="group"
+                aria-label={t('pj.comp.switchAria')}
+                data-testid="comp-view-toggle"
+              >
                 <button
                   type="button"
                   aria-pressed={compView === 'summary'}
@@ -1835,16 +1823,31 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                   {t('pj.comp.tabHistory')}
                 </button>
               </div>
-              {activeGroupValues.length > 0 && (
-                <button type="button" className="btn btn--sm" onClick={() => onClearSharedDim(groupBy)}>
-                  {t('pj.common.showAll')}
-                </button>
-              )}
             </div>
           </div>
 
           {compView === 'history' ? (
             <>
+              <div className="pj-hm-toolbar" data-testid="history-controls-toolbar">
+                <label className="pj-hm-toggle">
+                  <input
+                    type="checkbox"
+                    checked={viewPrefs.showHeatmapValues}
+                    onChange={(e) => onToggleHeatmapValues(e.target.checked)}
+                  />
+                  <span>{t('pj.comp.showValues')}</span>
+                </label>
+                <select
+                  className="pj-ctx-select"
+                  aria-label={t('pj.comp.cohortDepthAria')}
+                  value={historyDepth}
+                  onChange={(e) => onHistoryDepthChange(Number(e.target.value))}
+                >
+                  <option value={12}>{t('pj.comp.depthRuns', { n: 12 })}</option>
+                  <option value={20}>{t('pj.comp.depthRuns', { n: 20 })}</option>
+                  <option value={30}>{t('pj.comp.depthRuns', { n: 30 })}</option>
+                </select>
+              </div>
               {/* L3 Honest Progress & Cancel Bar (§4.3) */}
               {historyLoading && (
                 <div className="pj-progress-bar-box" role="status" aria-live="polite">
