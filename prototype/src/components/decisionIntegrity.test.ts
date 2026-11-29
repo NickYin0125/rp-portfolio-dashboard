@@ -235,7 +235,7 @@ describe('RC2 targeted defect regressions (F-01, F-02, F-03, UI-01, UI-02, UI-04
     expect(html).toContain('<span class="impact-seg">−9.4 pp</span>');
   });
 
-  it('UI-04 (DI-05): CJK TopBar Live badge uses snapshot-honest 线上 / 線上 instead of 实时 / 實時', () => {
+  it('UI-04 (DI-05): CJK TopBar Live badge uses snapshot-honest 真实数据 / 真實數據 (never 实时/實時 or 线上/線上)', () => {
     const liveSnap: PortfolioSnapshot = { ...demoSnap, dataSource: 'live' };
     activateLocale('zh-CN');
     const cnHtml = renderHtml(
@@ -248,8 +248,9 @@ describe('RC2 targeted defect regressions (F-01, F-02, F-03, UI-01, UI-02, UI-04
         now: demoSnap.collectedAt,
       }),
     );
-    expect(cnHtml).toContain('>线上<');
+    expect(cnHtml).toContain('>真实数据<');
     expect(cnHtml).not.toContain('实时');
+    expect(cnHtml).not.toContain('>线上<');
 
     activateLocale('zh-TW');
     const twHtml = renderHtml(
@@ -262,8 +263,9 @@ describe('RC2 targeted defect regressions (F-01, F-02, F-03, UI-01, UI-02, UI-04
         now: demoSnap.collectedAt,
       }),
     );
-    expect(twHtml).toContain('>線上<');
+    expect(twHtml).toContain('>真實數據<');
     expect(twHtml).not.toContain('實時');
+    expect(twHtml).not.toContain('>線上<');
     activateLocale('en');
   });
 });

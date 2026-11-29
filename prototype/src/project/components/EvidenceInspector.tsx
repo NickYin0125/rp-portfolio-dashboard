@@ -22,6 +22,12 @@ import { localeInfo } from '../../i18n/intl';
 import { useI18n } from '../../i18n/provider';
 import { t } from '../../i18n/t';
 import { ExternalLink, Icon } from '../../components/primitives';
+import {
+  formatCohortTileShort,
+  formatDiagnosticExclusionReason,
+  formatLeafStatus,
+  formatReportingGapDetail,
+} from '../i18nFormat';
 import { fmtCount, fmtDurationMs, fmtShortDate, fmtShortDateTime, hasDistinctRawName } from '../state';
 
 export type InspectorTarget =
@@ -146,7 +152,8 @@ export function EvidenceInspector(props: EvidenceInspectorProps) {
                 #{target.launch.launchId} · {target.launch.name}
               </h2>
               <p className="pj-case-title">
-                {fmtShortDateTime(target.launch.startTime, dateFmt)} · {target.launch.status} ({target.launch.mode})
+                {fmtShortDateTime(target.launch.startTime, dateFmt)} · {formatLeafStatus(target.launch.status, t)} (
+                {target.launch.mode})
               </p>
             </div>
             <button type="button" className="btn btn--sm" onClick={onClose}>
@@ -159,7 +166,7 @@ export function EvidenceInspector(props: EvidenceInspectorProps) {
               <span className="pj-eyebrow" style={{ color: 'var(--critical)', display: 'block', marginBottom: 4 }}>
                 {t('pj.insp.whyExcluded')}
               </span>
-              <p style={{ fontSize: 12.5 }}>{target.launch.excludedReason ?? t('pj.insp.diagDefaultReason')}</p>
+              <p style={{ fontSize: 12.5 }}>{formatDiagnosticExclusionReason(target.launch, t)}</p>
             </div>
 
             <div className="pj-drawer-box">
@@ -170,7 +177,7 @@ export function EvidenceInspector(props: EvidenceInspectorProps) {
                 <div className="pj-kv">
                   <span>{t('pj.insp.status')}</span>
                   <strong className={target.launch.diagnosticKind === 'interrupted' ? 'pj-neg' : ''}>
-                    {target.launch.status}
+                    {formatLeafStatus(target.launch.status, t)}
                   </strong>
                 </div>
                 <div className="pj-kv">
@@ -254,7 +261,7 @@ export function EvidenceInspector(props: EvidenceInspectorProps) {
               <span className="pj-eyebrow" style={{ color: 'var(--attention)', display: 'block', marginBottom: 4 }}>
                 {t('pj.insp.gapExplanation')}
               </span>
-              <p style={{ fontSize: 12.5 }}>{target.gap.detail}</p>
+              <p style={{ fontSize: 12.5 }}>{formatReportingGapDetail(target.gap, t)}</p>
             </div>
             <div className="pj-drawer-box">
               <span className="pj-eyebrow muted" style={{ display: 'block', marginBottom: 5 }}>
@@ -341,7 +348,9 @@ export function EvidenceInspector(props: EvidenceInspectorProps) {
                 {/* Status & Native Defect Summary */}
                 <div className={`pj-drawer-box ${evidence.item.isAmbiguousInLaunch || !evidence.item.testCaseId ? 'warn' : 'wash'}`}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginBottom: 5 }}>
-                    <span className={`pj-pill ${evidence.item.status.toLowerCase()}`}>{evidence.item.status}</span>
+                    <span className={`pj-pill ${evidence.item.status.toLowerCase()}`}>
+                      {formatLeafStatus(evidence.item.status, t)}
+                    </span>
                     {evidence.item.defect && (
                       <span className={`pj-def-tag ${evidence.item.defect.typeRef}`}>
                         {evidence.item.defect.shortName} · {evidence.item.defect.longName}
@@ -415,8 +424,8 @@ export function EvidenceInspector(props: EvidenceInspectorProps) {
                         }}
                       >
                         <span className="mono" style={{ fontSize: 11.5 }}>
-                          {rec.paramsLabel ? `[${rec.paramsLabel}]` : `#${rec.itemId}`} · <b>{rec.status}</b> ·{' '}
-                          {fmtDurationMs(rec.finalDurationMs)}
+                          {rec.paramsLabel ? `[${rec.paramsLabel}]` : `#${rec.itemId}`} ·{' '}
+                          <b>{formatLeafStatus(rec.status, t)}</b> · {fmtDurationMs(rec.finalDurationMs)}
                         </span>
                         <ExternalLink
                           className="pj-rp-mini"
@@ -457,7 +466,7 @@ export function EvidenceInspector(props: EvidenceInspectorProps) {
                         }}
                       >
                         <span className="mono">
-                          {t('pj.insp.attemptNum', { n: idx + 1 })} · <b>{r.status}</b>
+                          {t('pj.insp.attemptNum', { n: idx + 1 })} · <b>{formatLeafStatus(r.status, t)}</b>
                         </span>
                         <span className="mono pj-muted">{fmtDurationMs(r.durationMs)}</span>
                       </div>
@@ -472,7 +481,8 @@ export function EvidenceInspector(props: EvidenceInspectorProps) {
                       }}
                     >
                       <span className="mono">
-                        {t('pj.insp.attemptFinal', { n: evidence.item.attemptCount })} · {evidence.item.status}
+                        {t('pj.insp.attemptFinal', { n: evidence.item.attemptCount })} ·{' '}
+                        {formatLeafStatus(evidence.item.status, t)}
                       </span>
                       <span className="mono">{fmtDurationMs(evidence.item.finalDurationMs)}</span>
                     </div>
@@ -497,7 +507,7 @@ export function EvidenceInspector(props: EvidenceInspectorProps) {
                         ) : evidence.baselineRecords[0] ? (
                           <>
                             <strong>
-                              {evidence.baselineRecords[0].status} ·{' '}
+                              {formatLeafStatus(evidence.baselineRecords[0].status, t)} ·{' '}
                               {fmtDurationMs(evidence.baselineRecords[0].finalDurationMs)}
                             </strong>
                             <ExternalLink
@@ -526,7 +536,7 @@ export function EvidenceInspector(props: EvidenceInspectorProps) {
                           {t('pj.cp.candidate')} #{evidence.launchId}
                         </span>
                         <strong>
-                          {evidence.item.status} · {fmtDurationMs(evidence.item.finalDurationMs)}
+                          {formatLeafStatus(evidence.item.status, t)} · {fmtDurationMs(evidence.item.finalDurationMs)}
                         </strong>
                         <ExternalLink
                           className="pj-rp-mini"
@@ -575,16 +585,17 @@ export function EvidenceInspector(props: EvidenceInspectorProps) {
                                     : 'P'
                                   : '';
                         const isCur = h.launchId === evidence.launchId;
+                        const statusDisp = formatLeafStatus(h.status, t);
                         const tileAria = isCur
-                          ? t('pj.insp.currentTileAria', { runId: h.launchId, status: h.status })
+                          ? t('pj.insp.currentTileAria', { runId: h.launchId, status: statusDisp })
                           : t('pj.insp.compareTileAria', {
                               runId: h.launchId,
-                              status: h.status,
+                              status: statusDisp,
                               curId: evidence.launchId,
                             });
                         const tileTitle = h.ambiguousInRun
                           ? `#${h.launchId}: ${t('pj.fl.ambigCellTip', { count: h.records.length })}${!isCur ? ` — ${tileAria}` : ''}`
-                          : `#${h.launchId} (${fmtShortDate(h.date, dateFmt)}): ${h.status}${!isCur ? ` — ${tileAria}` : ''}`;
+                          : `#${h.launchId} (${fmtShortDate(h.date, dateFmt)}): ${statusDisp}${!isCur ? ` — ${tileAria}` : ''}`;
                         return (
                           <button
                             key={h.launchId}
@@ -605,19 +616,7 @@ export function EvidenceInspector(props: EvidenceInspectorProps) {
                             }}
                           >
                             <b>#{h.launchId}</b>
-                            <span>
-                              {h.status === 'AMBIGUOUS'
-                                ? `AMB(${h.records.length})`
-                                : h.status === 'PASSED'
-                                  ? h.retryCount > 0
-                                    ? 'P*'
-                                    : 'PASS'
-                                  : h.status === 'FAILED'
-                                    ? 'FAIL'
-                                    : h.status === 'SKIPPED'
-                                      ? 'SKIP'
-                                      : '—'}
-                            </span>
+                            <span>{formatCohortTileShort(h.status, h.retryCount, h.records.length, t)}</span>
                           </button>
                         );
                       })}

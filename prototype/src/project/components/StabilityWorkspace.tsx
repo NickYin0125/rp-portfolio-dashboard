@@ -22,6 +22,11 @@ import { localeInfo } from '../../i18n/intl';
 import { useI18n } from '../../i18n/provider';
 import { t } from '../../i18n/t';
 import { ExternalLink } from '../../components/primitives';
+import {
+  formatDiagnosticExclusionReason,
+  formatLeafStatus,
+  formatReportingGapDetail,
+} from '../i18nFormat';
 import type { L3Progress } from '../api';
 import {
   fmtCount,
@@ -140,7 +145,12 @@ function LaunchDurationChart({
               strokeWidth="2"
             >
               <title>
-                #{p.launchId} ({fmtShortDate(p.date, dateFmt)}): {fmtDurationMs(p.wallClockDurationMs)} wall-clock · {fmtDurationMs(p.sumFinalAttemptMs)} final attempts
+                {t('pj.st.durPointTip', {
+                  id: p.launchId,
+                  date: fmtShortDate(p.date, dateFmt),
+                  wall: fmtDurationMs(p.wallClockDurationMs),
+                  finalSum: fmtDurationMs(p.sumFinalAttemptMs),
+                })}
               </title>
             </circle>
             {(i === 0 || i === points.length - 1 || i % 2 === 0) && (
@@ -297,7 +307,7 @@ export function StabilityWorkspace(props: StabilityWorkspaceProps) {
             : d.diagnosticKind === 'debug'
               ? t('pj.st.diagDebugTitle', { id: d.launchId })
               : t('pj.st.diagAdhocTitle', { id: d.launchId }),
-        sub: d.excludedReason ?? d.name,
+        sub: formatDiagnosticExclusionReason(d, t),
         onClick: () => onOpenDiagnostic(d),
       })),
       ...slicedGaps.map((g) => ({
@@ -305,11 +315,11 @@ export function StabilityWorkspace(props: StabilityWorkspaceProps) {
         date: g.expectedAt,
         kind: 'gap',
         title: t('pj.st.diagGapTitle', { date: fmtShortDate(g.date, dateFmt) }),
-        sub: g.detail,
+        sub: formatReportingGapDetail(g, t),
         onClick: () => onOpenGap(g),
       })),
     ].sort((a, b) => b.date.localeCompare(a.date));
-  }, [slicedDiagnostics, slicedGaps, dateFmt, onOpenDiagnostic, onOpenGap]);
+  }, [slicedDiagnostics, slicedGaps, dateFmt, locale, onOpenDiagnostic, onOpenGap]);
 
   const activeDimLabel = useMemo(() => {
     if (groupBy === '__SUITE__') return t('pj.dim.suite');
@@ -804,7 +814,7 @@ export function StabilityWorkspace(props: StabilityWorkspaceProps) {
                               <td>
                                 <div className="pj-case-display">{c.displayName}</div>
                                 <div className="pj-case-title">
-                                  {c.testCaseId} · {c.anchorStatus ?? '—'}
+                                  {c.testCaseId} · {formatLeafStatus(c.anchorStatus, t)}
                                 </div>
                               </td>
                               <td>{dimDisp}</td>

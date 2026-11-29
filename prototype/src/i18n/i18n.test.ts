@@ -32,6 +32,16 @@ import {
   formatWhen,
 } from './format';
 import { t } from './t';
+import {
+  formatCohortTileShort,
+  formatCompareCategory,
+  formatCompareEligibility,
+  formatCompareMatchBasis,
+  formatDiagnosticExclusionReason,
+  formatLeafStatus,
+  formatReportingGapDetail,
+} from '../project/i18nFormat';
+import type { CompareDiffRow, CompareDto, CompareRowCategory, ProjectLaunchSummary } from '../domain/projectTypes';
 
 const CODES: AppLocale[] = ['en', 'zh-CN', 'zh-TW'];
 
@@ -225,5 +235,219 @@ describe('domain results are language-independent', () => {
     expect(t(risk.action!)).toBe('请 Risk 团队排查 Daily regression SIT 中 52 个未调查的失败');
     activateLocale('zh-TW');
     expect(t(risk.action!)).toBe('請 Risk 團隊處理 Daily regression SIT 中 52 個未調查的失敗');
+  });
+});
+
+describe('V1.1 localization quality & terminology invariants', () => {
+  it('enforces canonical terminology and avoids misleading or cross-product-divergent terms in zh-CN', () => {
+    const cn = MESSAGES['zh-CN'];
+    const all = Object.values(cn).join('\n');
+    expect(cn['topbar.live']).toBe('真实数据');
+    expect(cn['footer.live']).toContain('真实数据');
+    expect(cn['topbar.live']).not.toMatch(/线上|实时/);
+    expect(cn['pj.footer.note']).toContain('项目组合');
+    expect(cn['pj.ov.incompleteLatestNote']).toContain('项目组合');
+    expect(cn['pj.cp.selectCellHint']).toContain('下方');
+    expect(cn['pj.cp.selectCellHint']).not.toContain('右侧');
+    // Qualified != Passed; Reporting unified; Withheld != Visually Hidden; no medical/awkward calques
+    expect(all).not.toMatch(/合格|上报|分诊|对比对|台账|舒展|置信度|仅候选新增|最后已知/);
+    for (const key of ['pj.cp.withheld', 'pj.cp.officialDeltaWithheld', 'pj.ov.officialDeltaWithheld', 'pj.cp.deltaWithheldTip', 'pj.insp.ambigLaunchNote']) {
+      expect(cn[key], key).toContain('暂不提供');
+      expect(cn[key], key).not.toContain('已隐藏');
+    }
+  });
+
+  it('enforces Hong Kong FinTech consistency across Portfolio and Project in zh-TW', () => {
+    const tw = MESSAGES['zh-TW'];
+    const all = Object.values(tw).join('\n');
+    expect(tw['topbar.live']).toBe('真實數據');
+    expect(tw['footer.live']).toContain('真實數據');
+    expect(tw['topbar.live']).not.toMatch(/線上|實時/);
+    expect(tw['pj.footer.note']).toContain('項目組合');
+    expect(tw['pj.cp.selectCellHint']).toContain('下方');
+    expect(tw['pj.cp.selectCellHint']).not.toContain('右側');
+    // Zero Taiwan-only terms, zero Mainland leaks, zero intra-locale splits
+    expect(all).not.toMatch(/專案|資料|軟體|雜湊|儲存格|跳過|訊號|佐證|閾值|視圖|目前|當前|上報|合格|置信|台帳|舒展|點擊|配置|對比對|最後已知|僅候選新增/);
+    for (const key of ['pj.cp.withheld', 'pj.cp.officialDeltaWithheld', 'pj.ov.officialDeltaWithheld', 'pj.cp.deltaWithheldTip', 'pj.insp.ambigLaunchNote']) {
+      expect(tw[key], key).toContain('暫不提供');
+      expect(tw[key], key).not.toContain('已隱藏');
+    }
+  });
+
+  it('localizes structured Compare eligibility, categories, match basis, statuses, and diagnostics cleanly in all 3 locales', () => {
+    const mkLaunch = (overrides: Partial<ProjectLaunchSummary> = {}): ProjectLaunchSummary => ({
+      launchId: 4208,
+      uuid: 'u1',
+      name: 'var-engine-sit-regression',
+      number: 13,
+      status: 'FAILED',
+      mode: 'DEFAULT',
+      startTime: '2026-11-28T11:47:00Z',
+      endTime: '2026-11-28T12:00:00Z',
+      wallClockDurationMs: 745_000,
+      hasRetries: false,
+      rerun: false,
+      attributes: [],
+      env: 'SIT',
+      runType: 'regression',
+      declaredScope: 'full',
+      streamAttr: 'var-engine',
+      build: '1',
+      counts: { passed: 21, failed: 4, skipped: 0, other: 0, total: 25 },
+      passRate: 0.84,
+      nativeDefects: { to_investigate: 2, product_bug: 2, automation_bug: 0, system_issue: 0, no_defect: 0 },
+      qualified: true,
+      diagnosticKind: null,
+      excludedReason: null,
+      scopeId: 'stream:var',
+      streamId: 'var',
+      ...overrides,
+    });
+
+    const mkCheck = (n: number) => ({
+      paginationComplete: true,
+      pagesFetched: 1,
+      totalPages: 1,
+      distinctLeafCount: n,
+      expectedTotal: n,
+      leafCounts: { passed: n, failed: 0, skipped: 0, interrupted: 0, other: 0 },
+      nativeCounts: { passed: n, failed: 0, skipped: 0, other: 0, total: n },
+      interruptedFoldedIntoFailed: 0,
+      skippedWithAutoTi: 0,
+      reconciled: true,
+      warnings: [],
+    });
+
+    const baseDto: CompareDto = {
+      collectedAt: '2026-11-28T12:05:00Z',
+      project: 'risk',
+      baseline: mkLaunch({ launchId: 4207, status: 'PASSED', counts: { passed: 24, failed: 1, skipped: 0, other: 0, total: 25 }, passRate: 0.96 }),
+      candidate: mkLaunch({ launchId: 4208 }),
+      eligibility: {
+        status: 'eligible',
+        allowOfficialDelta: true,
+        title: 'Eligible like-for-like comparison',
+        reason: 'Both executions completed in the same scope (25 → 25 cases, within ±10% volume tolerance).',
+        volumeDeltaPct: 0,
+        isIncompleteCandidate: false,
+        isIncompleteBaseline: false,
+        isCrossScope: false,
+        officialDeltaPp: -12,
+      },
+      baselineCheck: mkCheck(25),
+      candidateCheck: mkCheck(25),
+      confidence: {
+        uniqueMatchedCount: 25,
+        ambiguousGroupCount: 0,
+        ambiguousBaseRecords: 0,
+        ambiguousCandRecords: 0,
+        missingIdentityBase: 0,
+        missingIdentityCand: 0,
+        hashOnlyDiagnosticPairs: 0,
+        hashCollisionPairsSeparated: 0,
+        candidateOnlyCount: 0,
+        baselineOnlyCount: 0,
+        unobservedIncompleteCount: 0,
+      },
+      matrix: {
+        PASSED: { PASSED: 21, FAILED: 3, SKIPPED: 0 },
+        FAILED: { PASSED: 0, FAILED: 1, SKIPPED: 0 },
+        SKIPPED: { PASSED: 0, FAILED: 0, SKIPPED: 0 },
+      },
+      dimensions: [],
+      rows: [],
+      warnings: [],
+    };
+
+    const categories: CompareRowCategory[] = [
+      'passed_to_failed',
+      'failed_to_passed',
+      'failed_to_failed',
+      'passed_to_skipped',
+      'skipped_to_passed',
+      'skipped_to_failed',
+      'failed_to_skipped',
+      'unchanged_passed',
+      'unchanged_skipped',
+      'ambiguous',
+      'candidate_only',
+      'baseline_only',
+      'unobserved_incomplete',
+      'missing_identity',
+    ];
+
+    const sampleRow: CompareDiffRow = {
+      rowId: 'match:tc-14',
+      isUniqueMatch: true,
+      transitionKey: 'PASSED->FAILED',
+      category: 'passed_to_failed',
+      categoryLabel: 'Passed → Failed',
+      testCaseId: 'var-engine-tc-14',
+      testCaseHash: 1955150603,
+      matchBasis: 'Exact unique native testCaseId (var-engine-tc-14)',
+      hashOnlyDiagnostic: false,
+      displayName: 'Validate VaR backtesting',
+      name: 'Validate VaR backtesting',
+      suitePath: 'Feature: var',
+      attributes: {},
+      baseItems: [{ itemId: 1 } as never],
+      candItems: [{ itemId: 2 } as never],
+      durDeltaMs: 0,
+      durDeltaWithheld: false,
+    };
+
+    for (const c of ['zh-CN', 'zh-TW'] as const) {
+      activateLocale(c);
+      const elig = formatCompareEligibility(baseDto);
+      expect(elig.title).not.toMatch(/Eligible|Diagnostic|Low-confidence/i);
+      expect(elig.reason).not.toMatch(/Both executions|withheld/i);
+
+      const incomp = formatCompareEligibility({
+        ...baseDto,
+        candidate: mkLaunch({ launchId: 4216, status: 'INTERRUPTED', qualified: false, diagnosticKind: 'interrupted', counts: { passed: 13, failed: 0, skipped: 0, other: 0, total: 13 } }),
+        eligibility: { ...baseDto.eligibility, status: 'ineligible', allowOfficialDelta: false, isIncompleteCandidate: true },
+      });
+      expect(incomp.title).not.toMatch(/Diagnostic|INTERRUPTED/);
+      expect(incomp.reason).not.toMatch(/Candidate|withheld|INTERRUPTED/);
+
+      for (const cat of categories) {
+        const label = formatCompareCategory(cat, cat);
+        expect(label, `${c}:${cat}`).not.toMatch(/Passed|Failed|Skipped|Unchanged|Ambiguous|Candidate-only|Baseline-only|Missing/i);
+      }
+
+      const basis = formatCompareMatchBasis(sampleRow, baseDto);
+      expect(basis).toContain('var-engine-tc-14');
+      expect(basis).not.toMatch(/Exact unique/i);
+
+      expect(formatLeafStatus('PASSED')).not.toBe('PASSED');
+      expect(formatLeafStatus('FAILED')).not.toBe('FAILED');
+      expect(formatLeafStatus('SKIPPED')).not.toBe('SKIPPED');
+      expect(formatCohortTileShort('PASSED', 0, 1)).not.toBe('PASS');
+      expect(formatCohortTileShort('AMBIGUOUS', 0, 2)).not.toContain('AMB');
+
+      const diagReason = formatDiagnosticExclusionReason(
+        mkLaunch({ status: 'INTERRUPTED', qualified: false, diagnosticKind: 'interrupted' }),
+      );
+      expect(diagReason).not.toMatch(/Execution ended|INTERRUPTED/);
+
+      const gapReason = formatReportingGapDetail({
+        gapId: 'g1',
+        date: '2026-11-24',
+        scopeId: 'stream:var',
+        expectedAt: '2026-11-24T12:00:00Z',
+        cadenceHours: 24,
+        graceHours: 4,
+        detail: 'No qualified launch arrived within the configured 24h cadence (+4h grace) window between #4131 and #4132.',
+      });
+      expect(gapReason).toContain('#4131');
+      expect(gapReason).toContain('#4132');
+      expect(gapReason).not.toMatch(/No qualified launch/i);
+    }
+
+    // English preserves technical codes expected by existing UI and tests
+    activateLocale('en');
+    expect(formatLeafStatus('FAILED')).toBe('FAILED');
+    expect(formatCohortTileShort('AMBIGUOUS', 0, 2)).toBe('AMB(2)');
+    expect(formatCompareEligibility(baseDto).title).toBe('Eligible like-for-like comparison');
   });
 });

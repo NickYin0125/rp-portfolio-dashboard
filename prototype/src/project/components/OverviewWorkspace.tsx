@@ -1454,7 +1454,12 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                       opacity={dimOpacity}
                       role="button"
                       tabIndex={0}
-                      aria-label={`#${r.launchId} (${fmtShortDate(r.endTime ?? r.startTime, dateFmt)}): ${fmtRateSafe(r.passRate)}, ${r.counts.failed} failed`}
+                      aria-label={t('pj.tl.nodeAria', {
+                        id: r.launchId,
+                        date: fmtShortDate(r.endTime ?? r.startTime, dateFmt),
+                        rate: fmtRateSafe(r.passRate),
+                        failed: r.counts.failed,
+                      })}
                       onMouseEnter={() => {
                         setHoveredSlotIdx(i);
                         const rawXPct = (x / W) * 100;
@@ -1969,8 +1974,8 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                                       type="button"
                                       className="pj-hm-cell incomplete"
                                       onClick={() => diagLaunch && onOpenDiagnostic(diagLaunch)}
-                                      title={`#${cell.launchId} incomplete (${cell.total} ran)`}
-                                      aria-label={`${row.label} #${cell.launchId} incomplete`}
+                                      title={t('pj.hm.incompleteTip', { id: cell.launchId, ran: cell.total })}
+                                      aria-label={t('pj.hm.incompleteAria', { dim: row.label, id: cell.launchId })}
                                     >
                                       {viewPrefs.showHeatmapValues ? t('pj.hm.partShort') : ''}
                                     </button>
@@ -1985,7 +1990,14 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                                 );
                               }
                               const isCellSel = rowSel && anchorRun?.launchId === cell.launchId;
-                              const tip = `${row.label} · #${cell.launchId}: ${fmtRateSafe(cell.passRate)} (${cell.passed}/${cell.total}) · ${cell.failed} failed`;
+                              const tip = t('pj.hm.cellTip', {
+                                dim: row.label,
+                                id: cell.launchId,
+                                rate: fmtRateSafe(cell.passRate),
+                                passed: cell.passed,
+                                total: cell.total,
+                                failed: cell.failed,
+                              });
                               return (
                                 <td key={cell.launchId} className={diagTd}>
                                   <button
@@ -2345,7 +2357,9 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                     {it.attributes.component?.[0] && <span>{it.attributes.component[0]}</span>}
                     <span className="mono pj-muted">{fmtDurationMs(it.finalDurationMs)}</span>
                     {it.retryRecovered && viewPrefs.signals.retryBadge && (
-                      <span className="pj-pill unknown_history">{it.attemptCount} att.</span>
+                      <span className="pj-pill unknown_history">
+                        {t('pj.common.attemptsShort', { n: it.attemptCount })}
+                      </span>
                     )}
                     {!it.durDeltaWithheld &&
                       it.durDeltaMs !== null &&

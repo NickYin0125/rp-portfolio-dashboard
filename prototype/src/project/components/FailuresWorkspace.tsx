@@ -19,6 +19,7 @@ import { localeInfo } from '../../i18n/intl';
 import { useI18n } from '../../i18n/provider';
 import { t } from '../../i18n/t';
 import { ExternalLink, Icon } from '../../components/primitives';
+import { formatLeafStatus, formatLifecycleTooltip } from '../i18nFormat';
 import {
   fmtCount,
   fmtDurationMs,
@@ -103,7 +104,7 @@ export function HistoryStrip({
         const tip =
           h.status === 'AMBIGUOUS'
             ? `#${h.launchId} (${fmtShortDate(h.date, dateFmt)}): ${t('pj.fl.ambigCellTip', { count: h.ambiguousCount })}`
-            : `#${h.launchId} (${fmtShortDate(h.date, dateFmt)}): ${h.status}${h.retryCount > 0 ? ` (${h.retryCount + 1} att.)` : ''}${h.durationMs !== null ? ` · ${fmtDurationMs(h.durationMs)}` : ''}`;
+            : `#${h.launchId} (${fmtShortDate(h.date, dateFmt)}): ${formatLeafStatus(h.status, t)}${h.retryCount > 0 ? ` (${t('pj.common.attemptsShort', { n: h.retryCount + 1 })})` : ''}${h.durationMs !== null ? ` · ${fmtDurationMs(h.durationMs)}` : ''}`;
 
         const cellEl =
           h.status === 'ABSENT' || h.status === 'AMBIGUOUS' || h.itemId === null ? (
@@ -760,7 +761,7 @@ export function FailuresWorkspace(props: FailuresWorkspaceProps) {
                     className="pj-chip"
                     onClick={() => onLocalChange({ ...local, lifecycle: local.lifecycle.filter((x) => x !== v) })}
                   >
-                    <span>lifecycle: {t(`pj.lc.${v}`)}</span>
+                    <span>{t('pj.fl.chipLifecycle', { val: t(`pj.lc.${v}`) })}</span>
                     <Icon name="close" size={10} />
                   </button>
                 ))}
@@ -771,7 +772,7 @@ export function FailuresWorkspace(props: FailuresWorkspaceProps) {
                     className="pj-chip alert"
                     onClick={() => onLocalChange({ ...local, defect: local.defect.filter((x) => x !== v) })}
                   >
-                    <span>defect: {overview.defectSubtypes[v]?.shortName ?? v}</span>
+                    <span>{t('pj.fl.chipDefect', { val: overview.defectSubtypes[v]?.shortName ?? v })}</span>
                     <Icon name="close" size={10} />
                   </button>
                 ))}
@@ -782,7 +783,16 @@ export function FailuresWorkspace(props: FailuresWorkspaceProps) {
                     className="pj-chip"
                     onClick={() => onLocalChange({ ...local, signals: local.signals.filter((x) => x !== v) })}
                   >
-                    <span>signal: {v}</span>
+                    <span>
+                      {t('pj.fl.chipSignal', {
+                        val:
+                          v === 'retries'
+                            ? t('pj.fl.sigHadRetries')
+                            : v === 'issue'
+                              ? t('pj.fl.sigHasIssue')
+                              : t('pj.fl.sigSlow'),
+                      })}
+                    </span>
                     <Icon name="close" size={10} />
                   </button>
                 ))}
@@ -891,7 +901,15 @@ export function FailuresWorkspace(props: FailuresWorkspaceProps) {
                             })()}
                           </td>
                           <td>
-                            <span className={`pj-pill ${it.lifecycle}`} title={it.lifecycleReason}>
+                            <span
+                              className={`pj-pill ${it.lifecycle}`}
+                              title={formatLifecycleTooltip(
+                                it,
+                                anchorRun.launchId,
+                                analysis?.baseline?.launchId ?? null,
+                                t,
+                              )}
+                            >
                               {t(`pj.lc.${it.lifecycle}`)}
                             </span>
                             {it.lifecycle === 'persistent' && it.consecutiveFailures >= 2 && (
@@ -940,7 +958,7 @@ export function FailuresWorkspace(props: FailuresWorkspaceProps) {
                               <div>{fmtDurationMs(it.finalDurationMs)}</div>
                               {it.retries.length > 0 && viewPrefs.signals.retryBadge && (
                                 <div className="pj-warn" style={{ fontSize: 10 }}>
-                                  {it.attemptCount} att.
+                                  {t('pj.common.attemptsShort', { n: it.attemptCount })}
                                 </div>
                               )}
                               {durSlow && viewPrefs.signals.durDelta && it.durDeltaMs !== null && (

@@ -25,6 +25,12 @@ import { useI18n } from '../../i18n/provider';
 import { t } from '../../i18n/t';
 import { ExternalLink, Icon } from '../../components/primitives';
 import {
+  formatCompareCategory,
+  formatCompareEligibility,
+  formatCompareMatchBasis,
+  formatLeafStatus,
+} from '../i18nFormat';
+import {
   describeSharedFilters,
   fmtCount,
   fmtDeltaSafe,
@@ -212,7 +218,7 @@ export function CompareWorkspace(props: CompareWorkspaceProps) {
           ? groupBy === '__SUITE__'
             ? r.suitePath || t('pj.unattributed')
             : r.attributes[groupBy]?.[0] || t('pj.unattributed')
-          : r.categoryLabel;
+          : formatCompareCategory(r.category, r.categoryLabel, t);
       const arr = grouped.get(gKey) ?? [];
       arr.push(r);
       grouped.set(gKey, arr);
@@ -230,7 +236,7 @@ export function CompareWorkspace(props: CompareWorkspaceProps) {
       visibleRows,
       grouped,
     };
-  }, [compareDto, shared, compareState, groupBy]);
+  }, [compareDto, shared, compareState, groupBy, locale]);
 
   const [diffPage, setDiffPage] = useState(1);
   const [diffPageSize, setDiffPageSize] = useState<PageSizeOption>(50);
@@ -321,7 +327,7 @@ export function CompareWorkspace(props: CompareWorkspaceProps) {
               {it.paramsLabel ? `[${it.paramsLabel}]` : `#${it.itemId}`}
             </span>
           )}
-          <span className={`pj-pill ${stCls}`}>{it.status}</span>
+          <span className={`pj-pill ${stCls}`}>{formatLeafStatus(it.status, t)}</span>
           {it.defect && (
             <span className={`pj-def-tag ${it.defect.typeRef}`} title={it.defect.longName}>
               {it.defect.shortName}
@@ -365,7 +371,7 @@ export function CompareWorkspace(props: CompareWorkspaceProps) {
         aria-pressed={active}
         aria-label={aria}
         disabled={cnt === 0 && !active}
-        title={`${bSt} → ${cSt}: ${cnt} (${microLabel})`}
+        title={`${formatLeafStatus(bSt, t)} → ${formatLeafStatus(cSt, t)}: ${cnt} (${microLabel})`}
         onClick={() =>
           onCompareStateChange({
             matrixCell: active ? null : key,
@@ -409,10 +415,15 @@ export function CompareWorkspace(props: CompareWorkspaceProps) {
   };
 
   const activeFilterLabel = compareState.matrixCell
-    ? `${t('pj.cp.filterTransition')}: ${compareState.matrixCell.replace('->', ' → ')}`
+    ? `${t('pj.cp.filterTransition')}: ${compareState.matrixCell
+        .split('->')
+        .map((s) => formatLeafStatus(s, t))
+        .join(' → ')}`
     : compareState.exceptionFilter
       ? `${t('pj.cp.filterException')}: ${t(`pj.cp.exc.${compareState.exceptionFilter}`)}`
       : null;
+
+  const localizedEligibility = compareDto ? formatCompareEligibility(compareDto, t) : null;
 
   return (
     <div>
@@ -558,9 +569,9 @@ export function CompareWorkspace(props: CompareWorkspaceProps) {
               <div>
                 <span className="pj-eyebrow muted">{t('pj.cp.aggEligibility')}</span>
                 <div className="pj-elig-title" style={{ marginTop: 2 }}>
-                  <span>{compareDto.eligibility.title}</span>
+                  <span>{localizedEligibility?.title ?? compareDto.eligibility.title}</span>
                 </div>
-                <p className="pj-elig-meta">{compareDto.eligibility.reason}</p>
+                <p className="pj-elig-meta">{localizedEligibility?.reason ?? compareDto.eligibility.reason}</p>
               </div>
               <div className="pj-elig-kpi num">
                 {compareDto.eligibility.allowOfficialDelta ? (
@@ -884,7 +895,9 @@ export function CompareWorkspace(props: CompareWorkspaceProps) {
                                   )}
                                 </div>
                                 <div className="pj-case-title">
-                                  {hasDistinctRawName(r.displayName, r.name) ? `${r.name} · ${r.matchBasis}` : r.matchBasis}
+                                  {hasDistinctRawName(r.displayName, r.name)
+                                    ? `${r.name} · ${formatCompareMatchBasis(r, compareDto, t)}`
+                                    : formatCompareMatchBasis(r, compareDto, t)}
                                 </div>
                               </td>
                               <td>{dimDisp}</td>
