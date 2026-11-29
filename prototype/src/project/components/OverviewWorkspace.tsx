@@ -1829,24 +1829,36 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
           {compView === 'history' ? (
             <>
               <div className="pj-hm-toolbar" data-testid="history-controls-toolbar">
-                <label className="pj-hm-toggle">
-                  <input
-                    type="checkbox"
-                    checked={viewPrefs.showHeatmapValues}
-                    onChange={(e) => onToggleHeatmapValues(e.target.checked)}
-                  />
-                  <span>{t('pj.comp.showValues')}</span>
-                </label>
-                <select
-                  className="pj-ctx-select"
-                  aria-label={t('pj.comp.cohortDepthAria')}
-                  value={historyDepth}
-                  onChange={(e) => onHistoryDepthChange(Number(e.target.value))}
-                >
-                  <option value={12}>{t('pj.comp.depthRuns', { n: 12 })}</option>
-                  <option value={20}>{t('pj.comp.depthRuns', { n: 20 })}</option>
-                  <option value={30}>{t('pj.comp.depthRuns', { n: 30 })}</option>
-                </select>
+                <div className="pj-hm-scale">
+                  <span>{t('pj.hm.failureShare')}</span>
+                  <span><i className="pj-hm-swatch" style={{ background: 'var(--hm-0)' }} />0%</span>
+                  <span><i className="pj-hm-swatch" style={{ background: 'var(--hm-1)' }} />≤5%</span>
+                  <span><i className="pj-hm-swatch" style={{ background: 'var(--hm-2)' }} />≤12%</span>
+                  <span><i className="pj-hm-swatch" style={{ background: 'var(--hm-3)' }} />≤20%</span>
+                  <span><i className="pj-hm-swatch" style={{ background: 'var(--hm-4)' }} />&gt;20%</span>
+                  <span><i className="pj-mark incomplete" />{t('pj.hm.incomplete')}</span>
+                  <span className="pj-hm-note">{t('pj.hm.notThreshold')}</span>
+                </div>
+                <div className="pj-hm-controls">
+                  <label className="pj-hm-toggle">
+                    <input
+                      type="checkbox"
+                      checked={viewPrefs.showHeatmapValues}
+                      onChange={(e) => onToggleHeatmapValues(e.target.checked)}
+                    />
+                    <span>{t('pj.comp.showValues')}</span>
+                  </label>
+                  <select
+                    className="pj-ctx-select"
+                    aria-label={t('pj.comp.cohortDepthAria')}
+                    value={historyDepth}
+                    onChange={(e) => onHistoryDepthChange(Number(e.target.value))}
+                  >
+                    <option value={12}>{t('pj.comp.depthRuns', { n: 12 })}</option>
+                    <option value={20}>{t('pj.comp.depthRuns', { n: 20 })}</option>
+                    <option value={30}>{t('pj.comp.depthRuns', { n: 30 })}</option>
+                  </select>
+                </div>
               </div>
               {/* L3 Honest Progress & Cancel Bar (§4.3) */}
               {historyLoading && (
@@ -1897,19 +1909,6 @@ export function OverviewWorkspace(props: OverviewWorkspaceProps) {
                   </button>
                 </div>
               )}
-
-              <div className="pj-hm-legend">
-                <div className="pj-hm-scale">
-                  <span>{t('pj.hm.failureShare')}</span>
-                  <span><i className="pj-hm-swatch" style={{ background: 'var(--hm-0)' }} />0%</span>
-                  <span><i className="pj-hm-swatch" style={{ background: 'var(--hm-1)' }} />≤5%</span>
-                  <span><i className="pj-hm-swatch" style={{ background: 'var(--hm-2)' }} />≤12%</span>
-                  <span><i className="pj-hm-swatch" style={{ background: 'var(--hm-3)' }} />≤20%</span>
-                  <span><i className="pj-hm-swatch" style={{ background: 'var(--hm-4)' }} />&gt;20%</span>
-                  <span><i className="pj-mark incomplete" /> {t('pj.hm.incomplete')}</span>
-                </div>
-                <span>{t('pj.hm.notThreshold')}</span>
-              </div>
 
               {historyLoading && !historyMatrix ? (
                 <div className="pj-hm-skel-grid" aria-busy="true" data-testid="history-matrix-skeleton">

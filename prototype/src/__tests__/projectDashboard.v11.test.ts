@@ -1061,16 +1061,20 @@ describe('Quality Intelligence Suite V1.1 — Independent Functional Verificatio
     expect(hOv).toContain('Cancel');
     expect(hOv).toMatch(/aria-pressed="false"[^>]*>Passed → Failed \(0\)/);
     expect(hOv).toMatch(/aria-pressed="true"[^>]*>Reintroduced \(3\)/);
-    // Stabilized Summary/History header: toggle stays inside .pj-panel-head--comp; history controls live in dedicated toolbar
+    // Stabilized Summary/History header + merged compact History legend & controls toolbar
     const histHeadMatch = hOv.match(/<div class="pj-panel-head pj-panel-head--comp">[\s\S]*?<\/div><div class="pj-hm-toolbar"/);
     expect(histHeadMatch).toBeTruthy();
     expect(histHeadMatch![0]).toContain('data-testid="comp-view-toggle"');
     expect(histHeadMatch![0]).not.toContain('Show numbers');
     expect(histHeadMatch![0]).not.toContain('Cohort run depth');
-    const histToolbarMatch = hOv.match(/<div class="pj-hm-toolbar" data-testid="history-controls-toolbar">[\s\S]*?<\/div>/);
+    const histToolbarMatch = hOv.match(/<div class="pj-hm-toolbar" data-testid="history-controls-toolbar">[\s\S]*?<\/div><\/div>/);
     expect(histToolbarMatch).toBeTruthy();
+    expect(histToolbarMatch![0]).toContain('Failure share:');
+    expect(histToolbarMatch![0]).toContain('Interrupted / incomplete');
+    expect(histToolbarMatch![0]).toContain('(visual scale, not threshold)');
     expect(histToolbarMatch![0]).toContain('Show numbers');
     expect(histToolbarMatch![0]).toContain('Cohort run depth');
+    expect(hOv).not.toContain('class="pj-hm-legend"');
     assertNoRawI18nKeys(hOv);
 
     // PL-11 all-empty state with valid baseline
