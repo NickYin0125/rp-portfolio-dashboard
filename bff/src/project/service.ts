@@ -13,10 +13,12 @@ import type {
   CompareDto,
   DefectSubtypeInfo,
   HistoryMatrixDto,
+  HistoryRetrievalStatus,
   HistoryStripCell,
   ItemEvidenceDto,
   ItemLogEntry,
   LaunchAnalysisDto,
+  LeafTestItem,
   ProjectLaunchSummary,
   ProjectOverviewDto,
   StabilityDto,
@@ -25,7 +27,7 @@ import type { RpLaunch } from '../../../prototype/src/domain/types';
 import { authorizeProjectViewer, type AuthorizedProjectContext } from '../auth';
 import type { PortfolioConfig } from '../config';
 import { normalizeLaunch, normalizeLaunchPage } from '../normalizer';
-import { ReportPortalClient, RpUpstreamError } from '../rpClient';
+import { ReportPortalClient, RpUpstreamError, type RpHistoryEntryRaw } from '../rpClient';
 import {
   buildExactCohortHistoryFromLeaves,
   buildHistoryMatrix,
@@ -56,6 +58,12 @@ export interface ProjectQualityServiceOptions {
   cacheTtlMs?: number;
   maxCacheEntries?: number;
   adminSeeAll?: boolean;
+  /** Native `/item/history` page size bound (1..100, default 100 matching ReportPortalClient limit). */
+  historyPageSize?: number;
+  /** Maximum `/item/history` pages fetched per launch analysis (1..100, default 30 = up to 3,000 failed groups). */
+  historyMaxPages?: number;
+  /** Bounded upstream concurrency for `/item/history` pagination (1..4, default 2). */
+  historyConcurrency?: number;
   now?: () => Date;
 }
 
@@ -64,8 +72,16 @@ interface CacheEntry<T> {
   storedAtMs: number;
 }
 
+interface CachedHistorySnapshot {
+  historyByTcId: Map<string, HistoryStripCell[]>;
+  status: HistoryRetrievalStatus;
+}
+
 const MAX_L3_LAUNCHES = 30;
 const DEFAULT_OVERVIEW_MAX_PAGES = 4;
+const DEFAULT_HISTORY_PAGE_SIZE = 100;
+const DEFAULT_HISTORY_MAX_PAGES = 30;
+const DEFAULT_HISTORY_CONCURRENCY = 2;
 
 function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -78,9 +94,13 @@ export class ProjectQualityService {
   private readonly cacheTtlMs: number;
   private readonly maxCacheEntries: number;
   private readonly adminSeeAll: boolean;
+  private readonly historyPageSize: number;
+  private readonly historyMaxPages: number;
+  private readonly historyConcurrency: number;
   private readonly now: () => Date;
 
   private readonly leafCache = new Map<string, CacheEntry<LaunchLeafFetchResult>>();
+  private readonly historyCache = new Map<string, CacheEntry<CachedHistorySnapshot>>();
   private readonly subtypeCache = new Map<string, CacheEntry<Record<string, DefectSubtypeInfo>>>();
   private cachedRpVersion: { version: string; fetchedAtMs: number } | null = null;
 
@@ -91,6 +111,9 @@ export class ProjectQualityService {
     this.cacheTtlMs = Math.max(0, opts.cacheTtlMs ?? 30_000);
     this.maxCacheEntries = Math.max(16, opts.maxCacheEntries ?? 120);
     this.adminSeeAll = Boolean(opts.adminSeeAll);
+    this.historyPageSize = Math.max(1, Math.min(100, Math.floor(opts.historyPageSize ?? DEFAULT_HISTORY_PAGE_SIZE)));
+    this.historyMaxPages = Math.max(1, Math.min(100, Math.floor(opts.historyMaxPages ?? DEFAULT_HISTORY_MAX_PAGES)));
+    this.historyConcurrency = Math.max(1, Math.min(4, Math.floor(opts.historyConcurrency ?? DEFAULT_HISTORY_CONCURRENCY)));
     this.now = opts.now ?? (() => new Date());
   }
 
@@ -98,6 +121,9 @@ export class ProjectQualityService {
     const prefix = `${authScopeKey}:${project}:`;
     for (const k of this.leafCache.keys()) {
       if (k.startsWith(prefix)) this.leafCache.delete(k);
+    }
+    for (const k of this.historyCache.keys()) {
+      if (k.startsWith(prefix)) this.historyCache.delete(k);
     }
     for (const k of this.subtypeCache.keys()) {
       if (k.startsWith(prefix)) this.subtypeCache.delete(k);
@@ -108,6 +134,9 @@ export class ProjectQualityService {
     // Also clear any prior scope keys for this viewer+project when permission changes or 403 occurs.
     for (const k of this.leafCache.keys()) {
       if (k.includes(`:${project}:`)) this.leafCache.delete(k);
+    }
+    for (const k of this.historyCache.keys()) {
+      if (k.includes(`:${project}:`)) this.historyCache.delete(k);
     }
     for (const k of this.subtypeCache.keys()) {
       if (k.includes(`:${project}:`)) this.subtypeCache.delete(k);
@@ -443,54 +472,45 @@ export class ProjectQualityService {
     const reconcile =
       baseline && baselineFetch ? reconcileLaunchPair(baseline, launch, baselineFetch.leaves, anchorFetch.leaves) : null;
 
-    // Fetch bounded post-filtered native history ONLY for failed leaf items (single lightweight call ~150ms!)
-    // Use generous depth (`min(30, max(24, runs * 3))`) so RP 5.15.6's row-capped `resources[]` does not
-    // truncate hash-colliding or multi-record cases (TEST-01 / PD-DI-14 / PD-DI-22).
-    const historyByTcId = new Map<string, HistoryStripCell[]>();
+    // Fetch complete paginated post-filtered native history for failed leaf items with bounded concurrency.
+    // ReportPortal 5.15.6 `/item/history` paginates over anchor `testCaseHash` groups (`page.size <= 100`
+    // avoids >8s single-page timeout spikes on large suites). Only complete snapshots are cached per viewer+project.
     const failedLeaves = anchorFetch.leaves.filter((l) => l.status === 'FAILED' && l.testCaseId && !l.isAmbiguousInLaunch);
+    const hasEarlierCohortRuns = baseline
+      ? sameScopeQualified.some(
+          (l) => l.launchId !== launch.launchId && l.launchId !== baseline.launchId && launchEndMs(l) <= launchEndMs(baseline),
+        )
+      : false;
     const cohortDepth = Math.min(30, Math.max(24, sameScopeQualified.length * 3));
 
-    if (failedLeaves.length > 0 && sameScopeQualified.length >= 2) {
-      try {
-        const histResp = await this.client.getItemHistory(
-          auth.project,
-          token,
-          {
-            launchId: launch.launchId,
-            hasStats: true,
-            hasChildren: false,
-            status: 'FAILED',
-            historyDepth: cohortDepth,
-            type: 'table',
-            page: 1,
-            size: Math.min(100, Math.max(50, failedLeaves.length + 10)),
-          },
-          opts.signal,
-        );
-        const anchorMs = launchEndMs(launch);
-        const uniqueFailedTcIds = new Set(failedLeaves.map((f) => f.testCaseId!));
-        for (const tcId of uniqueFailedTcIds) {
-          // Find the matching history group(s) whose resources include tcId, then strictly post-filter!
-          const matchingGroups = histResp.content.filter((g) =>
-            (g.resources ?? []).some((r) => isRecord(r) && typeof r.testCaseId === 'string' && r.testCaseId.trim() === tcId),
-          );
-          if (matchingGroups.length > 0) {
-            const anchorRecs = anchorFetch.leaves.filter((l) => l.testCaseId === tcId);
-            const { strip } = extractPostFilteredHistory({
-              rawEntries: matchingGroups,
-              exactTestCaseId: tcId,
-              cohortLaunchesAsc: sameScopeQualified,
-              anchorEndMs: anchorMs,
-              anchorLaunchOverride: { launchId: launch.launchId, records: anchorRecs },
-            });
-            historyByTcId.set(tcId, strip);
-          }
-        }
-      } catch (err) {
-        if (err instanceof RpUpstreamError && (err.code === 'unauthorized' || err.code === 'aborted')) throw err;
-        // Graceful fallback: pair-level history strip still works when batch history is unavailable.
-      }
-    }
+    const { historyByTcId, incompleteHistoryTcIds, historyRetrieval, historyWarning } =
+      failedLeaves.length > 0 && sameScopeQualified.length >= 2
+        ? await this.fetchFailedCohortHistory({
+            auth,
+            launch,
+            anchorLeaves: anchorFetch.leaves,
+            failedLeaves,
+            sameScopeQualified,
+            cohortDepth,
+            hasEarlierCohortRuns,
+            token,
+            refresh,
+            signal: opts.signal,
+          })
+        : {
+            historyByTcId: new Map<string, HistoryStripCell[]>(),
+            incompleteHistoryTcIds: new Set<string>(),
+            historyRetrieval: {
+              complete: true,
+              pagesFetched: 0,
+              totalPages: 0,
+              failedItemsCovered: 0,
+              failedItemsRequested: new Set(failedLeaves.map((f) => f.testCaseId!)).size,
+              cappedByMaxPages: false,
+              failedPages: [],
+            } as HistoryRetrievalStatus,
+            historyWarning: null as string | null,
+          };
 
     const enrichedItems = enrichAnchorLeaves({
       anchorLaunch: launch,
@@ -498,6 +518,8 @@ export class ProjectQualityService {
       anchorLeaves: anchorFetch.leaves,
       reconcile,
       historyByTcId,
+      incompleteHistoryTcIds,
+      hasEarlierCohortRuns,
     });
 
     const { dimensions, defaultGroupBy } = computeAttributeDimensions(anchorFetch.leaves, anchorFetch.discoveredAttrKeys);
@@ -517,6 +539,9 @@ export class ProjectQualityService {
     if (baselineFetch && !baselineFetch.reconciliation.paginationComplete) {
       warnings.push(`Baseline #${baseline?.launchId} pagination was incomplete; comparison accuracy may be affected.`);
     }
+    if (historyWarning) {
+      warnings.push(historyWarning);
+    }
 
     return {
       collectedAt: this.now().toISOString(),
@@ -535,8 +560,265 @@ export class ProjectQualityService {
       hasExternalIssues: enrichedItems.some((i) => (i.defect?.externalIssues.length ?? 0) > 0),
       hasRetries: retrySummary.retriedCases > 0,
       historyCohortSize: sameScopeQualified.length,
+      historyRetrieval,
       warnings,
     };
+  }
+
+  /**
+   * Paginates native ReportPortal `/item/history` for all failed leaves in the anchor launch
+   * (`page.size <= 100`, bounded concurrency `historyConcurrency`, capped at `historyMaxPages`).
+   * Merges observations across pages via an O(F·D) inverted index and deduplicates in `extractPostFilteredHistory`.
+   * Never caches partial or failed retrievals; flags any uncovered `testCaseId`s explicitly.
+   */
+  private async fetchFailedCohortHistory(params: {
+    auth: AuthorizedProjectContext;
+    launch: ProjectLaunchSummary;
+    anchorLeaves: LeafTestItem[];
+    failedLeaves: LeafTestItem[];
+    sameScopeQualified: ProjectLaunchSummary[];
+    cohortDepth: number;
+    hasEarlierCohortRuns: boolean;
+    token: string;
+    refresh: boolean;
+    signal?: AbortSignal;
+  }): Promise<{
+    historyByTcId: Map<string, HistoryStripCell[]>;
+    incompleteHistoryTcIds: Set<string>;
+    historyRetrieval: HistoryRetrievalStatus;
+    historyWarning: string | null;
+  }> {
+    const {
+      auth,
+      launch,
+      anchorLeaves,
+      failedLeaves,
+      sameScopeQualified,
+      cohortDepth,
+      hasEarlierCohortRuns,
+      token,
+      refresh,
+      signal,
+    } = params;
+
+    const uniqueFailedTcIds = new Set(failedLeaves.map((f) => f.testCaseId!));
+    const cohortIdsKey = sameScopeQualified.map((l) => l.launchId).join(',');
+    const cacheKey = `${auth.authScopeKey}:${auth.project}:hist:${launch.launchId}:d${cohortDepth}:f${uniqueFailedTcIds.size}:c${cohortIdsKey}`;
+    const cached = this.getFresh(this.historyCache, cacheKey, refresh);
+    if (cached && cached.status.complete) {
+      return {
+        historyByTcId: cached.historyByTcId,
+        incompleteHistoryTcIds: new Set<string>(),
+        historyRetrieval: cached.status,
+        historyWarning: null,
+      };
+    }
+
+    const pageSize = Math.min(this.historyPageSize, Math.max(50, failedLeaves.length + 10));
+    const isFatalUpstream = (err: unknown): boolean =>
+      err instanceof RpUpstreamError && (err.code === 'unauthorized' || err.code === 'forbidden' || err.code === 'aborted');
+
+    let firstResp;
+    try {
+      firstResp = await this.client.getItemHistory(
+        auth.project,
+        token,
+        {
+          launchId: launch.launchId,
+          hasStats: true,
+          hasChildren: false,
+          status: 'FAILED',
+          historyDepth: cohortDepth,
+          type: 'table',
+          page: 1,
+          size: pageSize,
+        },
+        signal,
+      );
+    } catch (err) {
+      if (isFatalUpstream(err) || signal?.aborted) {
+        if (err instanceof RpUpstreamError && err.code === 'forbidden') {
+          this.evictProjectCache(auth.authScopeKey, auth.project);
+        }
+        throw err;
+      }
+      const status: HistoryRetrievalStatus = {
+        complete: false,
+        pagesFetched: 0,
+        totalPages: 1,
+        failedItemsCovered: 0,
+        failedItemsRequested: uniqueFailedTcIds.size,
+        cappedByMaxPages: false,
+        failedPages: [1],
+      };
+      return {
+        historyByTcId: new Map<string, HistoryStripCell[]>(),
+        incompleteHistoryTcIds: new Set(uniqueFailedTcIds),
+        historyRetrieval: status,
+        historyWarning: hasEarlierCohortRuns
+          ? `Cohort history retrieval failed on page 1 (0/${uniqueFailedTcIds.size} failed cases covered). Baseline-to-candidate transitions are preserved, but earlier reintroduced failures cannot be confirmed.`
+          : `Cohort history retrieval failed on page 1 (0/${uniqueFailedTcIds.size} failed cases covered).`,
+      };
+    }
+
+    const expectedTotalElements = firstResp.page?.totalElements ?? firstResp.content.length;
+    const totalPages = Math.max(1, firstResp.page?.totalPages ?? 1);
+    const cappedByMaxPages = totalPages > this.historyMaxPages;
+    const targetLastPage = Math.min(totalPages, this.historyMaxPages);
+    let pagesFetched = 1;
+    let truncatedEmptyPage = firstResp.content.length === 0 && (totalPages > 1 || expectedTotalElements > 0);
+    const failedPages: number[] = [];
+    const pageContents: Array<RpHistoryEntryRaw[] | null> = new Array(targetLastPage).fill(null);
+    pageContents[0] = firstResp.content;
+
+    if (targetLastPage >= 2 && !truncatedEmptyPage) {
+      const batchAbort = new AbortController();
+      const onExternalAbort = () => batchAbort.abort();
+      if (signal) {
+        if (signal.aborted) batchAbort.abort();
+        else signal.addEventListener('abort', onExternalAbort, { once: true });
+      }
+
+      let nextPage = 2;
+      let fatalErr: unknown = null;
+      const workerCount = Math.min(this.historyConcurrency, targetLastPage - 1);
+
+      const worker = async (): Promise<void> => {
+        while (!fatalErr && !batchAbort.signal.aborted) {
+          const pageNum = nextPage;
+          nextPage += 1;
+          if (pageNum > targetLastPage) break;
+          try {
+            const resp = await this.client.getItemHistory(
+              auth.project,
+              token,
+              {
+                launchId: launch.launchId,
+                hasStats: true,
+                hasChildren: false,
+                status: 'FAILED',
+                historyDepth: cohortDepth,
+                type: 'table',
+                page: pageNum,
+                size: pageSize,
+              },
+              batchAbort.signal,
+            );
+            pagesFetched += 1;
+            pageContents[pageNum - 1] = resp.content;
+            if (resp.content.length === 0 && pageNum < totalPages) {
+              truncatedEmptyPage = true;
+            }
+          } catch (err) {
+            if (isFatalUpstream(err) || signal?.aborted) {
+              fatalErr = err;
+              batchAbort.abort();
+              return;
+            }
+            failedPages.push(pageNum);
+          }
+        }
+      };
+
+      try {
+        await Promise.all(Array.from({ length: workerCount }, () => worker()));
+      } finally {
+        if (signal) signal.removeEventListener('abort', onExternalAbort);
+      }
+
+      if (fatalErr) {
+        if (fatalErr instanceof RpUpstreamError && fatalErr.code === 'forbidden') {
+          this.evictProjectCache(auth.authScopeKey, auth.project);
+        }
+        throw fatalErr;
+      }
+    }
+
+    failedPages.sort((a, b) => a - b);
+
+    // Single linear O(F·D) pass indexing history groups by exact native testCaseId (merging overlapping pages).
+    const groupsByTcId = new Map<string, RpHistoryEntryRaw[]>();
+    for (const content of pageContents) {
+      if (!content) continue;
+      for (const group of content) {
+        const resources = Array.isArray(group.resources) ? group.resources : [];
+        const touchedInGroup = new Set<string>();
+        for (const r of resources) {
+          if (!isRecord(r) || typeof r.testCaseId !== 'string') continue;
+          const tcId = r.testCaseId.trim();
+          if (!tcId || !uniqueFailedTcIds.has(tcId) || touchedInGroup.has(tcId)) continue;
+          touchedInGroup.add(tcId);
+          const list = groupsByTcId.get(tcId);
+          if (list) list.push(group);
+          else groupsByTcId.set(tcId, [group]);
+        }
+      }
+    }
+
+    // Pre-index anchor launch leaf records by exact testCaseId in O(N).
+    const anchorRecsByTcId = new Map<string, LeafTestItem[]>();
+    for (const leaf of anchorLeaves) {
+      if (!leaf.testCaseId || !uniqueFailedTcIds.has(leaf.testCaseId)) continue;
+      const list = anchorRecsByTcId.get(leaf.testCaseId);
+      if (list) list.push(leaf);
+      else anchorRecsByTcId.set(leaf.testCaseId, [leaf]);
+    }
+
+    const historyByTcId = new Map<string, HistoryStripCell[]>();
+    const incompleteHistoryTcIds = new Set<string>();
+    const anchorMs = launchEndMs(launch);
+
+    for (const tcId of uniqueFailedTcIds) {
+      const matchingGroups = groupsByTcId.get(tcId);
+      if (matchingGroups && matchingGroups.length > 0) {
+        const { strip } = extractPostFilteredHistory({
+          rawEntries: matchingGroups,
+          exactTestCaseId: tcId,
+          cohortLaunchesAsc: sameScopeQualified,
+          anchorEndMs: anchorMs,
+          anchorLaunchOverride: { launchId: launch.launchId, records: anchorRecsByTcId.get(tcId) ?? [] },
+        });
+        historyByTcId.set(tcId, strip);
+      } else {
+        incompleteHistoryTcIds.add(tcId);
+      }
+    }
+
+    const pagesIncomplete =
+      cappedByMaxPages || failedPages.length > 0 || truncatedEmptyPage || pagesFetched < totalPages;
+    const complete = !pagesIncomplete && incompleteHistoryTcIds.size === 0;
+
+    const status: HistoryRetrievalStatus = {
+      complete,
+      pagesFetched,
+      totalPages,
+      failedItemsCovered: historyByTcId.size,
+      failedItemsRequested: uniqueFailedTcIds.size,
+      cappedByMaxPages,
+      failedPages,
+    };
+
+    if (complete) {
+      this.setBounded(this.historyCache, cacheKey, { historyByTcId, status });
+    }
+
+    let historyWarning: string | null = null;
+    if (pagesIncomplete || (hasEarlierCohortRuns && incompleteHistoryTcIds.size > 0)) {
+      const reasons: string[] = [];
+      if (cappedByMaxPages) reasons.push(`capped at ${this.historyMaxPages} of ${totalPages} pages`);
+      if (failedPages.length > 0) reasons.push(`failed page(s): ${failedPages.join(', ')}`);
+      if (truncatedEmptyPage) reasons.push('upstream returned empty page before totalPages');
+      if (reasons.length === 0 && incompleteHistoryTcIds.size > 0) {
+        reasons.push(`${incompleteHistoryTcIds.size} failed case(s) omitted from upstream history response`);
+      }
+      historyWarning =
+        `Cohort history retrieval was incomplete (${pagesFetched}/${totalPages} pages; ` +
+        `${historyByTcId.size}/${uniqueFailedTcIds.size} failed cases covered — ${reasons.join('; ')}). ` +
+        `Baseline-to-candidate transitions are preserved, but earlier lifecycle classifications (such as Reintroduced) ` +
+        `cannot be confirmed for uncovered cases.`;
+    }
+
+    return { historyByTcId, incompleteHistoryTcIds, historyRetrieval: status, historyWarning };
   }
 
   /** L2: Exact pair comparison (Aggregate Eligibility + 3x3 Transition Matrix + Outside-Matched-Matrix Exceptions). */

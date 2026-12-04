@@ -1,6 +1,6 @@
 # ReportPortal Quality Intelligence Suite (Portfolio Overview + Project Quality)
 
-> **Current Frozen Release:** **Quality Intelligence Suite V1.1** · Application **`0.5.6`** · Helm Chart **`rp-portfolio` `0.2.0`** · REMOTE Plugin Manifest **`0.5.6`** · Tested on **ReportPortal `26.0.7` (`5.15.6`)** · Locales: `en`, `zh-CN`, `zh-TW` (Hong Kong)
+> **Current Frozen Release:** **Quality Intelligence Suite V1.1** · Application **`0.5.7`** · Helm Chart **`rp-portfolio` `0.2.1`** · REMOTE Plugin Manifest **`0.5.7`** · Tested on **ReportPortal `26.0.7` (`5.15.6`)** · Locales: `en`, `zh-CN`, `zh-TW` (Hong Kong)
 >
 > **Authoritative Release & Deployment Entry Points:**
 > - **[CURRENT_RELEASE.md](CURRENT_RELEASE.md)** — Authoritative build, Helm deployment, REMOTE plugin registration, offline deployment requirements, verification, and rollback guide.
@@ -8,11 +8,11 @@
 
 | Artifact | Value / Path |
 |---|---|
-| Product / Application Version | Quality Intelligence Suite V1.1 / `0.5.6` |
-| Release Tag / Branch | `v0.5.6` / `v1.1-product-craft` |
-| Container Image | `rp-portfolio:0.5.6` (`deploy/Dockerfile`, Node 22 Alpine) |
-| Helm Chart | [deploy/helm/rp-portfolio/](deploy/helm/rp-portfolio/Chart.yaml) (`version: 0.2.0`, `appVersion: "0.5.6"`) |
-| REMOTE Plugin Manifest | [deploy/rp-plugin/portfolio-remote-manifest.json](deploy/rp-plugin/portfolio-remote-manifest.json) (`version: "0.5.6"`, dynamic endpoint `GET /portfolio/rp-plugin-manifest.json`) |
+| Product / Application Version | Quality Intelligence Suite V1.1 / `0.5.7` |
+| Release Tag / Branch | `v0.5.7` / `v1.1-product-craft` |
+| Container Image | `rp-portfolio:0.5.7` (`deploy/Dockerfile`, Node 22 Alpine) |
+| Helm Chart | [deploy/helm/rp-portfolio/](deploy/helm/rp-portfolio/Chart.yaml) (`version: 0.2.1`, `appVersion: "0.5.7"`) |
+| REMOTE Plugin Manifest | [deploy/rp-plugin/portfolio-remote-manifest.json](deploy/rp-plugin/portfolio-remote-manifest.json) (`version: "0.5.7"`, dynamic endpoint `GET /portfolio/rp-plugin-manifest.json`) |
 | Runtime Endpoints | UI `/portfolio/`, Health `/portfolio/healthz`, API `/portfolio/api/*`, Port `8090` |
 | Acceptance & QA Records | [V1.1 Final Summary](output/ui-polish/acceptance/), [Localization QA Acceptance](output/ui-polish/acceptance/LOCALIZATION_QUALITY_ACCEPTANCE.md), [Operations Manual](docs/PORTFOLIO_DASHBOARD_MANUAL.md) |
 

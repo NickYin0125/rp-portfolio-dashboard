@@ -1,7 +1,7 @@
 {
   "name": "rp-portfolio-overview",
   "private": true,
-  "version": "0.5.6",
+  "version": "0.5.7",
   "description": "ReportPortal Quality Intelligence Suite (Portfolio Overview + Project Quality) — React UI",
   "type": "module",
   "scripts": {

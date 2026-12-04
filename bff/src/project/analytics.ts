@@ -844,15 +844,21 @@ export function extractPostFilteredHistory(params: {
   >();
   let hashCollisionFilteredCount = 0;
   let rawResourcesSeen = 0;
+  const seenResourceIds = new Set<number>();
 
   for (const group of rawEntries) {
     const resources = Array.isArray(group.resources) ? group.resources : [];
-    rawResourcesSeen += resources.length;
     for (const r of resources) {
       if (!isRecord(r)) continue;
+      // Ignore non-statistical retry child items if an upstream response exposes them alongside final attempts.
+      if (r.retryOf !== null && r.retryOf !== undefined) continue;
       const launchId = typeof r.launchId === 'number' ? r.launchId : null;
       const itemId = typeof r.id === 'number' ? r.id : null;
       if (launchId === null || itemId === null) continue;
+      // Deduplicate observations appearing in overlapping history pages before counting or aggregating.
+      if (seenResourceIds.has(itemId)) continue;
+      seenResourceIds.add(itemId);
+      rawResourcesSeen += 1;
       if (!eligibleById.has(launchId)) continue;
 
       const tcId = typeof r.testCaseId === 'string' ? r.testCaseId.trim() : '';
@@ -1117,9 +1123,20 @@ export function enrichAnchorLeaves(params: {
   anchorLeaves: LeafTestItem[];
   reconcile: ReconcileResult | null;
   historyByTcId: Map<string, HistoryStripCell[]>;
+  incompleteHistoryTcIds?: ReadonlySet<string>;
+  hasEarlierCohortRuns?: boolean;
   clusterMsgByItemId?: Map<number, string>;
 }): EnrichedLeafItem[] {
-  const { anchorLaunch, baselineLaunch, anchorLeaves, reconcile, historyByTcId, clusterMsgByItemId } = params;
+  const {
+    anchorLaunch,
+    baselineLaunch,
+    anchorLeaves,
+    reconcile,
+    historyByTcId,
+    incompleteHistoryTcIds,
+    hasEarlierCohortRuns = false,
+    clusterMsgByItemId,
+  } = params;
   const anchorDate = (anchorLaunch.endTime ?? anchorLaunch.startTime).slice(0, 10);
 
   return anchorLeaves.map((leaf) => {
@@ -1127,6 +1144,13 @@ export function enrichAnchorLeaves(params: {
     const isAmbig = leaf.isAmbiguousInLaunch || Boolean(tcId && reconcile?.ambiguousTcIds.has(tcId));
     const uniquePair = tcId && reconcile ? reconcile.uniqueMatchByTcId.get(tcId) ?? null : null;
     const historyFromCohort = tcId ? historyByTcId.get(tcId) ?? null : null;
+    const isFailedHistoryIncomplete =
+      leaf.status === 'FAILED' &&
+      !isAmbig &&
+      Boolean(tcId) &&
+      hasEarlierCohortRuns &&
+      !historyFromCohort &&
+      Boolean(incompleteHistoryTcIds?.has(tcId!));
 
     let strip: HistoryStripCell[];
     if (historyFromCohort && historyFromCohort.length > 0) {
@@ -1213,7 +1237,9 @@ export function enrichAnchorLeaves(params: {
       // Unique non-null testCaseId present in anchor but absent from baseline -> Candidate-only (PD-DI-18).
       if (leaf.status === 'FAILED') {
         lifecycle = 'candidate_only';
-        lifecycleReason = `Observed only in #${anchorLaunch.launchId} (absent in baseline #${baselineLaunch.launchId}) — not a confirmed regression.`;
+        lifecycleReason = isFailedHistoryIncomplete
+          ? `Observed in #${anchorLaunch.launchId} (absent in baseline #${baselineLaunch.launchId}) — not a confirmed regression; earlier cohort history could not be established.`
+          : `Observed only in #${anchorLaunch.launchId} (absent in baseline #${baselineLaunch.launchId}) — not a confirmed regression.`;
       } else if (leaf.status === 'SKIPPED') {
         lifecycle = 'skipped';
         lifecycleReason = `Skipped in #${anchorLaunch.launchId} (candidate-only vs #${baselineLaunch.launchId}).`;
@@ -1233,6 +1259,9 @@ export function enrichAnchorLeaves(params: {
         if (earlierFailed) {
           lifecycle = 'reintroduced';
           lifecycleReason = `Passed in baseline #${baselineLaunch.launchId}, failed in #${anchorLaunch.launchId}, with earlier failure observed in comparable history (${observedHistoryRuns} runs).`;
+        } else if (isFailedHistoryIncomplete) {
+          lifecycle = 'passed_to_failed';
+          lifecycleReason = `Passed in baseline #${baselineLaunch.launchId} → Failed in #${anchorLaunch.launchId}; earlier cohort history could not be established (reintroduced status unverified).`;
         } else {
           lifecycle = 'passed_to_failed';
           lifecycleReason = `Passed in baseline #${baselineLaunch.launchId} → Failed in #${anchorLaunch.launchId} (observed across ${observedHistoryRuns} comparable runs).`;
@@ -1245,7 +1274,9 @@ export function enrichAnchorLeaves(params: {
           else if (strip[i].status !== 'ABSENT') break;
         }
         consecutiveFailures = Math.max(2, consecutiveFailures);
-        lifecycleReason = `Failed in both #${baselineLaunch.launchId} and #${anchorLaunch.launchId} (${consecutiveFailures} consecutive observed failures in ${observedHistoryRuns} comparable runs).`;
+        lifecycleReason = isFailedHistoryIncomplete
+          ? `Failed in both #${baselineLaunch.launchId} and #${anchorLaunch.launchId} (at least ${consecutiveFailures} consecutive observed failures; earlier cohort history could not be established).`
+          : `Failed in both #${baselineLaunch.launchId} and #${anchorLaunch.launchId} (${consecutiveFailures} consecutive observed failures in ${observedHistoryRuns} comparable runs).`;
       } else if (leaf.status === 'FAILED') {
         lifecycle = 'passed_to_failed';
         lifecycleReason = `${bSt} in baseline #${baselineLaunch.launchId} → Failed in #${anchorLaunch.launchId}.`;
@@ -1275,6 +1306,7 @@ export function enrichAnchorLeaves(params: {
       ...leaf,
       lifecycle,
       lifecycleReason,
+      ...(isFailedHistoryIncomplete ? { historyIncomplete: true } : {}),
       consecutiveFailures,
       observedHistoryRuns,
       baselineItemId: !isAmbig && uniquePair ? uniquePair.base.itemId : null,

@@ -222,6 +222,13 @@ export interface HistoryStripCell {
 export interface EnrichedLeafItem extends LeafTestItem {
   lifecycle: FailureLifecycle;
   lifecycleReason: string;
+  /**
+   * True when comparable cohort runs exist strictly before baseline, yet full cohort history
+   * could not be retrieved for this failed item (e.g., partial/capped/failed page retrieval).
+   * The known baseline-to-candidate transition is preserved, but earlier lifecycle (such as
+   * Reintroduced vs first-seen Passed → Failed, or exact failure streak) cannot be confirmed.
+   */
+  historyIncomplete?: boolean;
   consecutiveFailures: number;
   observedHistoryRuns: number;
   baselineItemId: number | null;
@@ -231,6 +238,16 @@ export interface EnrichedLeafItem extends LeafTestItem {
   durDeltaWithheld: boolean;
   errorExcerpt: string | null;
   history: HistoryStripCell[];
+}
+
+export interface HistoryRetrievalStatus {
+  complete: boolean;
+  pagesFetched: number;
+  totalPages: number;
+  failedItemsCovered: number;
+  failedItemsRequested: number;
+  cappedByMaxPages: boolean;
+  failedPages: number[];
 }
 
 export interface LaunchReconciliationCheck {
@@ -355,6 +372,7 @@ export interface LaunchAnalysisDto {
   hasExternalIssues: boolean;
   hasRetries: boolean;
   historyCohortSize: number;
+  historyRetrieval?: HistoryRetrievalStatus;
   warnings: string[];
 }
 

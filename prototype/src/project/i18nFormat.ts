@@ -295,7 +295,10 @@ export function formatLifecycleTooltip(
     return tFn('pj.lc.tip.ambiguous', { id: item.testCaseId ?? '—' });
   }
   if (item.lifecycle === 'candidate_only' && baselineId !== null) {
-    return tFn('pj.lc.tip.candidateOnly', { anchor: anchorId, base: baselineId });
+    return tFn(item.historyIncomplete ? 'pj.lc.tip.candidateOnlyPartial' : 'pj.lc.tip.candidateOnly', {
+      anchor: anchorId,
+      base: baselineId,
+    });
   }
   if (item.lifecycle === 'reintroduced' && baselineId !== null) {
     return tFn('pj.lc.tip.reintroduced', {
@@ -305,14 +308,14 @@ export function formatLifecycleTooltip(
     });
   }
   if (item.lifecycle === 'passed_to_failed' && baselineId !== null) {
-    return tFn('pj.lc.tip.passedToFailed', {
+    return tFn(item.historyIncomplete ? 'pj.lc.tip.passedToFailedPartial' : 'pj.lc.tip.passedToFailed', {
       base: baselineId,
       anchor: anchorId,
       runs: item.observedHistoryRuns,
     });
   }
   if (item.lifecycle === 'persistent' && baselineId !== null) {
-    return tFn('pj.lc.tip.persistent', {
+    return tFn(item.historyIncomplete ? 'pj.lc.tip.persistentPartial' : 'pj.lc.tip.persistent', {
       base: baselineId,
       anchor: anchorId,
       streak: item.consecutiveFailures,

@@ -594,6 +594,11 @@ export function FailuresWorkspace(props: FailuresWorkspaceProps) {
               <span>{t('pj.fl.noBaselineNotice', { id: anchorRun.launchId, failed: failedTotal })}</span>
             </div>
           )}
+          {analysis.warnings.length > 0 && (
+            <div className="pj-notice danger" role="alert">
+              <span>{analysis.warnings.join(' · ')}</span>
+            </div>
+          )}
 
           {/* Coordinated Summary Charts */}
           <div className="pj-fail-charts">
@@ -913,7 +918,13 @@ export function FailuresWorkspace(props: FailuresWorkspaceProps) {
                               {t(`pj.lc.${it.lifecycle}`)}
                             </span>
                             {it.lifecycle === 'persistent' && it.consecutiveFailures >= 2 && (
-                              <div className="pj-grp-meta num">{it.consecutiveFailures}×</div>
+                              <div className="pj-grp-meta num">
+                                {it.historyIncomplete ? '≥' : ''}
+                                {it.consecutiveFailures}×
+                              </div>
+                            )}
+                            {it.historyIncomplete && (
+                              <div className="pj-grp-meta">{t('pj.lc.partialHistoryShort')}</div>
                             )}
                           </td>
                           <td className="pj-col-dim" title={dimVals}>
